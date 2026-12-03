@@ -12,13 +12,13 @@
       "props": {
         "id": "Hero-1",
         "eyebrow": "For local service businesses",
-        "headline": "Own your lead pipeline. Stop renting shared leads.",
+        "headline": "Run your own lead machine. Stop renting shared leads.",
         "subheadline": "Four simple tools to get found on Google, turn visits into inquiries and follow up on every lead. Use one, or run the whole machine.",
         "primaryCtaLabel": "Check my Google Maps ranking",
         "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
         "secondaryCtaLabel": "See pricing",
         "secondaryCtaHref": "#pricing",
-        "backgroundImage": "/images/hero.svg",
+        "backgroundImage": "",
         "overlay": "dark",
         "align": "left",
         "badges": [

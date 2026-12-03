@@ -21,12 +21,13 @@ const pages: Record<string, { title: string; description: string; blocks: Block[
     blocks: [
       ["Hero", {
         eyebrow: "For local service businesses",
-        headline: "Own your lead pipeline. Stop renting shared leads.",
+        headline: "Run your own lead machine. Stop renting shared leads.",
         subheadline: "Four simple tools to get found on Google, turn visits into inquiries and follow up on every lead. Use one, or run the whole machine.",
         primaryCtaLabel: "Check my Google Maps ranking",
         primaryCtaHref: `${APP}/#quick-scan`,
         secondaryCtaLabel: "See pricing",
         secondaryCtaHref: "#pricing",
+        backgroundImage: "",
         overlay: "dark",
         badges: [{ text: "Free scan, no account" }, { text: "No setup fees" }, { text: "Cancel any time" }],
       }],
