@@ -12,7 +12,7 @@ const block = ([type, overrides = {}]: Block, i: number) => ({
 });
 
 const APP = "https://rank.evergreenleadsmachine.com";
-const EBOOK = "https://example.com/replace-with-gbp-ebook-signup"; // PLACEHOLDER: Kit landing page for the free GBP ebook
+const EBOOK = "https://gbp-ebook.netlify.app"; // Free GBP Bible flipbook (swap for the Kit landing page when ready)
 
 const pages: Record<string, { title: string; description: string; blocks: Block[] }> = {
   home: {
@@ -80,9 +80,9 @@ const pages: Record<string, { title: string; description: string; blocks: Block[
         ],
       }],
       ["CTABanner", {
-        heading: "Free ebook: get found on Google Maps",
-        text: "Our guide to setting up and optimizing your Google Business Profile, the first pillar. Plain steps you can finish this week.",
-        buttonLabel: "Send me the free ebook",
+        heading: "Free guide: The GBP Bible",
+        text: "Our 54-page guide to setting up and optimizing your Google Business Profile, with copy-and-paste templates and a 50-point self-audit.",
+        buttonLabel: "Read the free guide",
         buttonHref: EBOOK,
         style: "forest",
       }],
