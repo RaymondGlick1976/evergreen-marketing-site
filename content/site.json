@@ -1,0 +1,58 @@
+{
+  "business": {
+    "name": "Evergreen Leads Machine",
+    "tagline": "Rank tracking, SEO audits, a contractor CRM and a page builder for local service businesses.",
+    "phone": "",
+    "email": "sales@evergreenleadsmachine.com",
+    "street": "",
+    "city": "",
+    "state": "",
+    "postalCode": "",
+    "hours": "",
+    "serviceArea": "",
+    "areaServed": [],
+    "url": "https://evergreenleadsmachine.com",
+    "social": []
+  },
+  "theme": {
+    "scheme": "forest-green",
+    "colors": {
+      "primary": "#2f6b3f",
+      "accent": "#8a5a2b",
+      "background": "#fbfdf9",
+      "text": "#1b2a1f",
+      "surface": "#eaf3e6",
+      "dark": "#16281b"
+    },
+    "headingFont": "fraunces",
+    "bodyFont": "inter",
+    "corners": "soft"
+  },
+  "services": [
+    {
+      "title": "Rank Tracker",
+      "description": "See where you show up on Google Maps, street by street, and watch it improve week by week.",
+      "icon": "star",
+      "href": "#pricing"
+    },
+    {
+      "title": "SEO Audit",
+      "description": "On-page checks, content scores and page plans that tell you exactly what to fix.",
+      "icon": "ruler",
+      "href": "#pricing"
+    },
+    {
+      "title": "CRM",
+      "description": "Quotes, invoices, pipeline and follow-up in one place, with AI employees included.",
+      "icon": "layers",
+      "href": "#pricing"
+    },
+    {
+      "title": "Page Builder",
+      "description": "Start from a template and build a fast local-business website with blocks.",
+      "icon": "home",
+      "href": "#pricing"
+    }
+  ],
+  "locations": ""
+}
