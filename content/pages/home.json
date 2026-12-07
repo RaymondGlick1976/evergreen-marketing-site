@@ -81,7 +81,7 @@
         "id": "Pricing-3",
         "anchor": "pricing",
         "heading": "Pick one tool, or save with the bundle",
-        "intro": "Monthly, or annual for about 30% less. Page Builder is priced per client site.",
+        "intro": "Monthly, or annual and save 20% or more. Page Builder is priced per client site.",
         "columns": 4,
         "background": "cream",
         "plans": [
@@ -100,9 +100,9 @@
           {
             "name": "Rank Tracker",
             "description": "Google Maps heatmap rank tracking.",
-            "price": "$29",
+            "price": "$19",
             "period": "/month",
-            "note": "or $240/year ($20/month)",
+            "note": "or $180/year ($15/month)",
             "features": "Heatmap history\nCompetitor tracking\nEmailed reports\nWeekly keyword re-checks",
             "ctaLabel": "Get Rank Tracker",
             "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
@@ -112,9 +112,9 @@
           {
             "name": "SEO Audit",
             "description": "Know exactly what to fix on your site.",
-            "price": "$29",
+            "price": "$19",
             "period": "/month",
-            "note": "or $240/year ($20/month)",
+            "note": "or $180/year ($15/month)",
             "features": "On-page SEO checks\nContent Score\nPage plans\nFull website audits",
             "ctaLabel": "Get SEO Audit",
             "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
@@ -124,9 +124,9 @@
           {
             "name": "Page Builder",
             "description": "Your own site from a template. Priced per client site.",
-            "price": "$29",
+            "price": "$19",
             "period": "/month per site",
-            "note": "or $240/year per site",
+            "note": "or $180/year per site ($15/month)",
             "features": "Pick a template and make it yours\nEdit with the block page builder\nOne subscription per site",
             "ctaLabel": "Get Page Builder",
             "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
@@ -148,10 +148,10 @@
         "plans": [
           {
             "name": "The Evergreen Bundle",
-            "description": "CRM, Rank Tracker, SEO Audit and one Page Builder site. Worth $116/month bought separately.",
+            "description": "CRM, Rank Tracker, SEO Audit and one Page Builder site. Worth $86/month bought separately.",
             "price": "$59",
             "period": "/month",
-            "note": "or $588/year ($49/month). Extra sites are $29/month each.",
+            "note": "or $588/year ($49/month). Extra sites are $19/month each.",
             "features": "CRM with AI employees\nRank Tracker\nSEO Audit\n1 Page Builder site included",
             "ctaLabel": "Get the Bundle",
             "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
@@ -260,7 +260,7 @@
         "items": [
           {
             "question": "Can I buy just one tool?",
-            "answer": "Yes. The CRM, Rank Tracker, SEO Audit and Page Builder are each $29/month, or $240 a year. The bundle puts them together for $59/month."
+            "answer": "Yes. The CRM is $29/month or $240 a year. Rank Tracker, SEO Audit and Page Builder are each $19/month or $180 a year. The bundle puts them together for $59/month."
           },
           {
             "question": "What does the AI employees feature need?",
@@ -268,7 +268,7 @@
           },
           {
             "question": "How does Page Builder pricing work?",
-            "answer": "It is priced per client site. Each site is $29/month or $240/year, and the bundle includes one site. You can add as many extra sites as you need."
+            "answer": "It is priced per client site. Each site is $19/month or $180/year, and the bundle includes one site. You can add as many extra sites as you need."
           },
           {
             "question": "What is the difference between the CRM subscription and the Starter Kit?",
