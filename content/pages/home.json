@@ -185,6 +185,117 @@
     {
       "type": "CTABanner",
       "props": {
+        "id": "CTABanner-9",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "Talk to us",
+        "secondaryHref": "#quote",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "FAQ",
+      "props": {
+        "id": "FAQ-16",
+        "heading": "Questions",
+        "intro": "",
+        "background": "white",
+        "addSchema": "yes",
+        "items": [
+          {
+            "question": "How long before I see results?",
+            "answer": "A better page can climb within weeks, and each change takes about a month to measure fairly. Reviews, links and reputation build over months. Ads bring leads sooner, with the first weeks spent learning which ads work."
+          },
+          {
+            "question": "Do you guarantee rankings or a number of leads?",
+            "answer": "No. No one can promise that honestly. Results depend on your market, your competitors, your distance from the searcher and how fast calls are answered. What we commit to is tracking every lead and acting on what the numbers show."
+          },
+          {
+            "question": "Do I have to run ads?",
+            "answer": "No. We grow your free rankings first. Ads are for the towns your free rankings do not reach yet, and only when you want more work than the free area brings in."
+          },
+          {
+            "question": "Who owns the accounts and the work?",
+            "answer": "You do. Your Google listing, website, analytics and ad accounts stay yours. We work as a manager you add. If you stop, the accounts and their history stay with you."
+          },
+          {
+            "question": "What do you need from me?",
+            "answer": "Access to your accounts, the facts about your business, photos of real jobs, and a yes or no on new pages once a month. If you run ads, you pay the ad budget directly to Google or Facebook."
+          },
+          {
+            "question": "What kinds of businesses do you work with?",
+            "answer": "Local service businesses: contractors and home-service trades that serve customers across a set of towns."
+          }
+        ]
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-17",
+        "heading": "Prefer to do it yourself?",
+        "text": "Our rank tracker, SEO audit, CRM and page builder are available on their own.",
+        "buttonLabel": "See tools and pricing",
+        "buttonHref": "/tools/",
+        "secondaryLabel": "",
+        "secondaryHref": "",
+        "phone": "",
+        "style": "light"
+      }
+    },
+    {
+      "type": "QuoteForm",
+      "props": {
+        "id": "QuoteForm-18",
+        "heading": "Talk to us",
+        "intro": "Tell us a little about your business and what you want more of. We will reply by email or phone.",
+        "background": "cream",
+        "formName": "contact",
+        "successUrl": "/thank-you/",
+        "submitLabel": "Send my message",
+        "serviceOptions": [
+          {
+            "label": "Google Business Profile"
+          },
+          {
+            "label": "Website and SEO"
+          },
+          {
+            "label": "Leads and follow-up"
+          },
+          {
+            "label": "Paid ads"
+          },
+          {
+            "label": "All four pillars"
+          },
+          {
+            "label": "Not sure yet"
+          }
+        ],
+        "askTimeline": "no",
+        "privacyNote": "We will only use your details to respond to your request.",
+        "sidePoints": [
+          {
+            "text": "You own every account"
+          },
+          {
+            "text": "Nothing new goes live without your yes"
+          },
+          {
+            "text": "Plain-language reports"
+          }
+        ],
+        "phone": "",
+        "email": ""
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
         "id": "CTABanner-6",
         "heading": "Free guide: The GBP Bible",
         "text": "Our 54-page guide to setting up and optimizing your Google Business Profile, with copy-and-paste templates and a 50-point self-audit.",
@@ -194,20 +305,6 @@
         "secondaryHref": "",
         "phone": "",
         "style": "forest"
-      }
-    },
-    {
-      "type": "CTABanner",
-      "props": {
-        "id": "CTABanner-9",
-        "heading": "See where you rank today",
-        "text": "Run the free Google Maps scan. It takes about a minute.",
-        "buttonLabel": "Check my Google Maps ranking",
-        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
-        "secondaryLabel": "",
-        "secondaryHref": "",
-        "phone": "",
-        "style": "walnut"
       }
     },
     {

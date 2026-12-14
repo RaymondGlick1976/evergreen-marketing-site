@@ -1,0 +1,181 @@
+{
+  "root": {
+    "props": {
+      "title": "Thank You | Evergreen Leads Machine",
+      "description": "Your message has been sent to Evergreen Leads Machine. We will reply by email or phone.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "yes",
+      "localBusinessSchema": "no"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "Message sent",
+        "headline": "Thank you. We have your message.",
+        "subheadline": "We will reply by email or phone. While you wait, you can check where you rank on Google Maps.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "Back to home",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-2",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "Tools",
+            "links": [
+              {
+                "label": "All tools",
+                "href": "/tools/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/tools/#pricing"
+              },
+              {
+                "label": "Bundle",
+                "href": "/tools/#bundle"
+              },
+              {
+                "label": "CRM Starter Kit",
+                "href": "/tools/#starter-kit"
+              }
+            ]
+          },
+          {
+            "title": "Account",
+            "links": [
+              {
+                "label": "Sign in",
+                "href": "https://rank.evergreenleadsmachine.com/login"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          },
+          {
+            "title": "Google Business Profile",
+            "links": [
+              {
+                "label": "Profile optimization",
+                "href": "/google-business-profile-optimization/"
+              },
+              {
+                "label": "Monthly profile management",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              }
+            ]
+          },
+          {
+            "title": "Website and SEO",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Leads and follow-up",
+            "links": [
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Paid ads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}
