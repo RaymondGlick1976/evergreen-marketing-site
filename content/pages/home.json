@@ -37,6 +37,47 @@
     {
       "type": "Services",
       "props": {
+        "id": "Services-12",
+        "heading": "Four pillars. One lead machine.",
+        "intro": "Each pillar does one job. Together they get you found, turn visitors into enquiries and make sure no lead is forgotten.",
+        "columns": 4,
+        "background": "white",
+        "source": "custom",
+        "items": [
+          {
+            "title": "Google Business Profile",
+            "description": "Be easy to find and trust on the map. We set up your Google listing completely, keep it current and help you build reviews.",
+            "icon": "star",
+            "linkLabel": "How we do it",
+            "linkHref": "/google-business-profile-optimization/"
+          },
+          {
+            "title": "Website and SEO",
+            "description": "Turn local searches into enquiries. One clear page for each service and town, improved every week and measured.",
+            "icon": "layers",
+            "linkLabel": "How we do it",
+            "linkHref": "/website-structure/"
+          },
+          {
+            "title": "Leads and follow-up",
+            "description": "Reply fast and never lose a lead. Every enquiry goes into one customer system, with follow-up that keeps going until there is an answer.",
+            "icon": "shield-check",
+            "linkLabel": "How we do it",
+            "linkHref": "/lead-funnel/"
+          },
+          {
+            "title": "Paid ads",
+            "description": "Add demand only where you need it. Ads cover the towns your free rankings do not reach yet, judged on what a real lead costs.",
+            "icon": "sparkles",
+            "linkLabel": "How we do it",
+            "linkHref": "/ads-machine/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Services",
+      "props": {
         "id": "Services-2",
         "heading": "Four tools. One machine.",
         "intro": "Each tool works on its own. Together they cover finding, converting and following up.",
@@ -157,43 +198,6 @@
             "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
             "highlight": "yes",
             "badge": "Best value"
-          }
-        ]
-      }
-    },
-    {
-      "type": "ProcessSteps",
-      "props": {
-        "id": "ProcessSteps-5",
-        "heading": "Built on five pillars",
-        "intro": "Every Evergreen tool serves one of five connected pillars. Paid ads come last, only when you have the capacity.",
-        "layout": "horizontal",
-        "background": "white",
-        "steps": [
-          {
-            "title": "Google Business Profile",
-            "description": "Be easy to find and trust on the map.",
-            "duration": "Pillar 1"
-          },
-          {
-            "title": "Website and SEO",
-            "description": "Turn local searches into inquiries.",
-            "duration": "Pillar 2"
-          },
-          {
-            "title": "CRM and follow-up",
-            "description": "Reply fast and never lose a lead.",
-            "duration": "Pillar 3"
-          },
-          {
-            "title": "Social proof",
-            "description": "Reviews and projects build recognition.",
-            "duration": "Pillar 4"
-          },
-          {
-            "title": "Paid ads (optional)",
-            "description": "Add demand only when you are ready.",
-            "duration": "Pillar 5"
           }
         ]
       }
