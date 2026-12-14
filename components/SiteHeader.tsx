@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export type NavLink = { label: string; href: string };
 export type NavGroup = { label: string; links: NavLink[] };
-export type NavData = { groups: NavGroup[]; cta?: NavLink };
+export type NavData = { groups: NavGroup[]; cta?: NavLink; secondaryCta?: NavLink };
 
 /** Site-wide top menu. Edit the items in content/nav.json. Dropdowns open on hover, focus or tap. */
 export function SiteHeader({ name, nav }: { name: string; nav: NavData }) {
@@ -48,10 +48,19 @@ export function SiteHeader({ name, nav }: { name: string; nav: NavData }) {
           </ul>
         </nav>
 
-        {nav.cta && (
-          <Button asChild size="sm" className="hidden xl:inline-flex">
-            <a href={nav.cta.href}>{nav.cta.label}</a>
-          </Button>
+        {(nav.cta || nav.secondaryCta) && (
+          <div className="hidden items-center gap-2 xl:flex">
+            {nav.secondaryCta && (
+              <Button asChild size="sm" variant="outline">
+                <a href={nav.secondaryCta.href}>{nav.secondaryCta.label}</a>
+              </Button>
+            )}
+            {nav.cta && (
+              <Button asChild size="sm">
+                <a href={nav.cta.href}>{nav.cta.label}</a>
+              </Button>
+            )}
+          </div>
         )}
 
         <button
@@ -85,8 +94,13 @@ export function SiteHeader({ name, nav }: { name: string; nav: NavData }) {
             </details>
           ))}
           {nav.cta && (
-            <Button asChild className="my-3 w-full">
-              <a href={nav.cta.href}>{nav.cta.label}</a>
+            <Button asChild className="mt-3 w-full">
+              <a href={nav.cta.href} onClick={() => setOpen(false)}>{nav.cta.label}</a>
+            </Button>
+          )}
+          {nav.secondaryCta && (
+            <Button asChild variant="outline" className="my-3 w-full">
+              <a href={nav.secondaryCta.href}>{nav.secondaryCta.label}</a>
             </Button>
           )}
         </nav>

@@ -98,6 +98,10 @@
     }
   ],
   "cta": {
+    "label": "Talk to us",
+    "href": "/#quote"
+  },
+  "secondaryCta": {
     "label": "Free scan",
     "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
   }

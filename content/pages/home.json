@@ -183,6 +183,14 @@
       }
     },
     {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-19",
+        "background": "white",
+        "content": "<h2>Built by a contractor, for contractors</h2><p>Evergreen Leads Machine is run by Raymond Glick, who also owns Homestead Cabinet Design, a cabinet refacing and refinishing shop in Palmer, Massachusetts.</p><p>Homestead serves 203 towns across Western Massachusetts and Northern Connecticut. The methods and tools on this site were built for that shop first.</p><p>That is why everything here is explained in plain language and judged on one thing: calls and enquiries from real customers.</p>"
+      }
+    },
+    {
       "type": "CTABanner",
       "props": {
         "id": "CTABanner-9",
