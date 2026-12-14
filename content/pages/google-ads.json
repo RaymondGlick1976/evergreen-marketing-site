@@ -19,8 +19,8 @@
         "subheadline": "Google Ads puts you in front of people at the moment they search for your service. We start small with search ads, track every call and form, and raise spending only after the numbers show which ads bring leads.",
         "primaryCtaLabel": "Check my Google Maps ranking",
         "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
-        "secondaryCtaLabel": "All services",
-        "secondaryCtaHref": "/",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": "",
         "backgroundImage": "",
         "overlay": "dark",
         "align": "left",
@@ -43,8 +43,8 @@
         "text": "Run the free Google Maps scan. It takes about a minute.",
         "buttonLabel": "Check my Google Maps ranking",
         "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
-        "secondaryLabel": "All services",
-        "secondaryHref": "/",
+        "secondaryLabel": "",
+        "secondaryHref": "",
         "phone": "",
         "style": "walnut"
       }
@@ -62,7 +62,28 @@
         "hours": "",
         "columns": [
           {
-            "title": "SEO services",
+            "title": "Google Business Profile",
+            "links": [
+              {
+                "label": "Profile optimization",
+                "href": "/google-business-profile-optimization/"
+              },
+              {
+                "label": "Monthly profile management",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              }
+            ]
+          },
+          {
+            "title": "Website and SEO",
             "links": [
               {
                 "label": "First-look SEO checks",
@@ -89,18 +110,6 @@
                 "href": "/search-console/"
               },
               {
-                "label": "Local rank tracking",
-                "href": "/local-rank-tracking/"
-              },
-              {
-                "label": "Google Business Profile",
-                "href": "/google-business-profile/"
-              },
-              {
-                "label": "Reviews",
-                "href": "/reviews/"
-              },
-              {
                 "label": "Blog posts",
                 "href": "/blog-posts/"
               },
@@ -111,7 +120,24 @@
             ]
           },
           {
-            "title": "Ads and leads",
+            "title": "Leads and follow-up",
+            "links": [
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Paid ads",
             "links": [
               {
                 "label": "The Ads Machine",
@@ -128,18 +154,6 @@
               {
                 "label": "Retargeting ads",
                 "href": "/retargeting-ads/"
-              },
-              {
-                "label": "Lead funnels",
-                "href": "/lead-funnel/"
-              },
-              {
-                "label": "Lead magnets",
-                "href": "/lead-magnets/"
-              },
-              {
-                "label": "Lead follow-up and CRM",
-                "href": "/lead-follow-up/"
               }
             ]
           },
@@ -148,10 +162,6 @@
             "links": [
               {
                 "label": "Home",
-                "href": "/"
-              },
-              {
-                "label": "All services",
                 "href": "/"
               },
               {

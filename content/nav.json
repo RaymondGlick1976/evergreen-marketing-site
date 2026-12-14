@@ -1,0 +1,104 @@
+{
+  "groups": [
+    {
+      "label": "Google Business Profile",
+      "links": [
+        {
+          "label": "Profile optimization",
+          "href": "/google-business-profile-optimization/"
+        },
+        {
+          "label": "Monthly profile management",
+          "href": "/google-business-profile/"
+        },
+        {
+          "label": "Reviews",
+          "href": "/reviews/"
+        },
+        {
+          "label": "Local rank tracking",
+          "href": "/local-rank-tracking/"
+        }
+      ]
+    },
+    {
+      "label": "Website and SEO",
+      "links": [
+        {
+          "label": "First-look SEO checks",
+          "href": "/seo-first-look/"
+        },
+        {
+          "label": "What Google trusts",
+          "href": "/what-google-trusts/"
+        },
+        {
+          "label": "Technical SEO audit",
+          "href": "/technical-seo-audit/"
+        },
+        {
+          "label": "On-page SEO",
+          "href": "/on-page-seo/"
+        },
+        {
+          "label": "Website structure",
+          "href": "/website-structure/"
+        },
+        {
+          "label": "Search Console growth",
+          "href": "/search-console/"
+        },
+        {
+          "label": "Blog posts",
+          "href": "/blog-posts/"
+        },
+        {
+          "label": "SEO in plain English",
+          "href": "/seo-glossary/"
+        }
+      ]
+    },
+    {
+      "label": "Leads and follow-up",
+      "links": [
+        {
+          "label": "Lead funnels",
+          "href": "/lead-funnel/"
+        },
+        {
+          "label": "Lead magnets",
+          "href": "/lead-magnets/"
+        },
+        {
+          "label": "Lead follow-up and CRM",
+          "href": "/lead-follow-up/"
+        }
+      ]
+    },
+    {
+      "label": "Paid ads",
+      "links": [
+        {
+          "label": "The Ads Machine",
+          "href": "/ads-machine/"
+        },
+        {
+          "label": "Google Ads",
+          "href": "/google-ads/"
+        },
+        {
+          "label": "Facebook and Instagram ads",
+          "href": "/facebook-instagram-ads/"
+        },
+        {
+          "label": "Retargeting ads",
+          "href": "/retargeting-ads/"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "label": "Free scan",
+    "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+  }
+}

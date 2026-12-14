@@ -11,13 +11,13 @@
       "type": "Hero",
       "props": {
         "id": "Hero-1",
-        "eyebrow": "For local service businesses",
-        "headline": "Run your own lead machine. Stop renting shared leads.",
-        "subheadline": "Four simple tools to get found on Google, turn visits into inquiries and follow up on every lead. Use one, or run the whole machine.",
+        "eyebrow": "Lead generation for local service businesses",
+        "headline": "Get found on Google. Turn searches into booked jobs.",
+        "subheadline": "We build your lead machine on four pillars: your Google Business Profile, your website and SEO, fast lead follow-up, and paid ads only where your free rankings do not reach yet.",
         "primaryCtaLabel": "Check my Google Maps ranking",
         "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
-        "secondaryCtaLabel": "See pricing",
-        "secondaryCtaHref": "#pricing",
+        "secondaryCtaLabel": "See the four pillars",
+        "secondaryCtaHref": "#services",
         "backgroundImage": "",
         "overlay": "dark",
         "align": "left",
@@ -26,20 +26,12 @@
             "text": "Free scan, no account"
           },
           {
-            "text": "No setup fees"
+            "text": "You own every account"
           },
           {
-            "text": "Cancel any time"
+            "text": "Plain-language reports"
           }
         ]
-      }
-    },
-    {
-      "type": "ArticleText",
-      "props": {
-        "id": "ArticleText-11",
-        "background": "cream",
-        "content": "<h2>Services we offer, and how we do them</h2><p>Each page explains one service in plain language: what we do, what we need from you and what to expect.</p><h3>SEO services</h3><ul><li><a href=\"/seo-first-look/\">First-look SEO checks</a></li><li><a href=\"/what-google-trusts/\">What Google trusts</a></li><li><a href=\"/technical-seo-audit/\">Technical SEO audit</a></li><li><a href=\"/on-page-seo/\">On-page SEO</a></li><li><a href=\"/website-structure/\">Website structure</a></li><li><a href=\"/search-console/\">Search Console growth</a></li><li><a href=\"/local-rank-tracking/\">Local rank tracking</a></li><li><a href=\"/google-business-profile/\">Google Business Profile</a></li><li><a href=\"/reviews/\">Reviews</a></li><li><a href=\"/blog-posts/\">Blog posts</a></li><li><a href=\"/seo-glossary/\">SEO in plain English</a></li></ul><h3>Paid ads</h3><ul><li><a href=\"/ads-machine/\">The Ads Machine</a></li><li><a href=\"/google-ads/\">Google Ads</a></li><li><a href=\"/facebook-instagram-ads/\">Facebook and Instagram ads</a></li><li><a href=\"/retargeting-ads/\">Retargeting ads</a></li></ul><h3>Leads and follow-up</h3><ul><li><a href=\"/lead-funnel/\">Lead funnels</a></li><li><a href=\"/lead-magnets/\">Lead magnets</a></li><li><a href=\"/lead-follow-up/\">Lead follow-up and CRM</a></li></ul>"
       }
     },
     {
@@ -346,7 +338,28 @@
             ]
           },
           {
-            "title": "SEO services",
+            "title": "Google Business Profile",
+            "links": [
+              {
+                "label": "Profile optimization",
+                "href": "/google-business-profile-optimization/"
+              },
+              {
+                "label": "Monthly profile management",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              }
+            ]
+          },
+          {
+            "title": "Website and SEO",
             "links": [
               {
                 "label": "First-look SEO checks",
@@ -373,18 +386,6 @@
                 "href": "/search-console/"
               },
               {
-                "label": "Local rank tracking",
-                "href": "/local-rank-tracking/"
-              },
-              {
-                "label": "Google Business Profile",
-                "href": "/google-business-profile/"
-              },
-              {
-                "label": "Reviews",
-                "href": "/reviews/"
-              },
-              {
                 "label": "Blog posts",
                 "href": "/blog-posts/"
               },
@@ -395,7 +396,24 @@
             ]
           },
           {
-            "title": "Ads and leads",
+            "title": "Leads and follow-up",
+            "links": [
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Paid ads",
             "links": [
               {
                 "label": "The Ads Machine",
@@ -412,18 +430,6 @@
               {
                 "label": "Retargeting ads",
                 "href": "/retargeting-ads/"
-              },
-              {
-                "label": "Lead funnels",
-                "href": "/lead-funnel/"
-              },
-              {
-                "label": "Lead magnets",
-                "href": "/lead-magnets/"
-              },
-              {
-                "label": "Lead follow-up and CRM",
-                "href": "/lead-follow-up/"
               }
             ]
           }

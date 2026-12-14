@@ -1,0 +1,96 @@
+"use client";
+import { useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+export type NavLink = { label: string; href: string };
+export type NavGroup = { label: string; links: NavLink[] };
+export type NavData = { groups: NavGroup[]; cta?: NavLink };
+
+/** Site-wide top menu. Edit the items in content/nav.json. Dropdowns open on hover, focus or tap. */
+export function SiteHeader({ name, nav }: { name: string; nav: NavData }) {
+  const [open, setOpen] = useState(false);
+  if (!nav.groups?.length) return null;
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+        <a href="/" className="font-[family-name:var(--site-font-heading)] text-lg font-bold leading-tight">
+          {name}
+        </a>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center">
+            {nav.groups.map((g, i) => (
+              <li key={g.label} className="group relative">
+                <button type="button" aria-haspopup="true" className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold hover:bg-muted">
+                  {g.label}
+                  <ChevronDown className="h-4 w-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+                </button>
+                <div
+                  className={cn(
+                    "invisible absolute top-full z-50 w-72 pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100",
+                    i >= nav.groups.length / 2 ? "right-0" : "left-0"
+                  )}
+                >
+                  <ul className="rounded-lg border bg-card p-2 shadow-lg">
+                    {g.links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} className="block rounded-md px-3 py-2 text-sm hover:bg-muted">
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {nav.cta && (
+          <Button asChild size="sm" className="hidden xl:inline-flex">
+            <a href={nav.cta.href}>{nav.cta.label}</a>
+          </Button>
+        )}
+
+        <button
+          type="button"
+          className="rounded-md p-2 hover:bg-muted lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {open && (
+        <nav aria-label="Main" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t bg-background px-5 py-3 lg:hidden">
+          {nav.groups.map((g) => (
+            <details key={g.label} className="group border-b last:border-b-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-semibold [&::-webkit-details-marker]:hidden">
+                {g.label}
+                <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" />
+              </summary>
+              <ul className="pb-3">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="block rounded-md px-3 py-2 hover:bg-muted">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          {nav.cta && (
+            <Button asChild className="my-3 w-full">
+              <a href={nav.cta.href}>{nav.cta.label}</a>
+            </Button>
+          )}
+        </nav>
+      )}
+    </header>
+  );
+}

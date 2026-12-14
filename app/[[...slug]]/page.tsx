@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageRender } from "@/components/PageRender";
+import { SiteHeader } from "@/components/SiteHeader";
+import { readNav } from "@/lib/nav";
 import { listPageSlugs, readPage } from "@/lib/pages";
 import { listPosts } from "@/lib/posts";
 import { readSiteSettings } from "@/lib/site-settings";
@@ -36,6 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   if (!data) notFound();
   return (
     <>
+      <SiteHeader name={readSiteSettings().business.name} nav={readNav()} />
       <PageRender data={data} posts={listPosts()} />
       {getRoot(data).localBusinessSchema !== "no" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(localBusinessJsonLd(readSiteSettings())) }} />}
     </>

@@ -44,6 +44,7 @@
 }
 
 @layer base {
+  html { scroll-padding-top: 5rem; }
   * { border-color: var(--border); }
   body { background: var(--background); color: var(--foreground); font-family: var(--site-font-body, var(--font-sans)); }
   h1, h2, h3 { font-family: var(--site-font-heading, var(--font-heading)); letter-spacing: -0.01em; }
