@@ -76,6 +76,113 @@
       }
     },
     {
+      "type": "Services",
+      "props": {
+        "id": "Services-13",
+        "heading": "Free rankings first. Ads for the rest.",
+        "intro": "We work to grow the area where you show up on Google for free, and use ads only for the towns your free rankings do not reach yet.",
+        "columns": 3,
+        "background": "cream",
+        "source": "custom",
+        "items": [
+          {
+            "title": "Grow the free area first",
+            "description": "Your Google listing, your reviews and website pages for more towns push your free rankings outward. That work keeps paying after an ad budget stops.",
+            "icon": "star",
+            "linkLabel": "How we track it",
+            "linkHref": "/local-rank-tracking/"
+          },
+          {
+            "title": "Advertise only where you do not rank",
+            "description": "Ads target the towns at the edge of your area. Towns where you already rank near the top are left out, so you do not pay for calls you would have got for free.",
+            "icon": "sparkles",
+            "linkLabel": "How the Ads Machine works",
+            "linkHref": "/ads-machine/"
+          },
+          {
+            "title": "Shrink the ad area over time",
+            "description": "When a town starts ranking on its own, it comes off the ad list. That budget moves further out or is saved.",
+            "icon": "layers",
+            "linkLabel": "",
+            "linkHref": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "ProcessSteps",
+      "props": {
+        "id": "ProcessSteps-14",
+        "heading": "How it works",
+        "intro": "A fixed rhythm, so small fixes go out every week and bigger decisions come to you once a month.",
+        "layout": "horizontal",
+        "background": "white",
+        "steps": [
+          {
+            "title": "First look",
+            "description": "A set of simple checks shows where you stand against your local competitors and where the work should start.",
+            "duration": "About an hour"
+          },
+          {
+            "title": "Set up the foundation",
+            "description": "Your Google Business Profile, your website structure and your lead tracking are put right, so everything after can be measured.",
+            "duration": "First 30 days"
+          },
+          {
+            "title": "Weekly fixes",
+            "description": "Small changes to pages that already exist go out every week, each one logged with its date and the numbers behind it.",
+            "duration": "Every week"
+          },
+          {
+            "title": "Monthly report",
+            "description": "One plain-language report: what changed, what it did, and a short list of new pages or tests for you to approve.",
+            "duration": "Every month"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Services",
+      "props": {
+        "id": "Services-15",
+        "heading": "How we work with you",
+        "intro": "Four rules we keep on every account.",
+        "columns": 4,
+        "background": "cream",
+        "source": "custom",
+        "items": [
+          {
+            "title": "You own every account",
+            "description": "Your Google listing, website, analytics and ad accounts stay yours. We work as a manager you add, and you can remove that access at any time.",
+            "icon": "shield-check",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "Nothing new goes live without your yes",
+            "description": "New pages, blog posts, ads and budget increases wait for your approval. Small fixes to existing pages are logged so you can see every one.",
+            "icon": "door-open",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "Only facts you have confirmed",
+            "description": "We write what you have told us is true about your business. Anything we cannot confirm is left out.",
+            "icon": "ruler",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "No tricks",
+            "description": "No bought reviews, bought links, keyword stuffing or fake addresses. We only do what we would be glad to explain to Google and to your customers.",
+            "icon": "wrench",
+            "linkLabel": "What Google trusts",
+            "linkHref": "/what-google-trusts/"
+          }
+        ]
+      }
+    },
+    {
       "type": "CTABanner",
       "props": {
         "id": "CTABanner-6",
