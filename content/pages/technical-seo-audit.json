@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How the Technical SEO Audit Works | Evergreen Leads Machine",
+      "description": "What our technical SEO audit checks on each page and across the site, how the speed test and score work, and what it does not cover yet.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "SEO services",
+        "headline": "How the technical SEO audit works",
+        "subheadline": "The technical audit checks whether Google can read your website properly and whether pages load fast enough. It crawls the site, lists the problems by severity, and gives one score.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>Two sizes of audit</h2><ul><li><strong>Homepage audit:</strong> one check of the homepage only.</li><li><strong>Full audit:</strong> a crawl of up to 50 pages, plus checks that need the whole site, such as broken links.</li></ul><p>Both run Google's own speed test on the homepage, for phones and for desktop computers.</p><h2>What it checks on each page</h2><p>Critical issues:</p><ul><li><strong>Secure address:</strong> any page loads over http and not https.</li><li><strong>Page title:</strong> missing.</li><li><strong>Description:</strong> missing.</li><li><strong>Main heading:</strong> missing.</li></ul><p>Warnings:</p><ul><li><strong>Page title length:</strong> over 60 characters, or under 30.</li><li><strong>Main heading:</strong> more than one on a page.</li><li><strong>Thin content:</strong> fewer than 300 words.</li><li><strong>Images:</strong> missing a text description.</li><li><strong>Load time:</strong> over 3 seconds.</li></ul><h2>What it checks across the site (full audit only)</h2><ul><li><strong>Broken links:</strong> links that point to pages that no longer exist.</li><li><strong>Duplicate content:</strong> pages that are copies of each other.</li><li><strong>Redirect loops:</strong> addresses that send visitors in a circle.</li></ul><h2>The speed test</h2><ul><li><strong>Phone performance score:</strong> Google's overall speed grade on a phone. Under 50 is critical; 50 to 89 is a warning.</li><li><strong>Main content load time:</strong> how long until the main part of the page appears. Over 2.5 seconds is a warning; over 4 seconds is critical.</li><li><strong>Layout shift:</strong> whether the page jumps around while loading. A score over 0.1 is a warning; over 0.25 is critical.</li><li><strong>Blocking time:</strong> how long the page is frozen while it loads. Over 200 milliseconds is a warning; over 600 is critical.</li></ul><p>Where Google has enough real-visitor data for your site, the audit also reports how fast pages load and respond for actual visitors.</p><h2>How the score works</h2><p>The score starts from the crawler's own rating of the pages. Each critical issue takes off 15 points and each warning takes off 5. Speed issues are listed in the report but do not change the score.</p><h2>What it does not check yet</h2><p>These are planned and not part of the audit today:</p><ul><li>The robots file and whether AI crawlers are allowed</li><li>The sitemap</li><li>Canonical tags and pages hidden from Google</li><li>Structured data</li><li>Social sharing tags</li><li>Internal link depth and pages with no links to them</li><li>Backlinks from other websites</li><li>Consistency of your name, address and phone number across the web</li><li>Whether Google has actually indexed each page</li><li>Accessibility</li></ul><h2>What to expect</h2><ul><li><strong>Fix critical issues first.</strong> They are the ones that can stop a page from ranking at all.</li><li><strong>A clean audit does not mean you rank.</strong> It means nothing technical is holding the site back. <a href=\"/on-page-seo/\">Content</a>, <a href=\"/reviews/\">reviews</a> and competition decide the rest.</li><li><strong>Speed scores vary from run to run.</strong> A few points of movement is normal.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

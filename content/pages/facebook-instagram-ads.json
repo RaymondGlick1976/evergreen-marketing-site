@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How We Run Your Facebook and Instagram Ads | Evergreen Leads",
+      "description": "How we use Facebook and Instagram ads to show your real work to local homeowners, send them to a page built to book, and track every lead.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "Paid ads",
+        "headline": "How we run your Facebook and Instagram ads",
+        "subheadline": "Facebook and Instagram ads reach local homeowners who are not searching yet. We show your real work to the right people nearby, send them to a page built to book a consultation, and track every lead.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>How these ads differ from Google Ads</h2><ul><li><strong>Who sees them.</strong> Google Ads: people searching for your service right now. Facebook and Instagram ads: people scrolling, chosen by location and interests.</li><li><strong>What catches attention.</strong> Google Ads: the words of the ad. Facebook and Instagram ads: the photo or video.</li><li><strong>What they do best.</strong> Google Ads: capture demand that already exists. Facebook and Instagram ads: create interest and stay in front of past visitors.</li><li><strong>How fast leads come.</strong> Google Ads: sooner. Facebook and Instagram ads: slower, and often after several views.</li></ul><p>For most local service businesses, <a href=\"/google-ads/\">Google search ads</a> come first. Facebook and Instagram are added once those are bringing leads at a known cost.</p><h2>Who we show the ads to</h2><ul><li><strong>Warm audience:</strong> people who have already visited your website or engaged with your page. They know you, so these ads are the cheapest leads.</li><li><strong>Lookalike audience:</strong> people nearby whom Facebook judges to be similar to your past visitors and customers. This is how new people find you.</li><li><strong>Your service area only.</strong> Ads are limited to the towns you actually serve.</li></ul><p>Each audience runs with its own small daily budget, so one cannot use up the money meant for the other.</p><h2>What the ads look like</h2><ul><li><strong>Real jobs, not stock photos.</strong> Before-and-after pictures and short videos of finished work do best.</li><li><strong>One clear offer,</strong> such as a free in-home quote.</li><li><strong>Your own words.</strong> The ad copy uses facts you have confirmed and nothing else.</li><li><strong>Several versions.</strong> We run a few photos or videos against each other and keep the ones that bring leads.</li></ul><h2>Where the click goes</h2><p>Clicks go to an offer page built for the ad, not to your homepage.</p><ul><li><strong>No site menu,</strong> so the only choices are to book or to call.</li><li><strong>Your Google reviews, a short video and a before-and-after gallery.</strong></li><li><strong>A booking form on the page.</strong></li><li><strong>Hidden from Google search,</strong> so it does not compete with your regular service pages.</li></ul><h2>Tracking</h2><ul><li><strong>A small piece of code on your site (the Meta Pixel)</strong> tells Facebook when a visitor arrives from an ad.</li><li><strong>A form submission is counted as a lead.</strong></li><li><strong>A booked appointment is counted separately,</strong> so we can tell enquiries from real bookings.</li><li><strong>We test the tracking with a live form submission before spending anything.</strong></li></ul><h2>How we build and run a campaign</h2><ol><li><strong>Prepare everything first:</strong> the offer, the ad copy, the photos and videos, the audiences and the offer page.</li><li><strong>Launch small,</strong> with a low daily budget on each audience.</li><li><strong>Let it learn.</strong> Reach and leads are low in the first weeks, and that is expected.</li><li><strong>Add and replace ads</strong> as the results show which photos, videos and audiences work.</li><li><strong>Increase the budget</strong> only for the audience and ads that are bringing leads.</li></ol><h2>What we need from you</h2><ul><li><strong>Access to your Facebook Page and ad account.</strong> You add us as a partner. You keep ownership and pay Facebook directly.</li><li><strong>Confirmation of who controls your business account and website domain on Facebook.</strong> If a past agency or web designer set these up, it can block parts of the setup, so it is worth sorting out first.</li><li><strong>Photos and videos of finished jobs.</strong> This matters more here than anywhere else.</li><li><strong>A monthly budget</strong> for at least two to three months.</li><li><strong>Feedback on lead quality.</strong></li></ul><h2>What to expect</h2><ul><li><strong>Slower than Google.</strong> People were not looking for you when they saw the ad, so many need to see it several times.</li><li><strong>More enquiries that are not ready to buy.</strong> That is why the offer page gives people a way to book now and a way to stay in touch.</li><li><strong>Ads wear out.</strong> The same photo shown for weeks stops working, so new photos and videos keep the results up.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How Google Reviews Help You Get Found | Evergreen Leads",
+      "description": "How we track your Google reviews each month, reply to them, and help you ask for more in a way that follows Google's rules.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "SEO services",
+        "headline": "How reviews help you get found",
+        "subheadline": "Reviews do two jobs: Google uses them when deciding which local businesses to show, and customers read them before they call. We track your reviews monthly, reply to them, and help you ask for more in a way that follows Google's rules.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>What we track</h2><ul><li><strong>How many reviews you have</strong> and how many are new each month.</li><li><strong>Your average rating.</strong></li><li><strong>The most recent reviews</strong> and whether each has a reply.</li></ul><h2>The marks we aim for</h2><p>Our <a href=\"/google-business-profile/\">monthly profile audit</a> gives full marks for reviews at these levels:</p><ul><li><strong>Average rating:</strong> full marks at 4.5 or higher. A rating below average is flagged as a warning.</li><li><strong>Number of reviews:</strong> full marks at 50 or more. Fewer than 25 is flagged as a warning.</li></ul><p>These are the audit's own thresholds, not a Google rule. They are a sensible target for a local service business.</p><h2>How replies are handled</h2><ul><li><strong>4 and 5 star reviews</strong> get a prompt reply.</li><li><strong>1 to 3 star reviews</strong> get a drafted reply that is sent to you first. Nothing is posted until you approve it.</li><li><strong>Replies are for future customers too.</strong> A calm, specific answer to a complaint is read by everyone who looks at your listing afterwards.</li></ul><h2>Asking for reviews</h2><ul><li><strong>Ask every happy customer,</strong> soon after the job is finished.</li><li><strong>Make it one tap.</strong> Send the direct review link from your Google listing by text or email.</li><li><strong>Ask for detail.</strong> A review that names the service and the town helps more than \"great job\".</li><li><strong>Do not offer anything in return.</strong> Google does not allow discounts, gifts or payment for reviews.</li><li><strong>Do not ask only the customers you think will be positive.</strong> Google does not allow steering unhappy customers away from leaving a review.</li></ul><h2>What to expect</h2><ul><li><strong>A steady trickle beats a burst.</strong> A few new reviews every month looks natural and keeps the listing current.</li><li><strong>A few critical reviews are normal.</strong> A perfect score with a handful of reviews is less convincing than 4.8 with many.</li><li><strong>You cannot delete a review you disagree with.</strong> Reviews that break Google's rules can be reported for removal, and the decision is Google's.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

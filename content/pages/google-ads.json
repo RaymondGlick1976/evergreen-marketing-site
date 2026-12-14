@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How We Run Your Google Ads for Local Leads | Evergreen Leads",
+      "description": "How we build, track and tune Google search ads for a local service business: one campaign per service, real lead tracking, and slow, proven scaling.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "Paid ads",
+        "headline": "How we run your Google Ads",
+        "subheadline": "Google Ads puts you in front of people at the moment they search for your service. We start small with search ads, track every call and form, and raise spending only after the numbers show which ads bring leads.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>Where Google ads appear</h2><p>Search ads show at the top of Google's results when someone types a search such as a service plus \"near me\". You pay only when someone clicks. This is the starting point for almost every local service business, because the person searching already wants the work done.</p><p>Google also sells picture ads on other websites (display ads) and ads that follow past visitors around (<a href=\"/retargeting-ads/\">retargeting</a>). We add those only after search ads are producing leads.</p><h2>How a campaign is built</h2><ul><li><strong>One campaign per service.</strong> Each service gets its own budget, ads and landing page, so you can see what each one costs and returns.</li><li><strong>Towns are set in the campaign's location settings.</strong> We do not put town names into the keywords. In small towns, keywords with a town name often get too few searches for Google to run them at all.</li><li><strong>Only people who are in your area see the ads.</strong> Google's default also includes people who merely show interest in a place. We switch that off.</li><li><strong>Towns where you already rank well for free are left out,</strong> so the budget goes to the areas your free rankings do not reach.</li><li><strong>An ad schedule matches when you can answer.</strong> Ads run during the hours someone can pick up the phone or reply.</li><li><strong>Irrelevant searches are blocked.</strong> Each week we read the actual searches that triggered your ads and block the ones that have nothing to do with your work.</li></ul><h2>The landing page</h2><p>Ad clicks go to a page built for that one service, not to your homepage.</p><ul><li><strong>No site menu.</strong> A visitor can book or call, and nothing else pulls them away.</li><li><strong>One service, one offer, one form.</strong></li><li><strong>Proof up front:</strong> your Google reviews and real before-and-after photos.</li><li><strong>A second option for people not ready to book,</strong> such as a catalog or guide in exchange for an email address. That is a <a href=\"/lead-magnets/\">lead magnet</a>.</li></ul><h2>Tracking</h2><p>Before any ad runs, we set up tracking so Google can tell a lead from a click.</p><ul><li><strong>Consultation requests and form submissions</strong> are counted as the main result.</li><li><strong>Phone calls</strong> from the ad and from the landing page are counted.</li><li><strong>Each result is given a value,</strong> so the reports show what the leads are worth against what they cost.</li></ul><h2>How bidding works</h2><ol><li><strong>Start with a click target and a cap.</strong> A new campaign has no history, so we tell Google to get clicks and set a ceiling on the price of each one.</li><li><strong>Switch to lead-based bidding once there is history.</strong> After roughly 15 to 20 tracked leads, Google has enough to aim for leads directly.</li><li><strong>Change one thing at a time.</strong> After any real change we leave the campaign for 3 to 4 weeks before judging it.</li><li><strong>Scale slowly.</strong> A campaign's budget goes up only after it has produced a few more leads at a steady cost.</li></ol><h2>What we do not do</h2><ul><li><strong>We do not accept Google's automatic recommendations by default.</strong> Many of them widen your keywords and raise spending without bringing better leads.</li><li><strong>We do not chase Google's \"optimization score\".</strong> It measures how many of Google's suggestions you accepted, not how many leads you got.</li><li><strong>We do not declare a winner early.</strong> With only a handful of leads, the difference between two ads is usually chance.</li></ul><h2>What we need from you</h2><ul><li><strong>Access to your Google Ads account.</strong> You approve a link request from our manager account. You keep ownership and pay Google directly.</li><li><strong>A monthly budget</strong> you are comfortable with for at least two to three months.</li><li><strong>Photos of finished work and your best reviews</strong> for the landing page.</li><li><strong>Feedback on lead quality,</strong> so we know which leads became jobs.</li></ul><h2>What to expect</h2><ul><li><strong>The first month is mostly learning.</strong> Cost per lead is usually highest at the start.</li><li><strong>Search ads stop when the budget stops.</strong> That is why we work on your free rankings at the same time.</li><li><strong>Small budgets take longer to prove out,</strong> because a fair comparison needs enough leads.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

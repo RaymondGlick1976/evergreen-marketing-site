@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "What Google Trusts: Local Ranking Signals | Evergreen Leads",
+      "description": "The signals behind top local rankings, why one relevant page beats many loose ones, why tricks never pay, and how we apply all of it to your website.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "SEO services",
+        "headline": "What Google trusts: the signals behind top rankings, and why relevance beats quantity",
+        "subheadline": "Google ranks the result it judges most relevant to the search and most trustworthy to send someone to. A page that answers one search precisely, from a business Google has good reason to trust, beats a larger site full of loosely related pages.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>How Google decides, in plain terms</h2><p>For local searches, Google itself names three things:</p><ul><li><strong>Relevance:</strong> how well your listing and your page match what the person searched for. You can change this, and it is where most of the work goes.</li><li><strong>Distance:</strong> how far your business is from the searcher, or from the place named in the search. You can hardly change it. It is why rankings fade toward the edge of your area.</li><li><strong>Prominence:</strong> how well known and well regarded the business is, online and off. You can change it slowly, through reviews, links and mentions.</li></ul><p>For the regular website results, Google describes what it is trying to reward as experience, expertise, authority and trust. Trust is the one the others serve. The rest of this guide is about the signals that build it.</p><h2>The trust signals</h2><p>No one outside Google knows the exact formula, and it changes. These are the signals Google has described publicly or that consistently go with businesses that rank well.</p><h3>Signals that you are a real, established business</h3><ul><li><strong>A complete Google Business Profile</strong> with the right category, hours, services and photos.</li><li><strong>The same name, address and phone number everywhere:</strong> your website, your Google listing and other directories.</li><li><strong>Real contact details on the website</strong> and a clear statement of the area you serve.</li><li><strong>An \"about\" page with real people,</strong> how long you have been in business, and photos that are yours.</li></ul><h3>Signals that customers vouch for you</h3><ul><li><strong>Google reviews:</strong> how many, how good, and how recent.</li><li><strong>Replies to those reviews.</strong></li><li><strong>Reviews that mention the service and the town,</strong> in the customer's own words.</li></ul><h3>Signals that other websites vouch for you</h3><ul><li><strong>Links from other websites,</strong> above all local and industry ones: suppliers, trade associations, chambers of commerce, local news.</li><li><strong>Mentions of your business name</strong> across the web, even without a link.</li></ul><p>One link from a relevant local organisation is worth more than many from unrelated directories. Bought links and link schemes break Google's rules and can get a site penalised.</p><h3>Signals that you know the work</h3><ul><li><strong>Content written from first-hand experience:</strong> your real process, your materials, your photos of your jobs.</li><li><strong>Specifics a generic article would not have,</strong> such as what goes wrong, how long each step takes and who the service does not suit.</li><li><strong>Honest limits.</strong> Saying plainly what you do not do builds more trust than claiming everything.</li></ul><h3>Signals that the website is safe and well kept</h3><ul><li><strong>Secure (https), fast enough, and easy to use on a phone.</strong></li><li><strong>No broken links or dead pages.</strong></li><li><strong>Structured data</strong> that states your business details in a form Google can read.</li><li><strong>Content that is kept up to date.</strong></li></ul><h2>Why relevance beats quantity</h2><p>It is tempting to think more pages and more words mean better rankings. They do not. Google ranks pages, one search at a time, and asks which single page best answers this search.</p><ul><li><strong>One focused page beats ten loose ones.</strong> A page built around one service in one town, answering the questions people ask about it, outranks a site with many thin pages that each mention the topic in passing.</li><li><strong>Thin pages pull a site down.</strong> Pages with little to say, or near-copies of each other, give Google reasons to trust the whole site less.</li><li><strong>Copied town pages are a known trap.</strong> The same page repeated with only the town name changed is what Google calls a doorway page, and it is against its guidelines. A town page earns its place when it says something true about your work in that town.</li><li><strong>Pages that overlap compete with each other.</strong> Two pages aimed at the same search split the result, and often neither ranks well.</li><li><strong>Length follows the question.</strong> A page should be as long as it takes to answer the search fully, and no longer.</li></ul><h2>What relevance looks like on a page</h2><ul><li><strong>The title, the main heading and the opening lines say what the page is about,</strong> in the words people search with.</li><li><strong>It covers what the top-ranking pages cover.</strong> We count the topics and terms that the pages already ranking have in common, and make sure yours addresses them.</li><li><strong>It answers the related questions</strong> Google shows for that search.</li><li><strong>It links to and from the related pages on your site,</strong> so Google can see how the topic fits together.</li><li><strong>Everything on it is true of your business.</strong></li></ul><h2>Where quantity does matter</h2><p>Quantity matters as coverage, not as volume. If you offer six services in twenty towns and have one page for all of it, you are missing pages that searchers are looking for. The right number of pages is one good page for each thing people actually search for that you actually do.</p><h2>Why it never pays to trick Google</h2><p>Every shortcut is an attempt to fake one of the signals above. Spotting fakes is exactly what Google's systems are built to do, and they improve every year. A trick that works today is a liability you carry until it is caught.</p><ul><li><strong>Stuffing keywords or hiding text.</strong> Repeating a phrase unnaturally, or hiding words on the page, fakes relevance. The page reads badly to customers, and Google ignores or demotes it.</li><li><strong>Mass-produced pages.</strong> Churning out large numbers of pages with nothing original in them, however they are made, fakes coverage. It lowers Google's trust in the whole site, including the good pages.</li><li><strong>Buying links.</strong> Paid links and link-swapping schemes fake other websites vouching for you. At best Google ignores them and the money is wasted. At worst the site is penalised.</li><li><strong>Fake, paid or filtered reviews.</strong> These fake customers vouching for you. Google removes them and can suspend the listing, and fake reviews can also break consumer protection law.</li><li><strong>Stuffing the business name or using a fake address.</strong> Adding keywords or town names to your listing's name, or listing an address you do not work from, fakes relevance and distance. It is one of the most common reasons listings are suspended.</li></ul><p>The cost is never worth it:</p><ul><li><strong>The gain is temporary and the penalty lasts.</strong> Recovering from a penalty or a suspended listing can take months, with the phone quiet the whole time.</li><li><strong>You are building on something that can be taken away.</strong> Real reviews, real links and real pages keep working for years.</li><li><strong>Your name is on it.</strong> Customers see the stuffed page and the fake review too.</li></ul><p>A simple test: would you still do it if Google and your customers were both watching? If not, we do not do it. Everything in our process is something we would be glad to explain to either.</p><h2>How we apply this</h2><ol><li><strong>Start from real searches,</strong> using <a href=\"/search-console/\">Google's own record</a> of what people look for.</li><li><strong>Give each search one page,</strong> and build that page to answer it better than the pages ranking now.</li><li><strong>Merge or remove pages that overlap or say little.</strong></li><li><strong>Build trust alongside:</strong> the <a href=\"/google-business-profile/\">Google listing</a>, <a href=\"/reviews/\">reviews</a>, consistent business details and links from relevant local websites.</li><li><strong>Measure each change after 28 days</strong> and keep what worked.</li></ol><h2>What to expect</h2><ul><li><strong>Relevance moves faster than trust.</strong> A better page can climb within weeks. Reviews, links and reputation build over months and years.</li><li><strong>Distance still applies.</strong> Strong trust and relevance extend how far out you rank, but a competitor next door to the searcher keeps an advantage.</li><li><strong>There is no shortcut.</strong> Tactics that fake these signals, such as bought reviews, bought links or mass-produced pages, work briefly if at all and put the whole site at risk.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

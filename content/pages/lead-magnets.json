@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How Lead Magnets Work for Home Services | Evergreen Leads",
+      "description": "How a lead magnet turns website visitors who are not ready to book into contacts you can follow up with, what makes a good one, and how we set it up.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "Leads and follow-up",
+        "headline": "How lead magnets work",
+        "subheadline": "A lead magnet is something useful you give a website visitor in exchange for their email address. Its purpose is to turn people who are interested but not ready to book into contacts you can stay in touch with.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>Why you need one</h2><p>Most visitors are not ready to book a consultation on their first visit. A booking form is the only option on many contractor sites, so everyone else leaves without a trace.</p><p>A lead magnet gives those visitors a smaller step. They get something that helps them decide, and you get a way to follow up.</p><h2>What makes a good one</h2><ul><li><strong>It helps with the decision they are facing,</strong> such as what their options are, what the process involves or what to ask a contractor.</li><li><strong>It shows your work.</strong> The best ones double as proof.</li><li><strong>It arrives straight away,</strong> by email, the moment they ask.</li><li><strong>It is yours.</strong> A generic guide anyone could have written does little for you.</li></ul><h2>Examples that suit a home-service business</h2><ul><li><strong>A catalog or lookbook of finished jobs:</strong> shows styles and options, and proves the quality of your work.</li><li><strong>A planning guide:</strong> explains the process, the timeline and how to prepare.</li><li><strong>A checklist of questions to ask any contractor:</strong> positions you as the honest expert.</li><li><strong>A style or colour guide:</strong> helps with the choice people get stuck on.</li><li><strong>An interactive tool, such as a visualizer or estimator:</strong> gives a personal result, which people value more than a download.</li></ul><h2>How we set it up</h2><ul><li><strong>It sits below the booking form, not above it.</strong> People ready to book see the booking form first. The lead magnet catches the ones who scroll past.</li><li><strong>It is gated.</strong> The catalog or guide is available only through the form, not from a public link on the site.</li><li><strong>The form asks for very little,</strong> usually a first name and an email address.</li><li><strong>It is delivered automatically</strong> and the person is added to your customer system and email list.</li><li><strong>It has its own page,</strong> with the content, a short pitch and the booking form again, for people who are now ready.</li><li><strong>It is tracked as its own kind of lead,</strong> separate from consultation requests and given a lower value, so the reports do not confuse the two.</li></ul><h2>What happens after someone signs up</h2><p>Signing up starts a short series of follow-up emails that keep you in mind until the person is ready. That series is covered in the guide on <a href=\"/lead-follow-up/\">following up with leads</a>.</p><h2>What we need from you</h2><ul><li><strong>The material:</strong> photos of finished jobs, the options you offer and the questions customers ask most.</li><li><strong>Your approval of the finished piece</strong> before it goes live.</li></ul><h2>What to expect</h2><ul><li><strong>These leads are earlier in their decision.</strong> Fewer will book, and those who do take longer. That is the trade for reaching people you would otherwise lose.</li><li><strong>One lead magnet first.</strong> We build one, confirm it works, and only then consider a second.</li><li><strong>It needs traffic.</strong> A lead magnet on a page nobody visits collects nothing, so it comes after the pages and ads that bring visitors.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

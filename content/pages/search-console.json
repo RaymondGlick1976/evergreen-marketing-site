@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How We Use Search Console to Grow Traffic | Evergreen Leads",
+      "description": "How we read Google Search Console each week and month, fix the pages closest to winning more clicks, and score every change 28 days later.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "SEO services",
+        "headline": "How we use Search Console to grow your search traffic",
+        "subheadline": "We read Google's own record of how your website shows up in search, find the pages closest to winning more clicks, fix them, and measure 28 days later whether each fix worked.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>What Search Console is</h2><p>Google Search Console is a free Google tool that records every search where your website appeared. For each search it shows how many times you appeared (impressions), how many people clicked, and where you ranked on average (position).</p><p>It is the only source of these numbers that comes from Google itself. Other SEO tools estimate, and their estimates are often thin for small local businesses.</p><p>It only covers your own website. It says nothing about competitors.</p><h2>The seven things we look for</h2><p>Each month we run the same seven checks on the last 28 days of data, compared with the 28 days before.</p><ul><li><strong>Searches with no page.</strong> People search for something you offer, but no page on your site is about it. We propose a new page for it.</li><li><strong>Near-misses.</strong> A page ranks at position 8 to 20, just off the first page of results. We make a small change: a clearer heading, a short new section, or links from related pages.</li><li><strong>Low click rate.</strong> A page ranks in the top 10 but gets fewer clicks than that position should. We rewrite the title and description that show in Google.</li><li><strong>Pages competing with each other.</strong> Two or more of your pages show up for the same search and split the result. We point them at different searches, or link the weaker one to the stronger.</li><li><strong>Movers.</strong> Pages or searches that gained or lost the most since last month. We find the likely reason and protect the gains.</li><li><strong>Town coverage.</strong> A town you serve shows searches for a service, but you have no page for that service in that town. We propose a town page.</li><li><strong>Blog ideas.</strong> People ask a question related to your work and no post answers it. We propose a <a href=\"/blog-posts/\">blog post</a>.</li></ul><p>Every recommendation comes with its numbers: impressions, position and clicks. Nothing is recommended on a hunch.</p><h2>The weekly and monthly rhythm</h2><p>The work runs on a fixed schedule, so small fixes go out every week and bigger decisions come to you once a month.</p><ol><li><strong>Weekly check.</strong> We compare last week with the week before: clicks, impressions and position, plus website visits and calls from your Google listing. We also confirm the main pages load and have a proper title.</li><li><strong>Weekly fixes.</strong> The check produces a short list, usually titles, descriptions and internal links on pages that already exist. We make up to 10 page changes a week and record each one with the date and the numbers behind it.</li><li><strong>Weekly scoring.</strong> Any change that is at least 31 days old gets scored against the data. The result decides whether we keep it, try something different, or put the old version back.</li><li><strong>Monthly gap analysis.</strong> We run the seven checks and send you a ranked list of 5 to 8 new pages or posts worth adding.</li><li><strong>Your approval.</strong> New pages and posts are only built after you say yes. Fixes to existing pages do not wait for approval, but every one is logged.</li></ol><h2>How we know a change worked</h2><p>Every change is scored by comparing the 28 days before it with the 28 days after it, on that page alone.</p><ul><li><strong>Measured against the whole site.</strong> If the entire site rose or fell over the same period, a page that moved the same way gets no credit or blame for it.</li><li><strong>Titles and descriptions are judged on click rate.</strong> A change \"helped\" when the click rate rose at least 20% with the ranking about where it was. It \"hurt\" when the click rate fell at least 20%.</li><li><strong>New sections and links are judged on ranking and impressions.</strong> They \"helped\" when the page moved up 2 or more places, or its impressions grew at least 25% more than the site's did.</li><li><strong>Close calls are \"flat\".</strong> If the numbers are near each other, we do not call it a win.</li><li><strong>Small pages are scored later.</strong> A page with fewer than 100 impressions in either period is marked \"too little data\" and scored again 28 days on.</li><li><strong>One change at a time.</strong> A page's title is not changed again within 28 days, so each result can be traced to one change.</li></ul><p>What happens next depends on the verdict. A change that helped is left alone and the same approach is used on similar pages. A flat one gets a second attempt. One that hurt is reversed.</p><h2>What we need from you</h2><p>Setup takes a few minutes of access and one conversation about your business.</p><ul><li><strong>Access to Search Console.</strong> In Search Console, open Settings, then Users and permissions, and add the email we give you. Read-only access is enough for the analysis. If your website is not in Search Console yet, it has to be added first, and Google only collects data from that day on.</li><li><strong>Access to Google Analytics and your Google listing.</strong> These show whether search visitors turn into calls and enquiries.</li><li><strong>The facts about your business.</strong> Services you offer and do not offer, the towns you serve, and anything we must never claim. We write only what you have confirmed is true.</li><li><strong>Your priorities.</strong> Tell us which services you want more of. We push those first, even when another service gets more searches.</li><li><strong>A yes or no on new pages.</strong> Once a month, reply to the list of proposed pages.</li></ul><h2>What you get and what to expect</h2><p>You get a short weekly update and one fuller report a month, both in plain language.</p><ul><li><strong>Weekly update:</strong> clicks, impressions and position against the week before, the fixes made, and anything that needs you.</li><li><strong>Monthly report:</strong> headline numbers against last month, the ranked list of proposed pages, and the scorecard of what helped, stayed flat or hurt.</li></ul><p>A few things to know going in:</p><ul><li><strong>Results take about a month to read.</strong> Google needs time to notice a change, and a fair comparison needs 28 days of data after it.</li><li><strong>The numbers run about 3 days behind.</strong> That is how Google reports them.</li><li><strong>Not every change helps.</strong> Some will come back flat or worse. Scoring every change is how the ones that hurt get caught and reversed.</li><li><strong>Small sites move in small numbers.</strong> A page with a handful of searches a week will bounce around, and we say so when the numbers are too small to trust.</li><li><strong>More searches is not the goal.</strong> The goal is more calls and enquiries, which is why the reports include visits, calls and form submissions alongside rankings.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

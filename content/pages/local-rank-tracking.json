@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How We Track Your Local Google Rankings | Evergreen Leads",
+      "description": "How we check your Google ranking from a grid of points across your service area, how to read the map, and what moves it over time.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "SEO services",
+        "headline": "How we track your local rankings",
+        "subheadline": "Where you rank on Google depends on where the person searching is standing. We check your ranking from a grid of points across your service area, so you can see where you show up and where you do not.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>Why one ranking number is not enough</h2><p>For local searches, Google shows the businesses closest to the searcher first. You can be first for someone two streets away and invisible to someone ten miles out. A single \"you rank number 4\" hides that.</p><h2>How the grid works</h2><ol><li><strong>Pick a search,</strong> such as a service you want more work in.</li><li><strong>Lay a grid over your area.</strong> The usual grid is 5 by 5, which is 25 points, spaced 5 miles apart. Grids run from 3 by 3 up to 13 by 13, and the spacing can be changed.</li><li><strong>Run the search from every point,</strong> as if a customer were standing there.</li><li><strong>Record your position</strong> in the top 20 results at each point.</li></ol><h2>Three places we can check</h2><ul><li><strong>Google Maps:</strong> the list of businesses in the Maps app and on the Maps tab.</li><li><strong>Local pack:</strong> the map box with three businesses at the top of a normal Google search.</li><li><strong>Regular results:</strong> the ordinary list of websites below the map box.</li></ul><h2>How to read the map</h2><ul><li><strong>Green:</strong> positions 1 to 3. The map box shows only the top three.</li><li><strong>Amber:</strong> positions 4 to 10.</li><li><strong>Orange:</strong> positions 11 to 20.</li><li><strong>Grey:</strong> not in the top 20.</li><li><strong>Question mark:</strong> the check failed at that point. It is not counted as \"not ranking\".</li></ul><p>Two numbers sum up the grid: your <strong>average position</strong> across the points where you appear, and the <strong>number of points where you are in the top 3</strong>.</p><h2>How often we check</h2><p>Checks can run daily, weekly, every two weeks or once a month. Weekly or every two weeks suits most local businesses, since local rankings move slowly.</p><h2>What to expect</h2><ul><li><strong>Green near your address is normal.</strong> Distance is the hardest factor to change. The aim is to push the green outward over time.</li><li><strong>What moves the grid:</strong> a complete <a href=\"/google-business-profile/\">Google Business Profile</a>, more and better <a href=\"/reviews/\">reviews</a>, and <a href=\"/website-structure/\">website pages</a> for the towns at the edge of your area.</li><li><strong>Rankings wobble.</strong> A point can move a few places from one check to the next for no reason you can act on. We look at the trend across several checks.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

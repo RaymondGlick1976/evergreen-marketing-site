@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How Retargeting Ads Work | Evergreen Leads Machine",
+      "description": "How retargeting ads bring back website visitors who were interested but did not book, who we retarget, the limits we set, and when it makes sense.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "Paid ads",
+        "headline": "How retargeting ads work and what they are for",
+        "subheadline": "Retargeting shows your ads only to people who have already visited your website or engaged with your page. Its purpose is to bring back the visitors who were interested but did not book the first time.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>Why it matters</h2><p>Most people who visit a contractor's website do not call on the first visit. A kitchen or a renovation is a big decision. People look, compare, talk it over and come back weeks later, often to whoever they remember.</p><p>Retargeting keeps your work in front of those people during that gap. You have already paid, in ad spend or in SEO work, to get each of them to your site once. Retargeting is how you get a second chance with them.</p><h2>How it works</h2><ol><li><strong>A small piece of tracking code sits on your website.</strong> It notes that a visitor came, without knowing who they are by name.</li><li><strong>The visitor is added to a list,</strong> such as \"visited the cabinet painting page in the last 30 days\".</li><li><strong>Your ads are shown to that list</strong> when those people are on Facebook, Instagram or other websites.</li><li><strong>People who book are taken off the list,</strong> so you stop paying to advertise to customers you already have.</li></ol><h2>Who we retarget</h2><ul><li><strong>Visitors to a service page.</strong> They looked at a specific service, so the ad can be about that service.</li><li><strong>People who started the booking form and did not finish.</strong> They were one step from becoming a lead.</li><li><strong>People who downloaded a catalog or guide.</strong> They gave an email address, so they are interested but not ready.</li><li><strong>People who watched a video or engaged with your Facebook or Instagram page.</strong> They know your work, even if they have not visited the site.</li></ul><h2>What the ads say</h2><p>A retargeting ad is not an introduction. The person has met you already, so the ad gives them a reason to come back.</p><ul><li><strong>Proof:</strong> before-and-after photos of real jobs and your Google reviews.</li><li><strong>A reminder of the offer,</strong> such as a free in-home quote.</li><li><strong>An answer to a common hesitation,</strong> such as how long the work takes or how the process goes.</li><li><strong>A different picture from last time.</strong> Seeing the same ad repeatedly makes people tune it out.</li></ul><h2>The limits we set</h2><ul><li><strong>A time window.</strong> Someone who visited three months ago and never came back is dropped from the list.</li><li><strong>A cap on how often one person sees the ad,</strong> so it reminds and does not nag.</li><li><strong>A small budget.</strong> The audience is small, so retargeting needs far less money than ads aimed at new people.</li><li><strong>Your service area only.</strong></li></ul><h2>When retargeting makes sense</h2><p>Retargeting depends on how many people visit your site. The ad platforms will not run ads to a list until it reaches a minimum size, and a very small list gives results too thin to judge.</p><ul><li><strong>With steady traffic,</strong> from <a href=\"/google-ads/\">search ads</a> or good free rankings, retargeting is usually among the cheapest sources of leads.</li><li><strong>With very little traffic,</strong> there is no one to retarget yet. The first job is getting visitors, through SEO and search ads.</li><li><strong>Where we start:</strong> a warm audience on <a href=\"/facebook-instagram-ads/\">Facebook and Instagram</a>, since it can include people who engaged with your page as well as website visitors. Picture ads on other websites come later, and we pause them if they do not bring leads.</li></ul><h2>How we measure it</h2><ul><li><strong>Leads and bookings</strong> from people who saw a retargeting ad.</li><li><strong>Cost per lead,</strong> compared with your other ads.</li><li><strong>How often each person saw the ad.</strong></li></ul><p>Retargeting often gets partial credit. Someone may click a search ad, see a retargeting ad a week later, then come back by typing your name into Google. The reports show retargeting's own numbers, and we also watch whether total leads rise when it is running.</p><h2>Privacy</h2><p>Retargeting uses advertising cookies. Your website's privacy policy should say that it does, and visitors can opt out through their browser or their Facebook and Google ad settings. The lists never show us who an individual visitor is.</p><h2>What to expect</h2><ul><li><strong>Low volume, low cost.</strong> A few extra leads a month from a small budget is a normal result for a local business.</li><li><strong>It supports your other marketing.</strong> It does not replace search ads or SEO, because it only reaches people those have already brought in.</li><li><strong>It takes a few weeks to fill.</strong> The lists start empty and build as people visit.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

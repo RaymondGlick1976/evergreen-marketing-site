@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How We Structure Your Website for SEO | Evergreen Leads",
+      "description": "How we organize a local business website: one main page per service, supporting pages and posts that link up to it, and town pages only where they are true.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "SEO services",
+        "headline": "How we structure your website",
+        "subheadline": "We organize your website so each service has one main page, with supporting pages and blog posts that link up to it. This tells Google which page is the authority on each service and helps a visitor find it in one click.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>The page types</h2><ul><li><strong>Homepage:</strong> who you are, what you do and where. Example address: /</li><li><strong>Main service page:</strong> the one authoritative page for a service. Example address: /cabinet-painting/</li><li><strong>Supporting page:</strong> a narrower topic under one service. Example address: /cabinet-painting/colors/</li><li><strong>Service-in-town page:</strong> one service in one town you serve. Example address: /cabinet-painting-in-springfield/</li><li><strong>Service areas page:</strong> one page listing every town you serve. Example address: /service-areas/</li><li><strong>Blog post:</strong> answers one question a customer asks. Example address: /blog/how-long-does-cabinet-paint-last/</li></ul><p>The example addresses are illustrations. Yours follow your own services and towns.</p><h2>The linking rules</h2><ul><li><strong>Every supporting page and blog post links up to its main service page.</strong></li><li><strong>Every main service page links down to its supporting pages.</strong></li><li><strong>Every main service page can be reached from the menu.</strong></li><li><strong>No page is left with nothing linking to it.</strong> Google rarely ranks a page it can only find in the sitemap.</li><li><strong>Every page appears in the sitemap,</strong> the list of pages your site hands to Google.</li><li><strong>Addresses do not change.</strong> Changing a page's address throws away the ranking it has earned, so we recommend it only when there is a strong reason, and never without asking.</li></ul><h2>How the plan is built</h2><ol><li><strong>Start from your services and towns.</strong> You tell us the main services you want work in and the towns you serve.</li><li><strong>Find the supporting topics.</strong> We look up the related searches people make under each service.</li><li><strong>Lay out the pages.</strong> One main page per service, supporting pages under it, one service areas page, and a page for each service-and-town pair worth having.</li><li><strong>Put them in order.</strong> Pages are ranked by how many searches they are likely to catch, so the most useful ones get built first.</li><li><strong>You approve the list.</strong> Nothing is built until you say yes.</li></ol><h2>What we check on an existing site</h2><ul><li>Pages that nothing links to.</li><li>Pages missing from the sitemap or the menu.</li><li>Links that point to pages that no longer exist.</li><li>Supporting pages and posts that do not link up to their main page.</li><li>Menus that differ from page to page.</li></ul><h2>What to expect</h2><ul><li><strong>We build only what is true.</strong> If you do not offer a service in a town, there is no page claiming you do.</li><li><strong>Town pages are written fresh.</strong> Each one is about that town, not a copy with the name swapped.</li><li><strong>Your priorities set the order.</strong> If you want more of one service, its pages come first even when another service gets more searches.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

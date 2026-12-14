@@ -1,0 +1,176 @@
+{
+  "root": {
+    "props": {
+      "title": "How We Do On-Page SEO for Local Businesses | Evergreen Leads",
+      "description": "How we score each page for one search, compare it with the pages that already rank, change what is missing, and measure the result 28 days later.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "SEO services",
+        "headline": "How we do on-page SEO",
+        "subheadline": "On-page SEO means making each page clearly about one search, so Google knows what it is for and a visitor finds the answer they came for. We score the page, compare it with the pages that already rank, change what is missing, and score it again.",
+        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryCtaLabel": "All services",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>What we check on every page</h2><p>Each page is scored out of 100 for one target search, using eleven checks.</p><ul><li><strong>Title, the blue link in Google (15 points):</strong> contains the search phrase, near the start.</li><li><strong>Main heading (15 points):</strong> exactly one main heading, containing the search phrase.</li><li><strong>Description, the grey text in Google (10 points):</strong> contains the search phrase and is a readable length.</li><li><strong>Section headings (10 points):</strong> three or more sections, some using words from the search.</li><li><strong>Text (10 points):</strong> enough to answer the question, with the phrase used naturally.</li><li><strong>Images (8 points):</strong> every image has a description, and at least one uses words from the search.</li><li><strong>Links (8 points):</strong> links to related pages on your site, plus a few useful outside links.</li><li><strong>Page address (6 points):</strong> short, and contains a word from the search.</li><li><strong>Opening paragraph (6 points):</strong> mentions the search phrase.</li><li><strong>Structured data (6 points):</strong> hidden labels that tell Google what the page is.</li><li><strong>Questions and answers (6 points):</strong> an FAQ section on the page.</li></ul><p>The score becomes a grade from A+ to F, and the fixes are listed most important first.</p><h2>How we compare your page with the ones that rank</h2><p>For the same search, we read the top four pages Google ranks near your business and count what they have in common. Directories and social sites such as Yelp, Angi, Houzz and Facebook are left out, and so is your own site.</p><ul><li><strong>Related words.</strong> A word or phrase becomes a target when at least 40% of the ranking pages use it. These are the topics Google expects a page on this subject to cover.</li><li><strong>Length and structure.</strong> We note how long those pages are and how many sections and images they use.</li><li><strong>Questions people ask.</strong> We collect the \"People also ask\" questions and related searches Google shows for that search.</li></ul><p>This step is counting, not guessing. No AI decides what your page should say.</p><h2>The rules we write to</h2><ul><li><strong>Titles are 50 to 60 characters.</strong> The main phrase comes first, then a town or a benefit, then your business name if it fits.</li><li><strong>Descriptions are 140 to 155 characters.</strong> One clear benefit, one proof point, and a way to contact you.</li><li><strong>One main heading per page.</strong></li><li><strong>2 to 5 links to related pages,</strong> worded so the reader knows where each one goes.</li><li><strong>A new section is 80 to 150 words</strong> and answers one search plainly.</li><li><strong>No stuffing.</strong> Repeating a phrase too often lowers the score. In our check, a phrase making up more than 3% of the text loses points.</li><li><strong>Only confirmed facts.</strong> Anything we cannot confirm about your business is marked for you to check and is not published until you do.</li></ul><h2>How a page gets improved</h2><ol><li><strong>Pick the search.</strong> Usually one where <a href=\"/search-console/\">Search Console</a> shows you already rank between positions 5 and 20.</li><li><strong>Score the page</strong> and compare it with the pages that rank.</li><li><strong>Write the instructions.</strong> For each item the list shows what the page has now, the target, and the action: add, cut back, or keep.</li><li><strong>Make the changes</strong> and score the page again.</li><li><strong>Wait 28 days,</strong> then check in Search Console whether clicks and ranking improved.</li></ol><h2>What to expect</h2><ul><li><strong>A high score is not a ranking.</strong> The score shows the page covers what Google expects. Ranking also depends on your competitors, your reviews and how long your site has been around.</li><li><strong>One page, one search.</strong> A page that tries to rank for everything usually ranks for nothing.</li><li><strong>Changes are small and logged.</strong> Most on-page work is a title, a heading, a short section or a few links, and each change is recorded with its date.</li></ul>"
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-3",
+        "heading": "See where you rank today",
+        "text": "Run the free Google Maps scan. It takes about a minute.",
+        "buttonLabel": "Check my Google Maps ranking",
+        "buttonHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "secondaryLabel": "All services",
+        "secondaryHref": "/",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "SEO services",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              },
+              {
+                "label": "Google Business Profile",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Ads and leads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              },
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "All services",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/#pricing"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}
