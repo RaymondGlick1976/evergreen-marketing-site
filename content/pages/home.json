@@ -118,6 +118,21 @@
       }
     },
     {
+      "type": "Services",
+      "props": {
+        "id": "Services-20",
+        "heading": "One loop, guided by Google's own numbers",
+        "intro": "Your Google listing, your search results, your website visits and your ads each report what happened last week. We read all four, fix what the numbers point to, and check again the week after. Every change is measured by the one before it.",
+        "columns": 3,
+        "background": "dark",
+        "source": "custom",
+        "items": [],
+        "image": "/images/weekly-loop-google-data-sources.webp",
+        "imageAlt": "Diagram of a weekly loop: read the numbers, fix what they point to, measure again, fed by Google Business Profile, Search Console, Analytics and Google Ads",
+        "imageCaption": ""
+      }
+    },
+    {
       "type": "ProcessSteps",
       "props": {
         "id": "ProcessSteps-14",
