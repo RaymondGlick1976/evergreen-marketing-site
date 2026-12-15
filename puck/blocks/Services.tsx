@@ -77,13 +77,13 @@ function ServicesView({ heading, intro, columns, background, source, items, imag
     <Section bg={background} id="services">
       <SectionHeading heading={heading} intro={intro} bg={background} />
       {image && (
-        <figure className="mx-auto mb-10 max-w-4xl md:mb-14">
+        <figure className={cn("mx-auto max-w-4xl", list?.length ? "mb-10 md:mb-14" : "")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image} alt={imageAlt || ""} loading="lazy" className="h-auto w-full rounded-xl shadow-lg ring-1 ring-black/10" />
           {imageCaption && <figcaption className={cn("mt-3 text-center text-xs", isDark(background) ? "text-white/60" : "text-muted-foreground")}>{imageCaption}</figcaption>}
         </figure>
       )}
-      <div className={cn("grid gap-6", gridCols[columns] ?? gridCols[3])}>
+      <div className={cn("grid gap-6", gridCols[columns] ?? gridCols[3], !list?.length && "hidden")}>
         {list?.map((item, i) => {
           const Icon = ICONS[item.icon] ?? Hammer;
           return (
