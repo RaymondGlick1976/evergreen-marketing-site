@@ -121,6 +121,11 @@ Full-width opening banner with background image, headline, two buttons and trust
 | `backgroundImage` | string (image URL) | Background image | "/images/hero.svg" |
 | `overlay` | select: "light" / "medium" / "dark" | Image darkness | "medium" |
 | `align` | radio: "left" / "center" | Text alignment | "left" |
+| `sideImage` | string (image URL) | Side graphic (shown beside the text; blank = none) | "" |
+| `sideImageAlt` | string | Side graphic description (for screen readers and Google) | "" |
+| `floatImage` | string (image URL) | Small overlapping graphic (blank = none) | "" |
+| `floatImageAlt` | string | Small graphic description | "" |
+| `graphicsCaption` | string | Small note under the graphics (blank = hide) | "" |
 | `badges` | array | Trust badges |  |
 | `badges[].text` | string | Text | "Free in-home estimate" |
 
