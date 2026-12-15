@@ -319,6 +319,9 @@ Google Map embed (no API key) with optional details panel: name, address, phone,
 |---|---|---|---|
 | `content` | richtext | Text (headings, lists, links, bold) | "<h2>A heading for this section</h2><p>Start writing here. Use the ... |
 | `background` | select: "white" / "cream" / "dark" | Section background | "white" |
+| `image` | string (image URL) | Graphic above the text (blank = none) | "" |
+| `imageAlt` | string | Graphic description (for screen readers and Google) | "" |
+| `imageCaption` | string | Small note under the graphic (blank = hide) | "" |
 
 ### BlogList (Blog posts list)
 
