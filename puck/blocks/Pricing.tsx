@@ -1,7 +1,7 @@
 import type { ComponentConfig } from "@puckeditor/core";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { backgroundField } from "../fields";
+import { backgroundField, imageField } from "../fields";
 import { Section, SectionHeading, isDark, gridCols, type Bg } from "../section";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +25,9 @@ export type PricingProps = {
   columns: 1 | 2 | 3 | 4;
   background: Bg;
   plans: PricingPlan[];
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
 };
 
 export const Pricing: ComponentConfig<PricingProps> = {
@@ -35,6 +38,9 @@ export const Pricing: ComponentConfig<PricingProps> = {
     intro: { type: "textarea", label: "Intro text" },
     columns: { type: "radio", label: "Columns", options: [1, 2, 3, 4].map((v) => ({ label: String(v), value: v as 1 | 2 | 3 | 4 })) },
     background: backgroundField,
+    image: imageField("Graphic above the plans (blank = none)"),
+    imageAlt: { type: "text", label: "Graphic description (for screen readers and Google)" },
+    imageCaption: { type: "text", label: "Small note under the graphic (blank = hide)" },
     plans: {
       type: "array",
       label: "Plans",
@@ -60,15 +66,25 @@ export const Pricing: ComponentConfig<PricingProps> = {
     intro: "",
     columns: 3,
     background: "white",
+    image: "",
+    imageAlt: "",
+    imageCaption: "",
     plans: [
       { name: "Starter", description: "Everything you need to begin.", price: "$29", period: "/month", note: "or $240/year", features: "First feature\nSecond feature\nThird feature", ctaLabel: "Get started", ctaHref: "#", highlight: "no", badge: "" },
     ],
   },
-  render: ({ anchor, heading, intro, columns, background, plans }) => {
+  render: ({ anchor, heading, intro, columns, background, plans, image, imageAlt, imageCaption }) => {
     const dark = isDark(background);
     return (
       <Section bg={background} id={anchor || undefined} className={!heading && !intro ? "pt-0 md:pt-0" : undefined}>
         <SectionHeading heading={heading} intro={intro} bg={background} />
+        {image && (
+          <figure className="mx-auto mb-10 max-w-3xl md:mb-14">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={image} alt={imageAlt || ""} loading="lazy" className="h-auto w-full rounded-xl shadow-lg ring-1 ring-black/10" />
+            {imageCaption && <figcaption className={cn("mt-3 text-center text-xs", isDark(background) ? "text-white/60" : "text-muted-foreground")}>{imageCaption}</figcaption>}
+          </figure>
+        )}
         <div className={cn("grid gap-6", gridCols[columns] ?? gridCols[3])}>
           {plans?.map((p, i) => {
             const hi = p.highlight === "yes";
