@@ -198,7 +198,10 @@
             "highlight": "yes",
             "badge": "Most help"
           }
-        ]
+        ],
+        "image": "/images/crm-sales-pipeline-desktop-monitor.webp",
+        "imageAlt": "Desktop monitor showing a CRM sales pipeline board with jobs in columns from new lead to quote accepted",
+        "imageCaption": "Sample data, shown for illustration."
       }
     },
     {
