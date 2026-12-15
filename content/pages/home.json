@@ -114,7 +114,10 @@
         ],
         "image": "/images/google-local-pack-explained.webp",
         "imageAlt": "Diagram of a Google search for a local service: the top three businesses in the map results are shown for free, with a paid ad below them",
-        "imageCaption": "Example for illustration."
+        "imageCaption": "",
+        "image2": "/images/google-organic-search-results-explained.webp",
+        "image2Alt": "Diagram of a Google results page showing the ten free organic website listings, the People also ask box and the paid ads",
+        "image2Caption": "Examples for illustration."
       }
     },
     {

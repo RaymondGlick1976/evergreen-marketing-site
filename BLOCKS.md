@@ -143,6 +143,9 @@ Grid of service cards with icon, description and optional link. Good for the hom
 | `image` | string (image URL) | Graphic above the cards (blank = none) | "" |
 | `imageAlt` | string | Graphic description (for screen readers and Google) | "" |
 | `imageCaption` | string | Small note under the graphic (blank = hide) | "" |
+| `image2` | string (image URL) | Second graphic, shown under the first (blank = none) | "" |
+| `image2Alt` | string | Second graphic description (for screen readers and Google) | "" |
+| `image2Caption` | string | Small note under the second graphic (blank = hide) | "" |
 | `items` | array | Services |  |
 | `items[].title` | string | Title |  |
 | `items[].description` | string (long text) | Description |  |

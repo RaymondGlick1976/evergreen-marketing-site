@@ -18,6 +18,9 @@ export type ServicesProps = {
   image: string;
   imageAlt: string;
   imageCaption: string;
+  image2: string;
+  image2Alt: string;
+  image2Caption: string;
 };
 
 export const Services: ComponentConfig<ServicesProps> = {
@@ -38,6 +41,9 @@ export const Services: ComponentConfig<ServicesProps> = {
     image: imageField("Graphic above the cards (blank = none)"),
     imageAlt: { type: "text", label: "Graphic description (for screen readers and Google)" },
     imageCaption: { type: "text", label: "Small note under the graphic (blank = hide)" },
+    image2: imageField("Second graphic, shown under the first (blank = none)"),
+    image2Alt: { type: "text", label: "Second graphic description (for screen readers and Google)" },
+    image2Caption: { type: "text", label: "Small note under the second graphic (blank = hide)" },
     items: {
       type: "array",
       label: "Services",
@@ -66,22 +72,33 @@ export const Services: ComponentConfig<ServicesProps> = {
     image: "",
     imageAlt: "",
     imageCaption: "",
+    image2: "",
+    image2Alt: "",
+    image2Caption: "",
   },
   render: (props) => <ServicesView {...props} />,
 };
 
-function ServicesView({ heading, intro, columns, background, source, items, image, imageAlt, imageCaption }: ServicesProps) {
+function ServicesView({ heading, intro, columns, background, source, items, image, imageAlt, imageCaption, image2, image2Alt, image2Caption }: ServicesProps) {
   const site = useSite();
   const list = source === "settings" ? site.services.map((x) => ({ title: x.title, description: x.description, icon: x.icon, linkLabel: x.href ? "Learn more" : "", linkHref: x.href })) : items;
+  const graphics = [
+    { src: image, alt: imageAlt, caption: imageCaption },
+    { src: image2, alt: image2Alt, caption: image2Caption },
+  ].filter((g) => g.src);
   return (
     <Section bg={background} id="services">
       <SectionHeading heading={heading} intro={intro} bg={background} />
-      {image && (
-        <figure className={cn("mx-auto max-w-4xl", list?.length ? "mb-10 md:mb-14" : "")}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt={imageAlt || ""} loading="lazy" className="h-auto w-full rounded-xl shadow-lg ring-1 ring-black/10" />
-          {imageCaption && <figcaption className={cn("mt-3 text-center text-xs", isDark(background) ? "text-white/60" : "text-muted-foreground")}>{imageCaption}</figcaption>}
-        </figure>
+      {graphics.length > 0 && (
+        <div className={cn("mx-auto max-w-4xl space-y-8 md:space-y-10", list?.length ? "mb-10 md:mb-14" : "")}>
+          {graphics.map((g, i) => (
+            <figure key={i}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={g.src} alt={g.alt || ""} loading="lazy" className="h-auto w-full rounded-xl shadow-lg ring-1 ring-black/10" />
+              {g.caption && <figcaption className={cn("mt-3 text-center text-xs", isDark(background) ? "text-white/60" : "text-muted-foreground")}>{g.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
       )}
       <div className={cn("grid gap-6", gridCols[columns] ?? gridCols[3], !list?.length && "hidden")}>
         {list?.map((item, i) => {
