@@ -111,7 +111,10 @@
             "linkLabel": "",
             "linkHref": ""
           }
-        ]
+        ],
+        "image": "/images/google-local-pack-explained.webp",
+        "imageAlt": "Diagram of a Google search for a local service: the top three businesses in the map results are shown for free, with a paid ad below them",
+        "imageCaption": "Example for illustration."
       }
     },
     {
