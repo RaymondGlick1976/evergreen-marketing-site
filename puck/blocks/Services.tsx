@@ -3,7 +3,7 @@ import { ArrowRight, Hammer } from "lucide-react";
 import { ICONS, ICON_NAMES } from "../icons";
 import { useSite } from "@/components/SiteContext";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { backgroundField, columnsField } from "../fields";
+import { backgroundField, columnsField, imageField } from "../fields";
 import { Section, SectionHeading, gridCols, isDark, type Bg } from "../section";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,9 @@ export type ServicesProps = {
   /** "settings" (default for new blocks) = use the Services list from Site Settings. Missing = custom. */
   source?: "settings" | "custom";
   items: { title: string; description: string; icon: string; linkLabel: string; linkHref: string }[];
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
 };
 
 export const Services: ComponentConfig<ServicesProps> = {
@@ -32,6 +35,9 @@ export const Services: ComponentConfig<ServicesProps> = {
         { label: "Custom (edit below)", value: "custom" },
       ],
     },
+    image: imageField("Graphic above the cards (blank = none)"),
+    imageAlt: { type: "text", label: "Graphic description (for screen readers and Google)" },
+    imageCaption: { type: "text", label: "Small note under the graphic (blank = hide)" },
     items: {
       type: "array",
       label: "Services",
@@ -57,16 +63,26 @@ export const Services: ComponentConfig<ServicesProps> = {
     background: "white",
     source: "settings",
     items: [],
+    image: "",
+    imageAlt: "",
+    imageCaption: "",
   },
   render: (props) => <ServicesView {...props} />,
 };
 
-function ServicesView({ heading, intro, columns, background, source, items }: ServicesProps) {
+function ServicesView({ heading, intro, columns, background, source, items, image, imageAlt, imageCaption }: ServicesProps) {
   const site = useSite();
   const list = source === "settings" ? site.services.map((x) => ({ title: x.title, description: x.description, icon: x.icon, linkLabel: x.href ? "Learn more" : "", linkHref: x.href })) : items;
   return (
     <Section bg={background} id="services">
       <SectionHeading heading={heading} intro={intro} bg={background} />
+      {image && (
+        <figure className="mx-auto mb-10 max-w-4xl md:mb-14">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt={imageAlt || ""} loading="lazy" className="h-auto w-full rounded-xl shadow-lg ring-1 ring-black/10" />
+          {imageCaption && <figcaption className={cn("mt-3 text-center text-xs", isDark(background) ? "text-white/60" : "text-muted-foreground")}>{imageCaption}</figcaption>}
+        </figure>
+      )}
       <div className={cn("grid gap-6", gridCols[columns] ?? gridCols[3])}>
         {list?.map((item, i) => {
           const Icon = ICONS[item.icon] ?? Hammer;
