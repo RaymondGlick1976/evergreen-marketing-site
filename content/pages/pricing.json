@@ -202,7 +202,7 @@
             "description": "Built around the way you work.",
             "price": "$997",
             "period": "setup",
-            "note": "then $97/month support",
+            "note": "half up front, then $97/month support",
             "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nEmail setup\nGoogle and Stripe integration",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
@@ -214,7 +214,7 @@
             "description": "Ready to use on day one.",
             "price": "$1,997",
             "period": "setup",
-            "note": "then $97/month support",
+            "note": "half up front, then $97/month support",
             "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
@@ -279,11 +279,15 @@
         "items": [
           {
             "question": "When do I pay?",
-            "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and the monthly fee starts after that."
+            "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and the monthly fee starts after that. For the $997 and $1,997 custom CRM setups, half is due up front and half when you sign off."
           },
           {
             "question": "Is there a contract or minimum term?",
             "answer": "There is no minimum term. Monthly services run month to month."
+          },
+          {
+            "question": "What happens to my website if I cancel?",
+            "answer": "You keep your domain, your words and photos, and all of your Google accounts. The website itself runs on our hosting while you pay the monthly fee. If you want to take the site with you, you can buy it outright for $997."
           },
           {
             "question": "Why is there a waiting list?",

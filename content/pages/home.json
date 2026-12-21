@@ -189,7 +189,7 @@
         "items": [
           {
             "title": "You own every account",
-            "description": "Your Google listing, website, analytics and ad accounts stay yours. We work as a manager you add, and you can remove that access at any time.",
+            "description": "Your Google listing, domain, analytics and ad accounts stay yours. We work as a manager you add, and you can remove that access at any time.",
             "icon": "shield-check",
             "linkLabel": "",
             "linkHref": ""
@@ -263,7 +263,7 @@
           },
           {
             "question": "Who owns the accounts and the work?",
-            "answer": "You do. Your Google listing, website, analytics and ad accounts stay yours. We work as a manager you add. If you stop, the accounts and their history stay with you."
+            "answer": "You do. Your Google listing, domain, analytics and ad accounts stay yours. We work as a manager you add. If you stop, the accounts and their history stay with you. The website runs on our hosting while you pay the monthly fee, and you can buy it outright if you want to take it with you."
           },
           {
             "question": "What do you need from me?",
