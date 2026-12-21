@@ -126,6 +126,9 @@ Full-width opening banner with background image, headline, two buttons and trust
 | `floatImage` | string (image URL) | Small overlapping graphic (blank = none) | "" |
 | `floatImageAlt` | string | Small graphic description | "" |
 | `graphicsCaption` | string | Small note under the graphics (blank = hide) | "" |
+| `layout` | radio: "graphic" / "split" | Side graphic layout | "graphic" |
+| `blend` | radio: "on" / "off" | Split screen: fade the photo into the text side | "off" |
+| `tone` | radio: "dark" / "light" | Color style (when there is no background image) | "dark" |
 | `badges` | array | Trust badges |  |
 | `badges[].text` | string | Text | "Free in-home estimate" |
 
