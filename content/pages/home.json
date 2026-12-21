@@ -14,9 +14,9 @@
         "eyebrow": "Lead generation for local service businesses",
         "headline": "Get found on Google. Turn searches into booked jobs.",
         "subheadline": "We build your lead machine on four pillars: your Google Business Profile, your website and SEO, fast lead follow-up, and paid ads only where your free rankings do not reach yet.",
-        "primaryCtaLabel": "Check my Google Maps ranking",
+        "primaryCtaLabel": "",
         "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
-        "secondaryCtaLabel": "See the four pillars",
+        "secondaryCtaLabel": "",
         "secondaryCtaHref": "#services",
         "backgroundImage": "",
         "overlay": "dark",
@@ -42,8 +42,8 @@
             "text": "A page for each service and town, SEO audits, weekly fixes"
           },
           {
-            "title": "Leads and follow-up",
-            "text": "Custom CRM tailored to your business"
+            "title": "Custom CRM, leads and follow-up",
+            "text": "Tailored to your business, plus lead funnels"
           },
           {
             "title": "Paid ads",
