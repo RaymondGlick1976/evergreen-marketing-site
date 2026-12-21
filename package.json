@@ -8,6 +8,7 @@
     "start": "npx serve out",
     "validate": "tsx scripts/validate-pages.ts",
     "seed": "tsx scripts/seed-pages.ts",
+    "test:checkout": "tsx --test netlify/test/checkout.test.mts",
     "docs:blocks": "tsx scripts/blocks-docs.ts",
     "prebuild": "npm run validate"
   },
@@ -25,6 +26,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@netlify/functions": "^7.1.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

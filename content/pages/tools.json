@@ -96,7 +96,7 @@
             "note": "or $240/year ($20/month)",
             "features": "Quotes, invoices and pipeline\nBooking and follow-up emails\nCustomer portal\nAI employees: bring your own Claude API key",
             "ctaLabel": "Get the CRM",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
+            "ctaHref": "/buy/crm/",
             "highlight": "no",
             "badge": ""
           },
@@ -132,7 +132,7 @@
             "note": "or $180/year per site ($15/month)",
             "features": "Pick a template and make it yours\nEdit with the block page builder\nOne subscription per site",
             "ctaLabel": "Get Page Builder",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
+            "ctaHref": "/buy/page-builder/",
             "highlight": "no",
             "badge": ""
           }
@@ -157,7 +157,7 @@
             "note": "or $588/year ($49/month). Extra sites are $19/month each.",
             "features": "CRM with AI employees\nRank Tracker\nSEO Audit\n1 Page Builder site included",
             "ctaLabel": "Get the Bundle",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
+            "ctaHref": "/buy/bundle/",
             "highlight": "yes",
             "badge": "Best value"
           }
@@ -182,7 +182,7 @@
             "note": "Lifetime use. Single-business license.",
             "features": "Quotes, invoices and payments\nPipeline, booking forms and scheduler\nAutomated follow-up emails\nStep-by-step setup guide\nCLAUDE.md so AI can keep building it with you",
             "ctaLabel": "Get the Starter Kit",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/#crm-options",
+            "ctaHref": "/buy/starter-kit/",
             "highlight": "no",
             "badge": ""
           },
