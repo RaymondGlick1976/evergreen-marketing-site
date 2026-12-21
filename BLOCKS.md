@@ -354,6 +354,9 @@ Google Map embed (no API key) with optional details panel: name, address, phone,
 | `intro` | string (long text) | Intro text | "" |
 | `columns` | radio: 1 / 2 / 3 / 4 | Columns | 3 |
 | `background` | select: "white" / "cream" / "dark" | Section background | "white" |
+| `image` | string (image URL) | Graphic above the plans (blank = none) | "" |
+| `imageAlt` | string | Graphic description (for screen readers and Google) | "" |
+| `imageCaption` | string | Small note under the graphic (blank = hide) | "" |
 | `plans` | array | Plans |  |
 | `plans[].name` | string | Plan name | "Starter" |
 | `plans[].description` | string (long text) | Short description | "Everything you need to begin." |
