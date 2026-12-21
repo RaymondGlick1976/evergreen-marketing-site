@@ -172,8 +172,8 @@ function QuoteFormView({ heading, intro, background, formName, successUrl, submi
                 </div>
               )}
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor={`${formName}-message`}>Tell us about your project</Label>
-                <Textarea id={`${formName}-message`} name="message" placeholder="Approximate size, current style, what you would like to change..." />
+                <Label htmlFor={`${formName}-message`}>Tell us about your business</Label>
+                <Textarea id={`${formName}-message`} name="message" placeholder="What you do, the towns you serve, and what you want more of" />
               </div>
             </div>
             <Button type="submit" size="lg" className="mt-6 w-full sm:w-auto">

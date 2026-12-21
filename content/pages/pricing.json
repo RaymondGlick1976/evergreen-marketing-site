@@ -16,7 +16,7 @@
         "id": "Hero-1",
         "eyebrow": "Pricing",
         "headline": "Clear prices for small local service businesses",
-        "subheadline": "Pick a package, or buy only the part you need. We handle a limited number of customers so each one gets proper attention, so you may be placed on a waiting list.",
+        "subheadline": "Pick a package, or buy only the part you need. Nothing is due until your website or basic CRM is finished and you sign off. We handle a limited number of customers, so you may be placed on a waiting list.",
         "primaryCtaLabel": "Ask about openings",
         "primaryCtaHref": "#quote",
         "secondaryCtaLabel": "See the packages",
@@ -24,7 +24,14 @@
         "backgroundImage": "",
         "overlay": "dark",
         "align": "left",
-        "badges": []
+        "badges": [
+          {
+            "text": "Pay after you sign off"
+          },
+          {
+            "text": "You own every account"
+          }
+        ]
       }
     },
     {
@@ -67,7 +74,7 @@
         "id": "Pricing-3",
         "anchor": "packages",
         "heading": "Packages",
-        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers.",
+        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due on the website until it is complete and you sign off.",
         "columns": 3,
         "background": "cream",
         "plans": [
@@ -77,7 +84,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $97/month, 12-month minimum",
-            "features": "Website up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance",
+            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -171,7 +178,7 @@
         "id": "Pricing-5",
         "anchor": "crm",
         "heading": "Custom CRM, set up for you",
-        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. Each setup is followed by $97/month support.",
+        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. Each setup is followed by $97/month support. With the basic setup, no payment is due until it is complete and you sign off.",
         "columns": 3,
         "background": "cream",
         "plans": [
@@ -181,7 +188,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $97/month support",
-            "features": "Business info and logo\nUsers\nStandard deal stages\nStandard quotes and invoices",
+            "features": "No payment until you sign off\nBusiness info and logo\nUsers\nStandard deal stages\nStandard quotes and invoices",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -267,6 +274,10 @@
         "background": "white",
         "addSchema": "yes",
         "items": [
+          {
+            "question": "When do I pay?",
+            "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and the monthly fee starts after that."
+          },
           {
             "question": "Why is there a waiting list?",
             "answer": "We handle a limited number of customers so the work gets done properly. If we are full when you ask, you can join the waiting list and we will contact you when a place opens."
