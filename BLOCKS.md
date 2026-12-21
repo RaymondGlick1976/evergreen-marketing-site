@@ -117,7 +117,7 @@ Full-width opening banner with background image, headline, two buttons and trust
 | `checklist` | array | Checklist under the buttons (none = hide) |  |
 | `checklist[].title` | string | Title |  |
 | `checklist[].text` | string (long text) | What it includes |  |
-| `primaryCtaLabel` | string | Primary button label | "Get a Free Quote" |
+| `primaryCtaLabel` | string | Primary button label (blank = hide) | "Get a Free Quote" |
 | `primaryCtaHref` | string | Primary button link | "#quote" |
 | `secondaryCtaLabel` | string | Secondary button label (blank = hide) | "See Our Work" |
 | `secondaryCtaHref` | string | Secondary button link | "#gallery" |

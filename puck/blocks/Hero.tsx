@@ -52,7 +52,7 @@ export const Hero: ComponentConfig<HeroProps> = {
       defaultItemProps: { title: "Feature", text: "What it includes" },
       arrayFields: { title: { type: "text", label: "Title" }, text: { type: "textarea", label: "What it includes" } },
     },
-    primaryCtaLabel: { type: "text", label: "Primary button label" },
+    primaryCtaLabel: { type: "text", label: "Primary button label (blank = hide)" },
     primaryCtaHref: { type: "text", label: "Primary button link" },
     secondaryCtaLabel: { type: "text", label: "Secondary button label (blank = hide)" },
     secondaryCtaHref: { type: "text", label: "Secondary button link" },
@@ -148,18 +148,20 @@ export const Hero: ComponentConfig<HeroProps> = {
         {eyebrow && <p className={cn("mb-4 text-sm font-semibold uppercase tracking-[0.2em]", light ? "text-primary" : "text-amber-200")}>{eyebrow}</p>}
         <h1 className={cn("text-4xl font-bold leading-tight whitespace-pre-line", split ? "md:text-5xl" : "md:text-6xl")}>{headline}</h1>
         {subheadline && <p className={cn("mt-6 text-lg leading-relaxed md:text-xl", light ? "text-foreground/80" : "text-white/85")}>{subheadline}</p>}
-        <div className={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
-          {primaryCtaLabel && (
-            <Button asChild size="lg">
-              <a href={primaryCtaHref}>{primaryCtaLabel}</a>
-            </Button>
-          )}
-          {secondaryCtaLabel && (
-            <Button asChild size="lg" variant={light ? "outline" : "outlineLight"}>
-              <a href={secondaryCtaHref}>{secondaryCtaLabel}</a>
-            </Button>
-          )}
-        </div>
+        {(primaryCtaLabel || secondaryCtaLabel) && (
+          <div className={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
+            {primaryCtaLabel && (
+              <Button asChild size="lg">
+                <a href={primaryCtaHref}>{primaryCtaLabel}</a>
+              </Button>
+            )}
+            {secondaryCtaLabel && (
+              <Button asChild size="lg" variant={light ? "outline" : "outlineLight"}>
+                <a href={secondaryCtaHref}>{secondaryCtaLabel}</a>
+              </Button>
+            )}
+          </div>
+        )}
         {checklist && checklist.length > 0 && (
           <ul className={cn("mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2", centered && "mx-auto max-w-2xl text-left")}>
             {checklist.map((c, i) => (
