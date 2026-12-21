@@ -22,6 +22,8 @@ export type HeroProps = {
   floatImageAlt: string;
   graphicsCaption: string;
   layout?: "graphic" | "split";
+  frontImage: string;
+  frontImageAlt: string;
   tone?: "dark" | "light";
   blend?: "on" | "off";
 };
@@ -77,6 +79,8 @@ export const Hero: ComponentConfig<HeroProps> = {
         { label: "Split screen (fills the right half)", value: "split" },
       ],
     },
+    frontImage: imageField("Split screen: large graphic on top of the photo, such as a laptop (blank = none)"),
+    frontImageAlt: { type: "text", label: "Large graphic description" },
     blend: {
       type: "radio",
       label: "Split screen: fade the photo into the text side",
@@ -120,10 +124,12 @@ export const Hero: ComponentConfig<HeroProps> = {
     floatImageAlt: "",
     graphicsCaption: "",
     layout: "graphic",
+    frontImage: "",
+    frontImageAlt: "",
     tone: "dark",
     blend: "off",
   },
-  render: ({ eyebrow, headline, subheadline, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, backgroundImage, overlay, align, badges, sideImage, sideImageAlt, floatImage, floatImageAlt, graphicsCaption, layout, tone, blend }) => {
+  render: ({ eyebrow, headline, subheadline, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, backgroundImage, overlay, align, badges, sideImage, sideImageAlt, floatImage, floatImageAlt, graphicsCaption, layout, frontImage, frontImageAlt, tone, blend }) => {
     const split = Boolean(sideImage);
     const full = split && layout === "split";
     const light = tone === "light" && !backgroundImage;
@@ -170,6 +176,12 @@ export const Hero: ComponentConfig<HeroProps> = {
             <div className="relative aspect-[4/3] md:aspect-[16/9] lg:aspect-auto lg:min-h-[560px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={sideImage} alt={sideImageAlt || ""} width={1596} height={947} fetchPriority="high" className={cn("absolute inset-0 h-full w-full object-cover", blend === "on" && fadeLeft)} />
+              {frontImage && (
+                <div className="absolute inset-0 flex items-center justify-center p-5 pb-10 lg:p-6 lg:pb-16">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={frontImage} alt={frontImageAlt || ""} width={1012} height={770} fetchPriority="high" className="h-auto max-h-full w-full max-w-[860px] object-contain drop-shadow-2xl" />
+                </div>
+              )}
               {floatImage && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

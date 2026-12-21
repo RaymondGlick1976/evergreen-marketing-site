@@ -127,6 +127,8 @@ Full-width opening banner with background image, headline, two buttons and trust
 | `floatImageAlt` | string | Small graphic description | "" |
 | `graphicsCaption` | string | Small note under the graphics (blank = hide) | "" |
 | `layout` | radio: "graphic" / "split" | Side graphic layout | "graphic" |
+| `frontImage` | string (image URL) | Split screen: large graphic on top of the photo, such as a laptop (blank = none) | "" |
+| `frontImageAlt` | string | Large graphic description | "" |
 | `blend` | radio: "on" / "off" | Split screen: fade the photo into the text side | "off" |
 | `tone` | radio: "dark" / "light" | Color style (when there is no background image) | "dark" |
 | `badges` | array | Trust badges |  |

@@ -32,12 +32,14 @@
             "text": "Plain-language reports"
           }
         ],
-        "sideImage": "/images/local-rank-map-hero.webp",
-        "sideImageAlt": "Local rank tracker map with a grid of Google Maps ranking positions around a service area",
+        "sideImage": "/images/local-rank-map-hero-blurred.webp",
+        "sideImageAlt": "",
         "floatImage": "/images/website-users-growth-chart.webp",
         "floatImageAlt": "Website analytics chart showing visitors rising over six months",
         "graphicsCaption": "Sample reports, shown for illustration.",
         "layout": "split",
+        "frontImage": "/images/geo-rank-tracker-laptop-trimmed.webp",
+        "frontImageAlt": "Laptop showing a local rank tracker map with a grid of Google Maps ranking positions around a service area",
         "tone": "light",
         "blend": "on"
       }
