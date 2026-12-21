@@ -32,7 +32,7 @@
             "text": "No minimum term"
           },
           {
-            "text": "You own every account"
+            "text": "You own your Google accounts"
           }
         ]
       }
@@ -77,7 +77,7 @@
         "id": "Pricing-3",
         "anchor": "packages",
         "heading": "Packages",
-        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due on the website until it is complete and you sign off.",
+        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due on the website until it is complete and you sign off. The website stays with us unless you buy it out.",
         "columns": 3,
         "background": "cream",
         "plans": [
@@ -181,7 +181,7 @@
         "id": "Pricing-5",
         "anchor": "crm",
         "heading": "Custom CRM, set up for you",
-        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. Each setup is followed by $97/month support. With the basic setup, no payment is due until it is complete and you sign off.",
+        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. Each setup is followed by $97/month support. With the basic setup, no payment is due until it is complete and you sign off. The CRM stays with us unless you buy it out.",
         "columns": 3,
         "background": "cream",
         "plans": [
@@ -286,8 +286,8 @@
             "answer": "There is no minimum term. Monthly services run month to month."
           },
           {
-            "question": "What happens to my website if I cancel?",
-            "answer": "You keep your domain, your words and photos, and all of your Google accounts. The website itself runs on our hosting while you pay the monthly fee. If you want to take the site with you, you can buy it outright for $997."
+            "question": "Do I keep the website or CRM if I cancel?",
+            "answer": "Not without a buyout. The website and CRM belong to us and run on our hosting while you pay the monthly fee. If you want to keep either one, you can buy it out: $997 for the website, and a quoted price for the CRM. Your domain, your words and photos, and your Google accounts are always yours."
           },
           {
             "question": "Why is there a waiting list?",
@@ -353,7 +353,7 @@
         "privacyNote": "We will only use your details to respond to your request.",
         "sidePoints": [
           {
-            "text": "You own every account"
+            "text": "You own your Google accounts"
           },
           {
             "text": "Nothing new goes live without your yes"
