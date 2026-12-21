@@ -32,7 +32,7 @@
             "text": "No minimum term"
           },
           {
-            "text": "You own your Google accounts"
+            "text": "Rent to own in 12 payments"
           }
         ]
       }
@@ -77,7 +77,7 @@
         "id": "Pricing-3",
         "anchor": "packages",
         "heading": "Packages",
-        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due on the website until it is complete and you sign off. The website stays with us unless you buy it out.",
+        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due until the website is complete and you sign off. Make 12 monthly payments and the website is yours.",
         "columns": 3,
         "background": "cream",
         "plans": [
@@ -87,7 +87,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $97/month, no minimum term",
-            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance",
+            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nWebsite is yours after 12 payments",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -111,7 +111,7 @@
             "price": "$897",
             "period": "setup",
             "note": "then $597/month, no minimum term",
-            "features": "Everything in Growth\nBasic CRM setup\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month",
+            "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -180,8 +180,8 @@
       "props": {
         "id": "Pricing-5",
         "anchor": "crm",
-        "heading": "Custom CRM, set up for you",
-        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. Each setup is followed by $97/month support. With the basic setup, no payment is due until it is complete and you sign off. The CRM stays with us unless you buy it out.",
+        "heading": "A CRM, set up for you",
+        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. The basic CRM is yours from day one. A custom CRM is yours after 12 monthly payments.",
         "columns": 3,
         "background": "cream",
         "plans": [
@@ -190,8 +190,8 @@
             "description": "Your business in a ready-made CRM.",
             "price": "$497",
             "period": "setup",
-            "note": "then $97/month support",
-            "features": "No payment until you sign off\nBusiness info and logo\nUsers\nStandard deal stages\nStandard quotes and invoices",
+            "note": "support is optional, $97/month",
+            "features": "CRM Starter Kit included ($199 on its own)\nNo payment until you sign off\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nYours to keep from day one",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -203,7 +203,7 @@
             "price": "$997",
             "period": "setup",
             "note": "half up front, then $97/month support",
-            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nEmail setup\nGoogle and Stripe integration",
+            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nEmail setup\nGoogle and Stripe integration\nYours after 12 payments",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "yes",
@@ -215,7 +215,7 @@
             "price": "$1,997",
             "period": "setup",
             "note": "half up front, then $97/month support",
-            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records",
+            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nYours after 12 payments",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -245,8 +245,8 @@
             "linkHref": ""
           },
           {
-            "title": "CRM changes",
-            "description": "Support includes hosting, fixes and one hour of build changes a month. Beyond that, changes are quoted per request at $97 an hour.",
+            "title": "CRM support and changes",
+            "description": "Support is $97 a month: hosting, fixes and one hour of build changes. Beyond that, changes are quoted per request at $97 an hour.",
             "icon": "wrench",
             "linkLabel": "",
             "linkHref": ""
@@ -279,15 +279,19 @@
         "items": [
           {
             "question": "When do I pay?",
-            "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and the monthly fee starts after that. For the $997 and $1,997 custom CRM setups, half is due up front and half when you sign off."
+            "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and any monthly fee starts after that. For the $997 and $1,997 custom CRM setups, half is due up front and half when you sign off. The CRM Starter Kit on its own is paid when you download it."
           },
           {
             "question": "Is there a contract or minimum term?",
             "answer": "There is no minimum term. Monthly services run month to month."
           },
           {
-            "question": "Do I keep the website or CRM if I cancel?",
-            "answer": "Not without a buyout. The website and CRM belong to us and run on our hosting while you pay the monthly fee. If you want to keep either one, you can buy it out: $997 for the website, and a quoted price for the CRM. Your domain, your words and photos, and your Google accounts are always yours."
+            "question": "How does rent to own work?",
+            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support, SEO and new pages if you want them. To own it sooner, pay $97 for each month left. For example, after 3 payments that is 9 x $97, or $873. On a larger package, each monthly payment counts as one of the 12 and the early payoff is still $97 for each month left."
+          },
+          {
+            "question": "What happens if I cancel before 12 payments?",
+            "answer": "You can stop at any time. The website or custom CRM stays with us unless you pay off the months left. Your domain, your words and photos, and your Google accounts are always yours. The basic CRM is yours from day one, so you can move it to your own hosting."
           },
           {
             "question": "Why is there a waiting list?",
@@ -310,8 +314,8 @@
             "answer": "No. The management fee covers our work. You pay your ad budget directly to Google or Facebook."
           },
           {
-            "question": "What is the difference between this CRM and the one on your Tools page?",
-            "answer": "The CRM on the Tools page is one you set up and run yourself. Here, we set it up for your business and support it every month."
+            "question": "Can I set up the CRM myself?",
+            "answer": "Yes. The CRM Starter Kit is $199 one time. You get the files and a beginner guide, install it on your own hosting and keep it for life. The $497 basic setup includes the same kit, and we install it for you. If you would rather rent a ready-made CRM with nothing to install, see the Tools page."
           }
         ]
       }
