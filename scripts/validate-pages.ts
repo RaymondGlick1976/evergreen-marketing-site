@@ -23,6 +23,8 @@ function checkValue(file: string, where: string, field: AnyField, value: unknown
         err(file, `${where} = ${JSON.stringify(value)} is not one of ${field.options?.map((o) => JSON.stringify(o.value)).join(", ")}`);
       break;
     case "array":
+      // Missing is fine for the Hero's optional checklist (pages saved before it existed)
+      if (value === undefined && where.endsWith("(Hero).checklist")) break;
       if (!Array.isArray(value)) { err(file, `${where} should be an array`); break; }
       value.forEach((item, i) => checkObject(file, `${where}[${i}]`, field.arrayFields ?? {}, item));
       break;
