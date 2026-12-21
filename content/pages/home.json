@@ -189,7 +189,7 @@
         "items": [
           {
             "title": "You own every account",
-            "description": "Your Google listing, website, analytics and ad accounts stay yours. We work as a manager you add, and you can remove that access at any time.",
+            "description": "Your Google listing, domain, analytics and ad accounts stay yours. We work as a manager you add, and you can remove that access at any time.",
             "icon": "shield-check",
             "linkLabel": "",
             "linkHref": ""
@@ -263,15 +263,19 @@
           },
           {
             "question": "Who owns the accounts and the work?",
-            "answer": "You do. Your Google listing, website, analytics and ad accounts stay yours. We work as a manager you add. If you stop, the accounts and their history stay with you."
+            "answer": "You do. Your Google listing, domain, analytics and ad accounts stay yours. We work as a manager you add. If you stop, the accounts and their history stay with you. The website runs on our hosting while you pay the monthly fee, and you can buy it outright if you want to take it with you."
           },
           {
             "question": "What do you need from me?",
-            "answer": "Access to your accounts, the facts about your business, photos of real jobs, and a yes or no on new pages once a month. If you run ads, you pay the ad budget directly to Google or Facebook."
+            "answer": "A Google Business Profile that you have set up and verified, plus Google Analytics and Search Console accounts, with us added as a manager. We also need the facts about your business, photos of real jobs, and a yes or no on new pages once a month. If you run ads, you pay the ad budget directly to Google or Facebook."
           },
           {
             "question": "What kinds of businesses do you work with?",
-            "answer": "Local service businesses: contractors and home-service trades that serve customers across a set of towns."
+            "answer": "Small local service businesses that have a Google Business Profile: contractors and home-service trades that serve customers across a set of towns."
+          },
+          {
+            "question": "Can I start right away?",
+            "answer": "Sometimes. We handle a limited number of customers, so you may be put on a waiting list. We will tell you when you get in touch."
           }
         ]
       }
@@ -295,7 +299,7 @@
       "props": {
         "id": "QuoteForm-18",
         "heading": "Talk to us",
-        "intro": "Tell us a little about your business and what you want more of. We will reply by email or phone.",
+        "intro": "Tell us a little about your business and what you want more of. We will reply by email or phone. We handle a limited number of customers, so you may be placed on a waiting list.",
         "background": "cream",
         "formName": "contact",
         "successUrl": "/thank-you/",

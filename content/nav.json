@@ -95,6 +95,11 @@
           "href": "/retargeting-ads/"
         }
       ]
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/",
+      "links": []
     }
   ],
   "cta": {
