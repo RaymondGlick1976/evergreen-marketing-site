@@ -21,6 +21,11 @@ export type HeroProps = {
   floatImage: string;
   floatImageAlt: string;
   graphicsCaption: string;
+  layout?: "graphic" | "split";
+  frontImage: string;
+  frontImageAlt: string;
+  tone?: "dark" | "light";
+  blend?: "on" | "off";
 };
 
 const overlayClass = {
@@ -28,6 +33,10 @@ const overlayClass = {
   medium: "from-black/60 via-black/50 to-black/60",
   dark: "from-black/80 via-black/70 to-black/80",
 };
+
+// Fades the photo's left edge into whatever is behind it (side-by-side screens only)
+const fadeLeft =
+  "lg:[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.3)_18%,rgb(0_0_0/0.75)_39%,black_60%)]";
 
 export const Hero: ComponentConfig<HeroProps> = {
   label: "Hero",
@@ -62,6 +71,32 @@ export const Hero: ComponentConfig<HeroProps> = {
     floatImage: imageField("Small overlapping graphic (blank = none)"),
     floatImageAlt: { type: "text", label: "Small graphic description" },
     graphicsCaption: { type: "text", label: "Small note under the graphics (blank = hide)" },
+    layout: {
+      type: "radio",
+      label: "Side graphic layout",
+      options: [
+        { label: "Beside the text", value: "graphic" },
+        { label: "Split screen (fills the right half)", value: "split" },
+      ],
+    },
+    frontImage: imageField("Split screen: large graphic on top of the photo, such as a laptop (blank = none)"),
+    frontImageAlt: { type: "text", label: "Large graphic description" },
+    blend: {
+      type: "radio",
+      label: "Split screen: fade the photo into the text side",
+      options: [
+        { label: "Fade", value: "on" },
+        { label: "Sharp edge", value: "off" },
+      ],
+    },
+    tone: {
+      type: "radio",
+      label: "Color style (when there is no background image)",
+      options: [
+        { label: "Dark", value: "dark" },
+        { label: "Light", value: "light" },
+      ],
+    },
     badges: {
       type: "array",
       label: "Trust badges",
@@ -88,16 +123,80 @@ export const Hero: ComponentConfig<HeroProps> = {
     floatImage: "",
     floatImageAlt: "",
     graphicsCaption: "",
+    layout: "graphic",
+    frontImage: "",
+    frontImageAlt: "",
+    tone: "dark",
+    blend: "off",
   },
-  render: ({ eyebrow, headline, subheadline, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, backgroundImage, overlay, align, badges, sideImage, sideImageAlt, floatImage, floatImageAlt, graphicsCaption }) => {
+  render: ({ eyebrow, headline, subheadline, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, backgroundImage, overlay, align, badges, sideImage, sideImageAlt, floatImage, floatImageAlt, graphicsCaption, layout, frontImage, frontImageAlt, tone, blend }) => {
     const split = Boolean(sideImage);
+    const full = split && layout === "split";
+    const light = tone === "light" && !backgroundImage;
     const centered = align === "center" && !split;
+    const text = (
+      <div className={cn(full ? "max-w-xl" : !split && "max-w-3xl", centered && "mx-auto")}>
+        {eyebrow && <p className={cn("mb-4 text-sm font-semibold uppercase tracking-[0.2em]", light ? "text-primary" : "text-amber-200")}>{eyebrow}</p>}
+        <h1 className={cn("text-4xl font-bold leading-tight whitespace-pre-line", split ? "md:text-5xl" : "md:text-6xl")}>{headline}</h1>
+        {subheadline && <p className={cn("mt-6 text-lg leading-relaxed md:text-xl", light ? "text-foreground/80" : "text-white/85")}>{subheadline}</p>}
+        <div className={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
+          {primaryCtaLabel && (
+            <Button asChild size="lg">
+              <a href={primaryCtaHref}>{primaryCtaLabel}</a>
+            </Button>
+          )}
+          {secondaryCtaLabel && (
+            <Button asChild size="lg" variant={light ? "outline" : "outlineLight"}>
+              <a href={secondaryCtaHref}>{secondaryCtaLabel}</a>
+            </Button>
+          )}
+        </div>
+        {badges?.length > 0 && (
+          <ul className={cn("mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm", light ? "text-foreground/85" : "text-white/90", centered && "justify-center")}>
+            {badges.map((b, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <Check className={cn("h-4 w-4", light ? "text-primary" : "text-amber-300")} /> {b.text}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+
     return (
       <section
-        className="relative isolate overflow-hidden bg-[var(--dark)] text-white"
-        style={backgroundImage ? { backgroundImage: `url(${backgroundImage})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
+        className={cn("relative isolate overflow-hidden", light ? "border-b border-border text-foreground" : "bg-[var(--dark)] text-white")}
+        style={backgroundImage ? { backgroundImage: `url(${backgroundImage})`, backgroundSize: "cover", backgroundPosition: "center" } : light ? { background: "linear-gradient(135deg, var(--background) 0%, var(--secondary) 100%)" } : undefined}
       >
-        <div className={cn("absolute inset-0 -z-10 bg-gradient-to-b", overlayClass[overlay])} />
+        {!light && <div className={cn("absolute inset-0 -z-10 bg-gradient-to-b", overlayClass[overlay])} />}
+        {full ? (
+          <div className="grid lg:grid-cols-2">
+            {/* Left padding lines the text up with the header logo on wide screens */}
+            <div className="flex items-center px-5 py-14 md:px-8 lg:py-24 lg:pr-10 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))]">{text}</div>
+            <div className="relative aspect-[4/3] md:aspect-[16/9] lg:aspect-auto lg:min-h-[560px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={sideImage} alt={sideImageAlt || ""} width={1596} height={947} fetchPriority="high" className={cn("absolute inset-0 h-full w-full object-cover", blend === "on" && fadeLeft)} />
+              {frontImage && (
+                <div className="absolute inset-0 flex items-center justify-center p-5 pb-10 lg:p-6 lg:pb-16">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={frontImage} alt={frontImageAlt || ""} width={1012} height={770} fetchPriority="high" className="h-auto max-h-full w-full max-w-[860px] object-contain drop-shadow-2xl" />
+                </div>
+              )}
+              {floatImage && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={floatImage}
+                  alt={floatImageAlt || ""}
+                  width={1152}
+                  height={864}
+                  loading="lazy"
+                  className="absolute bottom-4 left-4 hidden h-auto w-[40%] sm:block max-w-[320px] rounded-xl bg-white shadow-2xl ring-1 ring-black/10 lg:bottom-10 lg:left-8"
+                />
+              )}
+              {graphicsCaption && <p className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs text-foreground/80">{graphicsCaption}</p>}
+            </div>
+          </div>
+        ) : (
         <div
           className={cn(
             "mx-auto max-w-6xl px-5 md:px-8",
@@ -105,32 +204,7 @@ export const Hero: ComponentConfig<HeroProps> = {
             centered && "text-center",
           )}
         >
-          <div className={cn(!split && "max-w-3xl", centered && "mx-auto")}>
-            {eyebrow && <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">{eyebrow}</p>}
-            <h1 className={cn("text-4xl font-bold leading-tight whitespace-pre-line", split ? "md:text-5xl" : "md:text-6xl")}>{headline}</h1>
-            {subheadline && <p className="mt-6 text-lg leading-relaxed text-white/85 md:text-xl">{subheadline}</p>}
-            <div className={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
-              {primaryCtaLabel && (
-                <Button asChild size="lg">
-                  <a href={primaryCtaHref}>{primaryCtaLabel}</a>
-                </Button>
-              )}
-              {secondaryCtaLabel && (
-                <Button asChild size="lg" variant="outlineLight">
-                  <a href={secondaryCtaHref}>{secondaryCtaLabel}</a>
-                </Button>
-              )}
-            </div>
-            {badges?.length > 0 && (
-              <ul className={cn("mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90", centered && "justify-center")}>
-                {badges.map((b, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-amber-300" /> {b.text}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          {text}
           {split && (
             <div className="mx-auto w-full max-w-xl lg:max-w-none">
               <div className={cn("relative", floatImage && "pb-14 pl-6 sm:pb-16 sm:pl-10")}>
@@ -157,6 +231,7 @@ export const Hero: ComponentConfig<HeroProps> = {
             </div>
           )}
         </div>
+        )}
       </section>
     );
   },
