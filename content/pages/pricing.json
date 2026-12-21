@@ -29,6 +29,9 @@
             "text": "Pay after you sign off"
           },
           {
+            "text": "No minimum term"
+          },
+          {
             "text": "You own every account"
           }
         ]
@@ -83,7 +86,7 @@
             "description": "A website built to be found, and kept up every month.",
             "price": "$497",
             "period": "setup",
-            "note": "then $97/month, 12-month minimum",
+            "note": "then $97/month, no minimum term",
             "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
@@ -92,10 +95,10 @@
           },
           {
             "name": "Growth",
-            "description": "For businesses that want to rank in more towns.",
+            "description": "For businesses that want to show up in more towns.",
             "price": "$497",
             "period": "setup",
-            "note": "then $597/month, 12-month minimum",
+            "note": "then $497/month, no minimum term",
             "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
@@ -104,11 +107,11 @@
           },
           {
             "name": "Full Machine",
-            "description": "All four pillars working together.",
-            "price": "$1,497",
+            "description": "Your website, Google profile and CRM working together.",
+            "price": "$897",
             "period": "setup",
-            "note": "then $1,097/month, 12-month minimum",
-            "features": "Everything in Growth\nCustom CRM setup and support\nAds management on one platform\nAd spend is paid separately",
+            "note": "then $597/month, no minimum term",
+            "features": "Everything in Growth\nBasic CRM setup\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -277,6 +280,10 @@
           {
             "question": "When do I pay?",
             "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and the monthly fee starts after that."
+          },
+          {
+            "question": "Is there a contract or minimum term?",
+            "answer": "There is no minimum term. Monthly services run month to month."
           },
           {
             "question": "Why is there a waiting list?",
