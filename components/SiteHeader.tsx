@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export type NavLink = { label: string; href: string };
-export type NavGroup = { label: string; links: NavLink[] };
+/** A group with an href and no links is a plain menu link (no dropdown). */
+export type NavGroup = { label: string; href?: string; links: NavLink[] };
 export type NavData = { groups: NavGroup[]; cta?: NavLink; secondaryCta?: NavLink };
 
 /** Site-wide top menu. Edit the items in content/nav.json. Dropdowns open on hover, focus or tap. */
@@ -14,16 +15,20 @@ export function SiteHeader({ name, nav }: { name: string; nav: NavData }) {
   if (!nav.groups?.length) return null;
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <a href="/" className="font-[family-name:var(--site-font-heading)] text-lg font-bold leading-tight">
           {name}
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center">
-            {nav.groups.map((g, i) => (
+            {nav.groups.map((g, i) => g.href && !g.links.length ? (
+              <li key={g.label}>
+                <a href={g.href} className="block whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold hover:bg-muted">{g.label}</a>
+              </li>
+            ) : (
               <li key={g.label} className="group relative">
-                <button type="button" aria-haspopup="true" className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold hover:bg-muted">
+                <button type="button" aria-haspopup="true" className="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold hover:bg-muted">
                   {g.label}
                   <ChevronDown className="h-4 w-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
                 </button>
@@ -76,7 +81,9 @@ export function SiteHeader({ name, nav }: { name: string; nav: NavData }) {
 
       {open && (
         <nav aria-label="Main" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t bg-background px-5 py-3 lg:hidden">
-          {nav.groups.map((g) => (
+          {nav.groups.map((g) => g.href && !g.links.length ? (
+            <a key={g.label} href={g.href} className="block border-b py-3 font-semibold last:border-b-0">{g.label}</a>
+          ) : (
             <details key={g.label} className="group border-b last:border-b-0">
               <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-semibold [&::-webkit-details-marker]:hidden">
                 {g.label}

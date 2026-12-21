@@ -1,0 +1,497 @@
+{
+  "root": {
+    "props": {
+      "title": "Pricing for Local Service Businesses | Evergreen Leads Machine",
+      "description": "Prices for websites with SEO and AEO, Google Business Profile management, custom CRM setup and ads management for small local service businesses.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "Pricing",
+        "headline": "Clear prices for small local service businesses",
+        "subheadline": "Pick a package, or buy only the part you need. We handle a limited number of customers so each one gets proper attention, so you may be placed on a waiting list.",
+        "primaryCtaLabel": "Ask about openings",
+        "primaryCtaHref": "#quote",
+        "secondaryCtaLabel": "See the packages",
+        "secondaryCtaHref": "#packages",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "Services",
+      "props": {
+        "id": "Services-2",
+        "heading": "Before we start",
+        "intro": "We only work with small local service businesses that already have a Google Business Profile. Three things need to be in place first.",
+        "columns": 3,
+        "background": "white",
+        "source": "custom",
+        "items": [
+          {
+            "title": "Your Google Business Profile",
+            "description": "You are responsible for getting your profile set up and verified with Google. Then add us as a manager. You stay the owner.",
+            "icon": "star",
+            "linkLabel": "How we work on your profile",
+            "linkHref": "/google-business-profile-optimization/"
+          },
+          {
+            "title": "Google Analytics",
+            "description": "Create a free Google Analytics account for your business and add us as a manager. It shows who visits your site and what they do there.",
+            "icon": "layers",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "Google Search Console",
+            "description": "Create a free Search Console account and give us full access. It shows which searches bring people to your site.",
+            "icon": "ruler",
+            "linkLabel": "How we use it",
+            "linkHref": "/search-console/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Pricing",
+      "props": {
+        "id": "Pricing-3",
+        "anchor": "packages",
+        "heading": "Packages",
+        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers.",
+        "columns": 3,
+        "background": "cream",
+        "plans": [
+          {
+            "name": "Foundation",
+            "description": "A website built to be found, and kept up every month.",
+            "price": "$497",
+            "period": "setup",
+            "note": "then $97/month, 12-month minimum",
+            "features": "Website up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "no",
+            "badge": ""
+          },
+          {
+            "name": "Growth",
+            "description": "For businesses that want to rank in more towns.",
+            "price": "$497",
+            "period": "setup",
+            "note": "then $597/month, 12-month minimum",
+            "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "yes",
+            "badge": "Best for growing"
+          },
+          {
+            "name": "Full Machine",
+            "description": "All four pillars working together.",
+            "price": "$1,497",
+            "period": "setup",
+            "note": "then $1,097/month, 12-month minimum",
+            "features": "Everything in Growth\nCustom CRM setup and support\nAds management on one platform\nAd spend is paid separately",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "no",
+            "badge": ""
+          }
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": ""
+      }
+    },
+    {
+      "type": "Pricing",
+      "props": {
+        "id": "Pricing-4",
+        "anchor": "single-services",
+        "heading": "Only need one part?",
+        "intro": "Each of these can be bought on its own or added to a package.",
+        "columns": 3,
+        "background": "white",
+        "plans": [
+          {
+            "name": "Profile optimization",
+            "description": "A one-time tune-up of your verified Google Business Profile.",
+            "price": "$297",
+            "period": "one-time",
+            "note": "Included with every website package",
+            "features": "Categories, services and description\nPhotos, hours and service area\nReview link set up\n50-point audit before we start",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "no",
+            "badge": ""
+          },
+          {
+            "name": "Profile management",
+            "description": "Your Google Business Profile looked after every month.",
+            "price": "$297",
+            "period": "/month",
+            "note": "Extra locations $197/month each",
+            "features": "Weekly posts\nNew job photos\nReview replies\nHours and services kept current\nMonthly score and map ranking report",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "no",
+            "badge": ""
+          },
+          {
+            "name": "Ads management",
+            "description": "Google Ads, or Facebook and Instagram ads.",
+            "price": "$497",
+            "period": "/month",
+            "note": "plus $497 setup per platform",
+            "features": "One platform, up to $3,000/month ad spend\nSecond platform adds $297/month\nAd spend paid directly to Google or Facebook\nFocused on towns you do not rank in yet",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "no",
+            "badge": ""
+          }
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": ""
+      }
+    },
+    {
+      "type": "Pricing",
+      "props": {
+        "id": "Pricing-5",
+        "anchor": "crm",
+        "heading": "Custom CRM, set up for you",
+        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. Each setup is followed by $97/month support.",
+        "columns": 3,
+        "background": "cream",
+        "plans": [
+          {
+            "name": "Basic setup",
+            "description": "Your business in a ready-made CRM.",
+            "price": "$497",
+            "period": "setup",
+            "note": "then $97/month support",
+            "features": "Business info and logo\nUsers\nStandard deal stages\nStandard quotes and invoices",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "no",
+            "badge": ""
+          },
+          {
+            "name": "Custom setup",
+            "description": "Built around the way you work.",
+            "price": "$997",
+            "period": "setup",
+            "note": "then $97/month support",
+            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nEmail setup\nGoogle and Stripe integration",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "yes",
+            "badge": ""
+          },
+          {
+            "name": "Custom setup + data entry",
+            "description": "Ready to use on day one.",
+            "price": "$1,997",
+            "period": "setup",
+            "note": "then $97/month support",
+            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records",
+            "ctaLabel": "Ask about openings",
+            "ctaHref": "#quote",
+            "highlight": "no",
+            "badge": ""
+          }
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": ""
+      }
+    },
+    {
+      "type": "Services",
+      "props": {
+        "id": "Services-6",
+        "heading": "What costs extra",
+        "intro": "So there are no surprises on the bill.",
+        "columns": 4,
+        "background": "white",
+        "source": "custom",
+        "items": [
+          {
+            "title": "Extra website pages",
+            "description": "$97 per page beyond the first 10 and the new pages included each month.",
+            "icon": "home",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "CRM changes",
+            "description": "Support includes hosting, fixes and one hour of build changes a month. Beyond that, changes are quoted per request at $97 an hour.",
+            "icon": "wrench",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "More CRM records",
+            "description": "$197 for each extra 1,000 spreadsheet records. Paper or untidy files are quoted first.",
+            "icon": "layers",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "Texting and AI",
+            "description": "Not included in CRM support. Ask us if you want them added.",
+            "icon": "sparkles",
+            "linkLabel": "",
+            "linkHref": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "FAQ",
+      "props": {
+        "id": "FAQ-7",
+        "heading": "Pricing questions",
+        "intro": "",
+        "background": "white",
+        "addSchema": "yes",
+        "items": [
+          {
+            "question": "Why is there a waiting list?",
+            "answer": "We handle a limited number of customers so the work gets done properly. If we are full when you ask, you can join the waiting list and we will contact you when a place opens."
+          },
+          {
+            "question": "What if I do not have a Google Business Profile?",
+            "answer": "You need one before we can start. It is free from Google. You create it and get it verified, because Google asks the business owner to prove the business is real. Once it is verified, get in touch."
+          },
+          {
+            "question": "What are SEO and AEO?",
+            "answer": "SEO (search engine optimization) helps your pages show up in Google search. AEO (answer engine optimization) makes your pages easy for AI tools and Google's AI answers to read and quote. Both are included in the website monthly fee."
+          },
+          {
+            "question": "Do you guarantee rankings or leads?",
+            "answer": "No. Results depend on your market, your competitors and how fast calls are answered. We track the results and show you what the numbers say."
+          },
+          {
+            "question": "Is ad spend included?",
+            "answer": "No. The management fee covers our work. You pay your ad budget directly to Google or Facebook."
+          },
+          {
+            "question": "What is the difference between this CRM and the one on your Tools page?",
+            "answer": "The CRM on the Tools page is one you set up and run yourself. Here, we set it up for your business and support it every month."
+          }
+        ]
+      }
+    },
+    {
+      "type": "QuoteForm",
+      "props": {
+        "id": "QuoteForm-8",
+        "heading": "Ask about openings",
+        "intro": "Tell us about your business and what you need. We will reply by email or phone. If we are full, we will offer you a place on the waiting list.",
+        "background": "cream",
+        "formName": "contact",
+        "successUrl": "/thank-you/",
+        "submitLabel": "Send my message",
+        "serviceOptions": [
+          {
+            "label": "Foundation"
+          },
+          {
+            "label": "Growth"
+          },
+          {
+            "label": "Full Machine"
+          },
+          {
+            "label": "Google Business Profile only"
+          },
+          {
+            "label": "CRM only"
+          },
+          {
+            "label": "Ads management only"
+          },
+          {
+            "label": "Not sure yet"
+          }
+        ],
+        "askTimeline": "no",
+        "privacyNote": "We will only use your details to respond to your request.",
+        "sidePoints": [
+          {
+            "text": "You own every account"
+          },
+          {
+            "text": "Nothing new goes live without your yes"
+          },
+          {
+            "text": "Plain-language reports"
+          }
+        ],
+        "phone": "",
+        "email": ""
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-10",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "Tools",
+            "links": [
+              {
+                "label": "All tools",
+                "href": "/tools/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/tools/#pricing"
+              },
+              {
+                "label": "Bundle",
+                "href": "/tools/#bundle"
+              },
+              {
+                "label": "CRM Starter Kit",
+                "href": "/tools/#starter-kit"
+              }
+            ]
+          },
+          {
+            "title": "Account",
+            "links": [
+              {
+                "label": "Sign in",
+                "href": "https://rank.evergreenleadsmachine.com/login"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          },
+          {
+            "title": "Google Business Profile",
+            "links": [
+              {
+                "label": "Profile optimization",
+                "href": "/google-business-profile-optimization/"
+              },
+              {
+                "label": "Monthly profile management",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              }
+            ]
+          },
+          {
+            "title": "Website and SEO",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Leads and follow-up",
+            "links": [
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Paid ads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ]
+}
