@@ -21,17 +21,7 @@
         "backgroundImage": "",
         "overlay": "dark",
         "align": "left",
-        "badges": [
-          {
-            "text": "Free scan, no account"
-          },
-          {
-            "text": "You own every account"
-          },
-          {
-            "text": "Plain-language reports"
-          }
-        ],
+        "badges": [],
         "sideImage": "/images/local-rank-map-hero-blurred.webp",
         "sideImageAlt": "",
         "floatImage": "/images/website-users-growth-chart.webp",
@@ -41,7 +31,25 @@
         "frontImage": "/images/geo-rank-tracker-laptop-trimmed.webp",
         "frontImageAlt": "Laptop showing a local rank tracker map with a grid of Google Maps ranking positions around a service area",
         "tone": "light",
-        "blend": "on"
+        "blend": "on",
+        "checklist": [
+          {
+            "title": "Google Business Profile",
+            "text": "Full setup, monthly updates, review building, rank tracking"
+          },
+          {
+            "title": "Website and SEO",
+            "text": "A page for each service and town, SEO audits, weekly fixes"
+          },
+          {
+            "title": "Leads and follow-up",
+            "text": "Custom CRM tailored to your business"
+          },
+          {
+            "title": "Paid ads",
+            "text": "Only in towns your free rankings do not reach yet"
+          }
+        ]
       }
     },
     {

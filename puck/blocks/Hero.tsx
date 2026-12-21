@@ -16,6 +16,7 @@ export type HeroProps = {
   overlay: "light" | "medium" | "dark";
   align: "left" | "center";
   badges: { text: string }[];
+  checklist?: { title: string; text: string }[];
   sideImage: string;
   sideImageAlt: string;
   floatImage: string;
@@ -44,6 +45,13 @@ export const Hero: ComponentConfig<HeroProps> = {
     eyebrow: { type: "text", label: "Eyebrow (small text above headline)" },
     headline: { type: "textarea", label: "Headline" },
     subheadline: { type: "textarea", label: "Subheadline" },
+    checklist: {
+      type: "array",
+      label: "Checklist under the buttons (none = hide)",
+      getItemSummary: (i) => i.title || "Item",
+      defaultItemProps: { title: "Feature", text: "What it includes" },
+      arrayFields: { title: { type: "text", label: "Title" }, text: { type: "textarea", label: "What it includes" } },
+    },
     primaryCtaLabel: { type: "text", label: "Primary button label" },
     primaryCtaHref: { type: "text", label: "Primary button link" },
     secondaryCtaLabel: { type: "text", label: "Secondary button label (blank = hide)" },
@@ -118,6 +126,7 @@ export const Hero: ComponentConfig<HeroProps> = {
     overlay: "medium",
     align: "left",
     badges: [{ text: "Free in-home estimate" }, { text: "Locally owned" }, { text: "Written warranty" }],
+    checklist: [],
     sideImage: "",
     sideImageAlt: "",
     floatImage: "",
@@ -129,7 +138,7 @@ export const Hero: ComponentConfig<HeroProps> = {
     tone: "dark",
     blend: "off",
   },
-  render: ({ eyebrow, headline, subheadline, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, backgroundImage, overlay, align, badges, sideImage, sideImageAlt, floatImage, floatImageAlt, graphicsCaption, layout, frontImage, frontImageAlt, tone, blend }) => {
+  render: ({ eyebrow, headline, subheadline, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, backgroundImage, overlay, align, badges, checklist, sideImage, sideImageAlt, floatImage, floatImageAlt, graphicsCaption, layout, frontImage, frontImageAlt, tone, blend }) => {
     const split = Boolean(sideImage);
     const full = split && layout === "split";
     const light = tone === "light" && !backgroundImage;
@@ -151,6 +160,21 @@ export const Hero: ComponentConfig<HeroProps> = {
             </Button>
           )}
         </div>
+        {checklist && checklist.length > 0 && (
+          <ul className={cn("mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2", centered && "mx-auto max-w-2xl text-left")}>
+            {checklist.map((c, i) => (
+              <li key={i} className="flex items-start gap-2.5">
+                <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full", light ? "bg-primary text-primary-foreground" : "bg-amber-300 text-black")}>
+                  <Check aria-hidden className="h-3.5 w-3.5" strokeWidth={3} />
+                </span>
+                <span className="leading-snug">
+                  <strong className="block font-semibold">{c.title}</strong>
+                  <span className={cn("mt-1 block text-sm", light ? "text-foreground/75" : "text-white/80")}>{c.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
         {badges?.length > 0 && (
           <ul className={cn("mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm", light ? "text-foreground/85" : "text-white/90", centered && "justify-center")}>
             {badges.map((b, i) => (
