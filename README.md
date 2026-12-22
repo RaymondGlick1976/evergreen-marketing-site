@@ -40,9 +40,13 @@ The site sells the CRM Starter Kit, CRM, Page Builder and Bundle itself. Rank Tr
 - `/order-complete/`: thank-you page with the kit download or sign-in links.
 - `/starter-kit-download/`: sends the kit from the `contractor-crm-starter` repo's `main` branch, only for a paid order. Whatever is on `main` is what buyers get.
 
+- `/reserve/<service>/`: reserve a done-for-you service (`netlify/lib/services.mts`). Saves a card in Stripe and charges nothing; charge it in Stripe when the work reaches the agreed point.
+- `/openings-admin/`: set how many spots are open and see reservations. No number set, or 0, shows the waiting list.
+
 Netlify environment variables (scope: Functions):
 
 - `STRIPE_SECRET_KEY`: live key for Production, a test key for Deploy Previews. The public site refuses to sell with a test key.
+- `ADMIN_PASSCODE`: passcode for `/openings-admin/`, at least 12 characters.
 - `KIT_GITHUB_TOKEN`: read-only token for `contractor-crm-starter`. Needed once that repo is private.
 
 Run `npm run test:checkout` after any change here.

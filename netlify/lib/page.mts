@@ -18,8 +18,9 @@ main{max-width:34rem;margin:2.5rem auto;padding:0 1rem}.card{background:#fff;bor
 p{margin:.75rem 0}ul,ol{padding-left:1.25rem;margin:1rem 0}a{color:${c.primary}}
 label,legend{font-weight:600}fieldset{border:0;padding:0;margin:1.5rem 0}
 .opt{display:flex;gap:.75rem;align-items:center;border:1px solid #c6d5c1;border-radius:.6rem;padding:.8rem 1rem;margin-top:.6rem;font-weight:400;cursor:pointer}.opt:has(:checked){border-color:${c.primary};background:${c.surface}}.opt input{accent-color:${c.primary};width:1.1rem;height:1.1rem}
-input[type=email]{display:block;width:100%;margin-top:.4rem;padding:.75rem .9rem;border:1px solid #9fb39a;border-radius:.6rem;font:inherit}
+input:not([type=radio],[type=checkbox]){display:block;width:100%;margin-top:.4rem;padding:.75rem .9rem;border:1px solid #9fb39a;border-radius:.6rem;font:inherit}
 .btn{display:block;width:100%;margin-top:1.25rem;padding:.9rem 1.25rem;border:0;border-radius:.6rem;background:${c.primary};color:#fff;font:600 1rem Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin-top:.8rem}.check input{margin-top:.3rem;width:1.1rem;height:1.1rem;flex:none;accent-color:${c.primary}}.note{background:${c.surface};border-radius:.6rem;padding:.9rem 1rem;margin:1rem 0}.rows{list-style:none;padding:0}.rows li{border-top:1px solid #d7e2d3;padding:.8rem 0;overflow-wrap:anywhere}.link{background:none;border:0;padding:0;color:${c.primary};text-decoration:underline;font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid ${c.accent};outline-offset:2px}.small{font-size:.875rem;color:#46564a}.err{background:#fdf0ed;border:1px solid #d9a598;border-radius:.6rem;padding:.75rem 1rem}
 .price{font:700 2rem Fraunces,Georgia,serif;margin:1rem 0 0}.price span{font:400 1rem Inter,system-ui,sans-serif}
 </style></head><body><header><a href="/">${esc(site.business.name)}</a></header><main><div class="card">${body}</div></main></body></html>`;

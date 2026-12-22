@@ -4,13 +4,22 @@ import { handle as buy } from "../functions/buy.mts";
 import { handle as done } from "../functions/order-complete.mts";
 import { handle as download } from "../functions/starter-kit-download.mts";
 import { ITEMS } from "../lib/catalog.mts";
+import { handle as reserve } from "../functions/reserve.mts";
+import { handle as admin } from "../functions/openings-admin.mts";
+import type { Openings, OpeningsStore } from "../lib/openings.mts";
+import { SERVICES } from "../lib/services.mts";
 import { usableKey } from "../lib/stripe.mts";
 
 const LIVE = "sk_live_x", SITE = "https://evergreenleadsmachine.com";
+const memory = (spots?: number, since = 0): OpeningsStore & { seen: Set<string>; value: Openings | null } => ({
+  seen: new Set(), value: spots === undefined ? null : { spots, since },
+  async read() { return this.value; }, async write(o) { this.value = o; },
+  async firstTime(id) { const isNew = !this.seen.has(id); this.seen.add(id); return isNew; },
+});
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 
-type World = { customers?: string[]; subs?: Record<string, { status: string; key: string }[]>; session?: object; amount?: number; github?: number };
+type World = { reservations?: object[];  customers?: string[]; subs?: Record<string, { status: string; key: string }[]>; session?: object; amount?: number; github?: number };
 /** Stands in for Stripe and GitHub; records what was asked of them. */
 function world(w: World = {}) {
   const calls: { url: URL; body: URLSearchParams; auth: string | null }[] = [];
@@ -23,13 +32,15 @@ function world(w: World = {}) {
     if (url.pathname === "/v1/prices") return Response.json({ data: [{ id: "price_" + q.get("lookup_keys[]"), unit_amount: w.amount ?? amounts[q.get("lookup_keys[]")!], currency: "usd" }] });
     if (url.pathname === "/v1/customers") return Response.json({ data: (w.customers ?? []).map((id) => ({ id })) });
     if (url.pathname === "/v1/subscriptions") return Response.json({ data: (w.subs?.[q.get("customer")!] ?? []).map((s) => ({ status: s.status, items: { data: [{ price: { lookup_key: s.key } }] } })) });
+    if (url.host === "evergreenleadsmachine.com") return new Response("ok");
+    if (url.pathname === "/v1/checkout/sessions" && init.method === "GET") return Response.json({ data: (w.reservations ?? []).filter((r: any) => r.created >= Number(q.get("created[gte]"))), has_more: false });
     if (url.pathname === "/v1/checkout/sessions") return Response.json({ url: "https://checkout.stripe.com/c/pay/x" });
     return w.session ? Response.json(w.session) : Response.json({ error: { message: "No such session" } }, { status: 404 });
   }) as typeof fetch;
   return calls;
 }
 const post = (slug: string, fields: Record<string, string>) => buy(new Request(`${SITE}/buy/${slug}/`, { method: "POST", body: new URLSearchParams(fields) }), slug, LIVE);
-const created = (calls: ReturnType<typeof world>) => calls.find((c) => c.url.pathname === "/v1/checkout/sessions")?.body;
+const created = (calls: ReturnType<typeof world>) => calls.find((c) => c.url.pathname === "/v1/checkout/sessions" && c.body.size > 0)?.body;
 const kit = (o = {}) => ({ id: "cs_live_abcdefghij", livemode: true, mode: "payment", status: "complete", payment_status: "paid", currency: "usd", amount_total: 19900, line_items: { data: [{ price: { lookup_key: "starter_kit_199" }, quantity: 1 }] }, ...o });
 const at = (path: string, id = "cs_live_abcdefghij") => new Request(`${SITE}${path}?session_id=${id}`);
 
@@ -119,10 +130,89 @@ test("a GitHub failure says the payment is confirmed", async () => {
 });
 test("thank-you page fits what was bought", async () => {
   world({ session: kit() });
-  assert.match(await (await done(at("/order-complete/"), LIVE, true)).text(), /starter-kit-download/);
+  assert.match(await (await done(at("/order-complete/"), LIVE, true, memory())).text(), /starter-kit-download/);
   world({ session: kit({ mode: "subscription", payment_status: "no_payment_required", amount_total: 0, line_items: { data: [{ price: { lookup_key: "bundle_monthly" }, quantity: 1 }] } }) });
-  const html = await (await done(at("/order-complete/"), LIVE, true)).text();
+  const html = await (await done(at("/order-complete/"), LIVE, true, memory())).text();
   for (const h of ["crm.", "rank.", "edit."]) assert.ok(html.includes(`https://${h}evergreenleadsmachine.com`));
   world({ session: kit({ status: "open", payment_status: "unpaid" }) });
-  assert.equal((await done(at("/order-complete/"), LIVE, true)).status, 403);
+  assert.equal((await done(at("/order-complete/"), LIVE, true, memory())).status, 403);
+});
+
+const held = (created: number, o = {}) => ({ id: "cs_live_held" + created + "xxxxxx", created, livemode: true, mode: "setup", status: "complete", customer: "cus_1", customer_details: { email: "joe@example.com" }, metadata: { kind: "reservation", service: "foundation", name: "Joe", business: "Joe's <b>Plumbing</b>", phone: "555", profile: "Joe's, Palmer" }, ...o });
+const person = { name: "Joe", business: "Joe's", phone: "555", email: "Joe@Example.com", profile: "Joe's, Palmer", verified: "yes", agree: "yes" };
+const hold = (slug: string, store: OpeningsStore, fields?: Record<string, string>) => reserve(new Request(`${SITE}/reserve/${slug}/`, fields ? { method: "POST", body: new URLSearchParams(fields) } : {}), slug, LIVE, store);
+
+test("reserving saves a card and never charges, for every service", async () => {
+  for (const slug of Object.keys(SERVICES)) {
+    const calls = world();
+    assert.equal((await hold(slug, memory(2), person)).status, 303);
+    const b = created(calls)!;
+    assert.equal(b.get("mode"), "setup");
+    assert.equal(b.get("customer_email"), "joe@example.com");
+    assert.equal(b.get("metadata[service]"), slug);
+    assert.ok(![...b.keys()].some((k) => k.startsWith("line_items")));
+    for (const [k, v] of b) if (k.includes("metadata")) assert.ok(v.length <= 500);
+  }
+});
+test("no number set, zero, or all taken: waiting list, and nothing is created", async () => {
+  for (const [store, reservations] of [[memory(), []], [memory(0), []], [memory(2, 100), [held(100), held(200)]]] as const) {
+    const calls = world({ reservations: [...reservations] });
+    const r = await hold("growth", store, person);
+    assert.match(await r.text(), /waiting list/);
+    assert.equal(created(calls), undefined);
+  }
+});
+test("only finished reservations made after the number was set use a spot", async () => {
+  world({ reservations: [held(50), held(150, { mode: "payment" }), held(160, { status: "open" }), held(170, { metadata: {} })] });
+  assert.match(await (await hold("growth", memory(1, 100))).text(), /\$0 today/);
+});
+test("reservation needs every answer and both boxes", async () => {
+  for (const k of Object.keys(person)) {
+    const calls = world();
+    assert.equal((await hold("foundation", memory(1), { ...person, [k]: "" })).status, 400, k);
+    assert.equal(created(calls), undefined);
+  }
+});
+test("thank-you page confirms no charge and notifies once", async () => {
+  const store = memory(1);
+  const calls = world({ session: held(1) });
+  assert.match(await (await done(at("/order-complete/"), LIVE, true, store)).text(), /nothing was charged today/);
+  await done(at("/order-complete/"), LIVE, true, store);
+  assert.equal(calls.filter((c) => c.body.get("form-name") === "contact").length, 1);
+  world({ session: held(1, { livemode: false }) });
+  assert.equal((await done(at("/order-complete/"), LIVE, true, store)).status, 403);
+});
+test("a reservation never unlocks the kit download", async () => {
+  world({ session: held(1) });
+  assert.equal((await download(at("/starter-kit-download/"), LIVE, true, undefined)).status, 403);
+});
+
+const PASS = "correct horse battery", NOW = 1_800_000_000_000;
+const visit = (store: OpeningsStore, fields?: Record<string, string>, cookie = "", pass: string | undefined = PASS, now = NOW) =>
+  admin(new Request(`${SITE}/openings-admin/`, { headers: { cookie }, ...(fields ? { method: "POST", body: new URLSearchParams(fields) } : {}) }), pass, LIVE, store, true, now);
+const signIn = async () => (await visit(memory(), { do: "login", passcode: PASS })).headers.get("set-cookie")!.split(";")[0];
+
+test("admin: closed without a strong passcode, wrong passcode or a valid session", async () => {
+  world({ reservations: [held(1_799_999_999)] });
+  const store = memory(3);
+  assert.equal((await visit(store, undefined, "", "")).status, 503);
+  assert.equal((await visit(store, undefined, "", "short")).status, 503);
+  assert.equal((await visit(store, { do: "login", passcode: "nope" })).status, 401);
+  assert.ok(!(await (await visit(store)).text()).includes("Plumbing"));
+  assert.equal((await visit(store, { do: "set", spots: "99" })).status, 401);
+  const cookie = await signIn();
+  assert.equal((await visit(store, { do: "set", spots: "99" }, cookie.replace(/.$/, (c) => (c === "0" ? "1" : "0")))).status, 401);
+  assert.equal((await visit(store, { do: "set", spots: "99" }, cookie, PASS, NOW + 13 * 3600_000)).status, 401);
+  assert.equal((await visit(store, { do: "set", spots: "99" }, cookie, "a different passcode")).status, 401);
+  assert.equal(store.value!.spots, 3);
+});
+test("admin: set the number, see who reserved, safely escaped", async () => {
+  world({ reservations: [held(1_800_000_000), held(1_799_999_000)] });
+  const store = memory(), cookie = await signIn();
+  assert.equal((await visit(store, { do: "set", spots: "4" }, cookie)).status, 303);
+  assert.deepEqual(store.value, { spots: 4, since: 1_800_000_000 });
+  const html = await (await visit(store, undefined, cookie)).text();
+  assert.match(html, /3 spots open/);
+  assert.ok(!html.includes("<b>Plumbing"));
+  assert.equal((await visit(store, { do: "set", spots: "-1" }, cookie)).status, 400);
 });

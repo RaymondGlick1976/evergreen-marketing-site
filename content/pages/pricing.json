@@ -48,7 +48,7 @@
         "steps": [
           {
             "title": "We build it",
-            "description": "You pay a one-time setup fee. For a website, nothing is due until it is finished and you sign off. Custom CRMs are half up front.",
+            "description": "Reserve your spot for $0. For a website, the setup fee is due when it is finished and you sign off. For a custom CRM, half is due when we start and half when you sign off.",
             "duration": "Setup"
           },
           {
@@ -63,7 +63,7 @@
           },
           {
             "title": "You choose what's next",
-            "description": "Keep the monthly service going, or pause it anytime and pick it up again as needed.",
+            "description": "Keep the monthly service going, or pause it anytime and pick it up again as needed. While paused, we can keep your website online for $19 a month, or you can move it to your own hosting.",
             "duration": "From then on"
           }
         ]
@@ -120,8 +120,8 @@
             "period": "setup",
             "note": "then $97/month. Website is yours after 12 payments",
             "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/foundation/",
             "highlight": "no",
             "badge": ""
           },
@@ -132,8 +132,8 @@
             "period": "setup",
             "note": "then $497/month. Website is yours after 12 payments",
             "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/growth/",
             "highlight": "yes",
             "badge": "Best for growing"
           },
@@ -144,8 +144,8 @@
             "period": "setup",
             "note": "then $597/month. Website is yours after 12 payments",
             "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/full-machine/",
             "highlight": "no",
             "badge": ""
           }
@@ -172,8 +172,8 @@
             "period": "one-time",
             "note": "Included with every website package",
             "features": "Categories, services and description\nPhotos, hours and service area\nReview link set up\n50-point audit before we start",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/profile-optimization/",
             "highlight": "no",
             "badge": ""
           },
@@ -184,8 +184,8 @@
             "period": "/month",
             "note": "Extra locations $197/month each",
             "features": "Weekly posts\nNew job photos\nReview replies\nHours and services kept current\nMonthly score and map ranking report\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/profile-management/",
             "highlight": "no",
             "badge": ""
           },
@@ -196,8 +196,8 @@
             "period": "/month",
             "note": "plus $497 setup per platform",
             "features": "One platform, up to $3,000/month ad spend\nSecond platform adds $297/month\nAd spend paid directly to Google or Facebook\nFocused on towns you do not rank in yet\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/ads/",
             "highlight": "no",
             "badge": ""
           }
@@ -224,8 +224,8 @@
             "period": "setup",
             "note": "support is optional, $97/month",
             "features": "CRM Starter Kit included ($199 on its own)\nNo payment until you sign off\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup\nGoogle and Stripe integration\nYours to keep from day one\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/basic-crm/",
             "highlight": "no",
             "badge": ""
           },
@@ -234,10 +234,10 @@
             "description": "Built around the way you work.",
             "price": "$997",
             "period": "setup",
-            "note": "half up front, then $97/month. Yours after 12 payments",
-            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "note": "half to start, then $97/month. Yours after 12 payments",
+            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration (coming soon)\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/custom-crm/",
             "highlight": "yes",
             "badge": ""
           },
@@ -246,10 +246,10 @@
             "description": "Ready to use on day one.",
             "price": "$1,997",
             "period": "setup",
-            "note": "half up front, then $97/month. Yours after 12 payments",
+            "note": "half to start, then $97/month. Yours after 12 payments",
             "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Ask about openings",
-            "ctaHref": "#quote",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/custom-crm-data/",
             "highlight": "no",
             "badge": ""
           }
@@ -311,7 +311,7 @@
         "items": [
           {
             "question": "When do I pay?",
-            "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and any monthly fee starts after that. For the $997 and $1,997 custom CRM setups, half is due up front and half when you sign off. The CRM Starter Kit on its own is paid when you download it."
+            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. For websites and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For the $997 and $1,997 custom CRM setups, half is due when we start and half when you sign off. Google Business Profile work and ads management are charged when we start. The CRM Starter Kit is paid when you download it."
           },
           {
             "question": "Is there a contract?",
@@ -319,7 +319,7 @@
           },
           {
             "question": "How does rent to own work?",
-            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support, SEO and new pages if you want them. To own it sooner, pay $97 for each month left. For example, after 3 payments that is 9 x $97, or $873. On a larger package, each monthly payment counts as one of the 12 and the early payoff is still $97 for each month left."
+            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support, SEO and new pages if you want them. To own it sooner, pay $97 for each month left. For example, after 3 payments that is 9 x $97, or $873. On a larger package, each monthly payment counts as one of the 12 and the early payoff is still $97 for each month left. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
           },
           {
             "question": "What happens if I cancel before 12 payments?",
@@ -327,7 +327,7 @@
           },
           {
             "question": "Why is there a waiting list?",
-            "answer": "We handle a limited number of customers so the work gets done properly. If we are full when you ask, you can join the waiting list and we will contact you when a place opens."
+            "answer": "We handle a limited number of customers so the work gets done properly. If every spot is taken when you try to reserve, you can join the waiting list and we will contact you when a place opens."
           },
           {
             "question": "What if I do not have a Google Business Profile?",
