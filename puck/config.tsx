@@ -13,6 +13,7 @@ import { MapSection, type MapSectionProps } from "./blocks/MapSection";
 import { ArticleText, type ArticleTextProps } from "./blocks/ArticleText";
 import { BlogList, type BlogListProps } from "./blocks/BlogList";
 import { Pricing, type PricingProps } from "./blocks/Pricing";
+import { SetupWizard, type SetupWizardProps } from "./blocks/SetupWizard";
 import { PostHeader } from "./post-header";
 import { imageField } from "./fields";
 
@@ -31,6 +32,7 @@ export type Components = {
   ArticleText: ArticleTextProps;
   BlogList: BlogListProps;
   Pricing: PricingProps;
+  SetupWizard: SetupWizardProps;
 };
 
 export type RootProps = {
@@ -45,11 +47,11 @@ export type RootProps = {
 export const config: Config<{ components: Components; root: RootProps }> = {
   categories: {
     top: { title: "Top of page", components: ["Hero"] },
-    content: { title: "Content", components: ["Services", "BeforeAfter", "Gallery", "Testimonials", "ProcessSteps", "FAQ", "MapSection", "ArticleText", "BlogList", "Pricing"] },
+    content: { title: "Content", components: ["Services", "BeforeAfter", "Gallery", "Testimonials", "ProcessSteps", "FAQ", "MapSection", "ArticleText", "BlogList", "Pricing", "SetupWizard"] },
     conversion: { title: "Conversion", components: ["CTABanner", "QuoteForm"] },
     bottom: { title: "Bottom of page", components: ["Footer"] },
   },
-  components: { Hero, Services, BeforeAfter, Gallery, Testimonials, ProcessSteps, FAQ, CTABanner, QuoteForm, Footer, MapSection, ArticleText, BlogList, Pricing },
+  components: { Hero, Services, BeforeAfter, Gallery, Testimonials, ProcessSteps, FAQ, CTABanner, QuoteForm, Footer, MapSection, ArticleText, BlogList, Pricing, SetupWizard },
   root: {
     fields: {
       title: { type: "text", label: "Page title (browser tab + Google)" },

@@ -16,6 +16,7 @@ const purpose: Record<string, string> = {
   CTABanner: "Slim colored banner with one or two buttons and a phone number. Drop between sections to push toward the quote form.",
   QuoteForm: "Netlify Forms quote request (name, phone, email, town, service, timeline, message) with side reassurance points. Anchor id is #quote.",
   MapSection: "Google Map embed (no API key) with optional details panel: name, address, phone, hours and a directions button. Set `query` to an address/town, or paste a Google \"Embed a map\" URL in `embedUrl` to show a Business Profile pin. Reusable for any business.",
+  SetupWizard: "Starter Kit setup: sign-up steps for each account beside its boxes, then a button that writes the Claude Code prompt (lib/setup-prompt.ts). Made for /starter-kit-setup/.",
   Footer: "Business details, link columns, social links and copyright. Use once, last on the page.",
 };
 const anchors: Record<string, string> = { Services: "#services", BeforeAfter: "#before-after", Gallery: "#gallery", Testimonials: "#testimonials", ProcessSteps: "#process", FAQ: "#faq", QuoteForm: "#quote", MapSection: "#map" };

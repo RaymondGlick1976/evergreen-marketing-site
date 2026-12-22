@@ -369,6 +369,27 @@ Google Map embed (no API key) with optional details panel: name, address, phone,
 | `plans[].highlight` | radio: "no" / "yes" | Highlight this plan | "no" |
 | `plans[].badge` | string | Badge (e.g. Best value) | "" |
 
+### SetupWizard (Starter Kit setup wizard)
+
+Starter Kit setup: sign-up steps for each account beside its boxes, then a button that writes the Claude Code prompt (lib/setup-prompt.ts). Made for /starter-kit-setup/.
+
+| Prop | Type | Editor label | Default |
+|---|---|---|---|
+| `heading` | string | Heading | "Set up your accounts" |
+| `intro` | string (long text) | Intro text | "" |
+| `background` | select: "white" / "cream" / "dark" | Section background | "cream" |
+| `accounts` | array | Accounts |  |
+| `accounts[].key` | select: "claude" / "github" / "supabase" / "netlify" / "resend" | Which boxes to show beside it |  |
+| `accounts[].name` | string | Name |  |
+| `accounts[].purpose` | string | What it does |  |
+| `accounts[].cost` | string | Cost label |  |
+| `accounts[].url` | string | Sign-up link |  |
+| `accounts[].linkLabel` | string | Sign-up button text |  |
+| `accounts[].steps` | string (long text) | Steps (one per line) |  |
+| `promptHeading` | string | Prompt section heading | "Create your prompt" |
+| `promptIntro` | string (long text) | Prompt section intro | "" |
+| `afterSteps` | string (long text) | What to do with the prompt (one step per line) | "" |
+
 ### Page settings (`root.props`)
 
 | Prop | Type | Editor label | Default |

@@ -39,7 +39,7 @@ const pages: Record<string, { title: string; description: string; blocks: Block[
         items: [
           { title: "Rank Tracker", description: "See where you show up on Google Maps, street by street, and watch it improve week by week.", icon: "star", linkLabel: "See pricing", linkHref: "#pricing" },
           { title: "SEO Audit", description: "On-page checks, content scores and page plans that tell you exactly what to fix.", icon: "ruler", linkLabel: "See pricing", linkHref: "#pricing" },
-          { title: "CRM", description: "Quotes, invoices, pipeline and follow-up in one place, with AI employees included.", icon: "layers", linkLabel: "See pricing", linkHref: "#pricing" },
+          { title: "CRM", description: "Quotes, invoices, pipeline and follow-up in one place.", icon: "layers", linkLabel: "See pricing", linkHref: "#pricing" },
           { title: "Page Builder", description: "Start from a template and build a fast local-business website with blocks.", icon: "home", linkLabel: "See pricing", linkHref: "#pricing" },
         ],
       }],
@@ -50,7 +50,7 @@ const pages: Record<string, { title: string; description: string; blocks: Block[
         columns: 4,
         background: "cream",
         plans: [
-          { name: "CRM", description: "LedgerLine CRM with AI employees included.", price: "$29", period: "/month", note: "or $240/year ($20/month)", features: "Quotes, invoices and pipeline\nBooking and follow-up emails\nCustomer portal\nAI employees: bring your own Claude API key", ctaLabel: "Get the CRM", ctaHref: `${APP}/tracker`, highlight: "no", badge: "" },
+          { name: "CRM", description: "Run quotes, invoices and jobs in one place.", price: "$29", period: "/month", note: "or $240/year ($20/month)", features: "Quotes, invoices and pipeline\nBooking and follow-up emails\nCustomer portal", ctaLabel: "Get the CRM", ctaHref: `${APP}/tracker`, highlight: "no", badge: "" },
           { name: "Rank Tracker", description: "Google Maps heatmap rank tracking.", price: "$29", period: "/month", note: "or $240/year ($20/month)", features: "Heatmap history\nCompetitor tracking\nEmailed reports\nWeekly keyword re-checks", ctaLabel: "Get Rank Tracker", ctaHref: `${APP}/tracker`, highlight: "no", badge: "" },
           { name: "SEO Audit", description: "Know exactly what to fix on your site.", price: "$29", period: "/month", note: "or $240/year ($20/month)", features: "On-page SEO checks\nContent Score\nPage plans\nFull website audits", ctaLabel: "Get SEO Audit", ctaHref: `${APP}/tracker`, highlight: "no", badge: "" },
           { name: "Page Builder", description: "Your own site from a template. Priced per client site.", price: "$29", period: "/month per site", note: "or $240/year per site", features: "Pick a template and make it yours\nEdit with the block page builder\nOne subscription per site", ctaLabel: "Get Page Builder", ctaHref: `${APP}/tracker`, highlight: "no", badge: "" },
@@ -63,7 +63,7 @@ const pages: Record<string, { title: string; description: string; blocks: Block[
         columns: 1,
         background: "cream",
         plans: [
-          { name: "The Evergreen Bundle", description: "CRM, Rank Tracker, SEO Audit and one Page Builder site. Worth $116/month bought separately.", price: "$59", period: "/month", note: "or $588/year ($49/month). Extra sites are $29/month each.", features: "CRM with AI employees\nRank Tracker\nSEO Audit\n1 Page Builder site included", ctaLabel: "Get the Bundle", ctaHref: `${APP}/tracker`, highlight: "yes", badge: "Best value" },
+          { name: "The Evergreen Bundle", description: "CRM, Rank Tracker, SEO Audit and one Page Builder site. Worth $116/month bought separately.", price: "$59", period: "/month", note: "or $588/year ($49/month). Extra sites are $29/month each.", features: "CRM\nRank Tracker\nSEO Audit\n1 Page Builder site included", ctaLabel: "Get the Bundle", ctaHref: `${APP}/tracker`, highlight: "yes", badge: "Best value" },
         ],
       }],
       ["ProcessSteps", {
@@ -103,7 +103,6 @@ const pages: Record<string, { title: string; description: string; blocks: Block[
         background: "cream",
         items: [
           { question: "Can I buy just one tool?", answer: "Yes. The CRM, Rank Tracker, SEO Audit and Page Builder are each $29/month, or $240 a year. The bundle puts them together for $59/month." },
-          { question: "What does the AI employees feature need?", answer: "AI employees are included with the CRM. They run on your own Claude API key, so you pay Anthropic directly for what you use and we never mark it up." },
           { question: "How does Page Builder pricing work?", answer: "It is priced per client site. Each site is $29/month or $240/year, and the bundle includes one site. You can add as many extra sites as you need." },
           { question: "What is the difference between the CRM subscription and the Starter Kit?", answer: "Same CRM, different responsibility. The subscription is hosted and updated for you. The Starter Kit is a one-time purchase you host yourself, and you keep it for life." },
           { question: "Can I try before I buy?", answer: "Yes. The free scan checks your Google Maps ranking for a keyword with no account needed." },

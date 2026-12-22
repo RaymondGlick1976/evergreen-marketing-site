@@ -8,7 +8,7 @@
     "start": "npx serve out",
     "validate": "tsx scripts/validate-pages.ts",
     "seed": "tsx scripts/seed-pages.ts",
-    "test:checkout": "tsx --test netlify/test/checkout.test.mts",
+    "test:checkout": "tsx --test netlify/test/*.test.mts",
     "docs:blocks": "tsx scripts/blocks-docs.ts",
     "prebuild": "npm run validate"
   },
