@@ -29,7 +29,7 @@
             "text": "Pay after you sign off"
           },
           {
-            "text": "No minimum term"
+            "text": "No contracts, pause anytime"
           },
           {
             "text": "Rent to own in 12 payments"
@@ -87,7 +87,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $97/month, no minimum term",
-            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nWebsite is yours after 12 payments",
+            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nWebsite is yours after 12 payments\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -99,7 +99,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $497/month, no minimum term",
-            "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report",
+            "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "yes",
@@ -111,7 +111,7 @@
             "price": "$897",
             "period": "setup",
             "note": "then $597/month, no minimum term",
-            "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month",
+            "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -151,7 +151,7 @@
             "price": "$297",
             "period": "/month",
             "note": "Extra locations $197/month each",
-            "features": "Weekly posts\nNew job photos\nReview replies\nHours and services kept current\nMonthly score and map ranking report",
+            "features": "Weekly posts\nNew job photos\nReview replies\nHours and services kept current\nMonthly score and map ranking report\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -163,7 +163,7 @@
             "price": "$497",
             "period": "/month",
             "note": "plus $497 setup per platform",
-            "features": "One platform, up to $3,000/month ad spend\nSecond platform adds $297/month\nAd spend paid directly to Google or Facebook\nFocused on towns you do not rank in yet",
+            "features": "One platform, up to $3,000/month ad spend\nSecond platform adds $297/month\nAd spend paid directly to Google or Facebook\nFocused on towns you do not rank in yet\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -191,7 +191,7 @@
             "price": "$497",
             "period": "setup",
             "note": "support is optional, $97/month",
-            "features": "CRM Starter Kit included ($199 on its own)\nNo payment until you sign off\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup\nGoogle and Stripe integration\nYours to keep from day one",
+            "features": "CRM Starter Kit included ($199 on its own)\nNo payment until you sign off\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup\nGoogle and Stripe integration\nYours to keep from day one\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -203,7 +203,7 @@
             "price": "$997",
             "period": "setup",
             "note": "half up front, then $97/month support",
-            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration\nYours after 12 payments",
+            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration\nYours after 12 payments\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "yes",
@@ -215,7 +215,7 @@
             "price": "$1,997",
             "period": "setup",
             "note": "half up front, then $97/month support",
-            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nYours after 12 payments",
+            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nYours after 12 payments\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -282,8 +282,8 @@
             "answer": "For the website and the basic CRM setup, nothing is due until the work is complete and you have signed off on it. The setup fee is due then, and any monthly fee starts after that. For the $997 and $1,997 custom CRM setups, half is due up front and half when you sign off. The CRM Starter Kit on its own is paid when you download it."
           },
           {
-            "question": "Is there a contract or minimum term?",
-            "answer": "There is no minimum term. Monthly services run month to month."
+            "question": "Is there a contract?",
+            "answer": "No contracts and no minimum term. Monthly services run month to month. Pause yours anytime and pick it up again as needed. Paused months are not billed and do not count toward the 12 rent-to-own payments. The payments you already made still count."
           },
           {
             "question": "How does rent to own work?",
