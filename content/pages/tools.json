@@ -192,7 +192,7 @@
             "price": "$497",
             "period": "one-time",
             "note": "Starter Kit included. No payment until you sign off.",
-            "features": "Everything in the Starter Kit\nWe set it up for you\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nOptional hosting and support, $97/month",
+            "features": "Everything in the Starter Kit\nWe set it up for you\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup, Google and Stripe integration\nOptional hosting and support, $97/month",
             "ctaLabel": "Ask about openings",
             "ctaHref": "/pricing/#quote",
             "highlight": "yes",
