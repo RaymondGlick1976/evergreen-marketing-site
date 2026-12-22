@@ -232,7 +232,7 @@
           {
             "name": "Custom setup",
             "description": "Built around the way you work.",
-            "price": "$997",
+            "price": "$1,500",
             "period": "setup",
             "note": "half to start, then $97/month. Yours after 12 payments",
             "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration (coming soon)\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
@@ -244,7 +244,7 @@
           {
             "name": "Custom setup + data entry",
             "description": "Ready to use on day one.",
-            "price": "$1,997",
+            "price": "From $2,500",
             "period": "setup",
             "note": "half to start, then $97/month. Yours after 12 payments",
             "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
@@ -311,7 +311,7 @@
         "items": [
           {
             "question": "When do I pay?",
-            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. For websites and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For the $997 and $1,997 custom CRM setups, half is due when we start and half when you sign off. Google Business Profile work and ads management are charged when we start. The CRM Starter Kit is paid when you download it."
+            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. For websites and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For custom CRM setups ($1,500, or starting at $2,500 with data entry), half is due when we start and half when you sign off. With data entry, we agree on the exact price before anything is charged. Google Business Profile work and ads management are charged when we start. The CRM Starter Kit is paid when you download it."
           },
           {
             "question": "Is there a contract?",
