@@ -63,7 +63,7 @@
           },
           {
             "title": "CRM",
-            "description": "Quotes, invoices, pipeline and follow-up in one place, with AI employees included.",
+            "description": "Quotes, invoices, pipeline and follow-up in one place.",
             "icon": "layers",
             "linkLabel": "See pricing",
             "linkHref": "#pricing"
@@ -90,11 +90,11 @@
         "plans": [
           {
             "name": "CRM",
-            "description": "LedgerLine CRM with AI employees included.",
+            "description": "Run quotes, invoices and jobs in one place.",
             "price": "$29",
             "period": "/month",
             "note": "or $240/year ($20/month)",
-            "features": "Quotes, invoices and pipeline\nBooking and follow-up emails\nCustomer portal\nAI employees: bring your own Claude API key",
+            "features": "Quotes, invoices and pipeline\nBooking and follow-up emails\nCustomer portal",
             "ctaLabel": "Get the CRM",
             "ctaHref": "/buy/crm/",
             "highlight": "no",
@@ -155,7 +155,7 @@
             "price": "$59",
             "period": "/month",
             "note": "or $588/year ($49/month). Extra sites are $19/month each.",
-            "features": "CRM with AI employees\nRank Tracker\nSEO Audit\n1 Page Builder site included",
+            "features": "CRM\nRank Tracker\nSEO Audit\n1 Page Builder site included",
             "ctaLabel": "Get the Bundle",
             "ctaHref": "/buy/bundle/",
             "highlight": "yes",
@@ -216,10 +216,6 @@
           {
             "question": "Can I buy just one tool?",
             "answer": "Yes. The CRM is $29/month or $240 a year. Rank Tracker, SEO Audit and Page Builder are each $19/month or $180 a year. The bundle puts them together for $59/month."
-          },
-          {
-            "question": "What does the AI employees feature need?",
-            "answer": "AI employees are included with the CRM. They run on your own Claude API key, so you pay Anthropic directly for what you use and we never mark it up."
           },
           {
             "question": "How does Page Builder pricing work?",

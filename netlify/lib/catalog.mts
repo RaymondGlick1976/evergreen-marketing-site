@@ -36,7 +36,7 @@ export const ITEMS: Record<string, Item> = {
   crm: {
     slug: "crm",
     name: "CRM",
-    blurb: "LedgerLine CRM, with AI employees included (bring your own Claude API key).",
+    blurb: "Quotes, invoices, pipeline and follow-up in one place.",
     includes: ["Quotes, invoices and pipeline", "Booking and follow-up emails", "Customer portal"],
     tools: ["crm"],
     monthly: { lookupKey: "crm_monthly", cents: 2900 },
@@ -56,7 +56,7 @@ export const ITEMS: Record<string, Item> = {
     slug: "bundle",
     name: "The Evergreen Bundle",
     blurb: "CRM, Rank Tracker, SEO Audit and one Page Builder site.",
-    includes: ["CRM with AI employees", "Rank Tracker", "SEO Audit", "1 Page Builder site"],
+    includes: ["CRM", "Rank Tracker", "SEO Audit", "1 Page Builder site"],
     tools: ["crm", "tracker", "audit", "pagebuilder"],
     monthly: { lookupKey: "bundle_monthly", cents: 5900 },
     annual: { lookupKey: "bundle_annual", cents: 58800 },
