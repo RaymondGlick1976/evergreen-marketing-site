@@ -29,7 +29,7 @@
             "text": "Pay after you sign off"
           },
           {
-            "text": "No contracts, pause anytime"
+            "text": "No contracts"
           },
           {
             "text": "Rent to own in 12 payments"
@@ -87,7 +87,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $97/month, no minimum term",
-            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nWebsite is yours after 12 payments\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
+            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nWebsite is yours after 12 payments\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -99,7 +99,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $497/month, no minimum term",
-            "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
+            "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "yes",
@@ -111,7 +111,7 @@
             "price": "$897",
             "period": "setup",
             "note": "then $597/month, no minimum term",
-            "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
+            "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -203,7 +203,7 @@
             "price": "$997",
             "period": "setup",
             "note": "half up front, then $97/month support",
-            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration\nYours after 12 payments\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
+            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration\nYours after 12 payments\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "yes",
@@ -215,7 +215,7 @@
             "price": "$1,997",
             "period": "setup",
             "note": "half up front, then $97/month support",
-            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nYours after 12 payments\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
+            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nYours after 12 payments\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -283,7 +283,7 @@
           },
           {
             "question": "Is there a contract?",
-            "answer": "No contracts and no minimum term. Monthly services run month to month. Pause yours anytime and pick it up again as needed. Paused months are not billed and do not count toward the 12 rent-to-own payments. The payments you already made still count."
+            "answer": "No contracts. Monthly services run month to month and you can cancel at any time. Websites and custom CRMs are rent to own: once you have made 12 payments it is yours, and you can pause the monthly service anytime and pick it up again as needed. Google Business Profile management, ads management and basic CRM support can be paused at any time, because there is nothing to pay off."
           },
           {
             "question": "How does rent to own work?",
