@@ -180,7 +180,7 @@
             "price": "$199",
             "period": "one-time",
             "note": "Lifetime use. Single-business license.",
-            "features": "Quotes, invoices and payments\nPipeline, booking forms and scheduler\nAutomated follow-up emails\nStep-by-step setup guide\nCLAUDE.md so AI can keep building it with you",
+            "features": "Quotes, invoices and payments\nPipeline, booking forms and scheduler\nAutomated follow-up emails\nSetup page that writes a Claude prompt for you\nCLAUDE.md so AI can keep building it with you",
             "ctaLabel": "Get the Starter Kit",
             "ctaHref": "/buy/starter-kit/",
             "highlight": "no",
@@ -230,6 +230,10 @@
             "answer": "Same CRM, different responsibility. The subscription is hosted and updated for you. The Starter Kit is a one-time purchase you host yourself, and you keep it for life."
           },
           {
+            "question": "How do I set up the Starter Kit?",
+            "answer": "Our setup page walks you through each account, then writes a prompt that has Claude set it up and connect everything. Find it under Starter Kit setup at the bottom of this page. Or we can do it for you for $497, with the kit included."
+          },
+          {
             "question": "Can I try before I buy?",
             "answer": "Yes. The free scan checks your Google Maps ranking for a keyword with no account needed."
           }
@@ -276,6 +280,10 @@
               {
                 "label": "CRM Starter Kit",
                 "href": "#starter-kit"
+              },
+              {
+                "label": "Starter Kit setup",
+                "href": "/starter-kit-setup/"
               }
             ]
           },

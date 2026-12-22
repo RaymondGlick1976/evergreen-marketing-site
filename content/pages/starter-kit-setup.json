@@ -1,0 +1,332 @@
+{
+  "root": {
+    "props": {
+      "title": "Set Up Your CRM Starter Kit | Evergreen Leads Machine",
+      "description": "Step-by-step setup for the Contractor CRM Starter Kit. Open your accounts, fill in a few boxes and get a prompt that has Claude connect it all.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "no"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "CRM Starter Kit",
+        "headline": "Set up your CRM with Claude",
+        "subheadline": "Open five accounts, fill in a few boxes, and this page writes a prompt that tells Claude how to set up your CRM and connect everything together.",
+        "primaryCtaLabel": "Start with step 1",
+        "primaryCtaHref": "#setup",
+        "secondaryCtaLabel": "I need the Starter Kit",
+        "secondaryCtaHref": "/buy/starter-kit/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": [
+          {
+            "text": "No coding"
+          },
+          {
+            "text": "Your accounts, your data"
+          },
+          {
+            "text": "Four of the five accounts are free"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ProcessSteps",
+      "props": {
+        "id": "ProcessSteps-2",
+        "heading": "How it works",
+        "intro": "Claude does the technical work. You sign in, paste your keys where it tells you, and test the result.",
+        "layout": "horizontal",
+        "background": "white",
+        "steps": [
+          {
+            "title": "Download and unzip",
+            "description": "Save the Starter Kit from your order page, unzip it, and put the folder somewhere easy to find, like Documents.",
+            "duration": ""
+          },
+          {
+            "title": "Open your accounts",
+            "description": "Create each account below and fill in the box beside it.",
+            "duration": ""
+          },
+          {
+            "title": "Create your prompt",
+            "description": "Press the button and copy what it gives you.",
+            "duration": ""
+          },
+          {
+            "title": "Let Claude set it up",
+            "description": "Paste it into Claude Code. It walks you through the rest, one step at a time.",
+            "duration": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "SetupWizard",
+      "props": {
+        "id": "SetupWizard-3",
+        "heading": "Your accounts",
+        "intro": "Use the same email for all five so they're easy to keep track of. Already have one? Skip its steps and fill in the box.",
+        "background": "cream",
+        "accounts": [
+          {
+            "key": "claude",
+            "name": "Claude",
+            "purpose": "The AI that does the setup, and makes changes to your CRM later when you ask.",
+            "cost": "Paid plan, about $20 a month",
+            "url": "https://claude.com/download",
+            "linkLabel": "Get the Claude app",
+            "steps": "Download the Claude app for your computer and create your account.\nChoose the Pro plan. The free plan doesn't include Claude Code, the part that does this work.\nOpen the app and click the Code tab.\nYou only need the paid plan while you're setting up or making changes. Your CRM keeps running without it."
+          },
+          {
+            "key": "github",
+            "name": "GitHub",
+            "purpose": "Keeps your private copy of the code, with a history of every change.",
+            "cost": "Free",
+            "url": "https://github.com/signup",
+            "linkLabel": "Create a GitHub account",
+            "steps": "Sign up with your email and pick a username.\nConfirm your email with the code they send.\nChoose the Free plan if it asks. You don't need to create anything else."
+          },
+          {
+            "key": "supabase",
+            "name": "Supabase",
+            "purpose": "Your database. It holds your customers, quotes, invoices and logins.",
+            "cost": "Free to start",
+            "url": "https://supabase.com/dashboard/sign-up",
+            "linkLabel": "Create a Supabase account",
+            "steps": "Choose Continue with GitHub, so there's one less password.\nIf it asks for an organization, use your business name and the Free plan.\nStop there. Claude will create the project with you."
+          },
+          {
+            "key": "netlify",
+            "name": "Netlify",
+            "purpose": "Hosting. It puts your CRM online and publishes each change.",
+            "cost": "Free to start",
+            "url": "https://app.netlify.com/signup",
+            "linkLabel": "Create a Netlify account",
+            "steps": "Choose Sign up with GitHub.\nAnswer the short questions and pick the Free plan.\nSkip any offer to create or import a project. Claude will do that."
+          },
+          {
+            "key": "resend",
+            "name": "Resend",
+            "purpose": "Sends your quotes, invoices, reminders and password emails. The CRM needs it.",
+            "cost": "Free to start",
+            "url": "https://resend.com/signup",
+            "linkLabel": "Create a Resend account",
+            "steps": "Sign up with your email or GitHub.\nSkip the sample code it shows you.\nTo email customers you'll need a domain you own, like smithroofing.com. Claude will help you connect it."
+          }
+        ],
+        "promptHeading": "Create your prompt",
+        "promptIntro": "A few last details, then press the button.",
+        "afterSteps": "Open the Claude app and click the Code tab.\nChoose Local, then Open folder, and pick the Starter Kit folder you unzipped.\nPaste the prompt and press Enter.\nFollow along. Claude will tell you when to sign in and where to paste each key. Keys go in a file on your computer, never in the chat."
+      }
+    },
+    {
+      "type": "FAQ",
+      "props": {
+        "id": "FAQ-4",
+        "heading": "Setup questions",
+        "intro": "",
+        "background": "white",
+        "addSchema": "yes",
+        "items": [
+          {
+            "question": "What does it cost to run?",
+            "answer": "GitHub, Supabase, Netlify and Resend all have free plans that are enough to start. Claude Pro is about $20 a month, and you can cancel it once you're set up. Prices can change, so check each site."
+          },
+          {
+            "question": "What are the limits of the free plans?",
+            "answer": "Supabase gives you 500 MB of data, pauses a project after a week with no activity, and doesn't make automatic backups. Netlify gives you 300 credits a month and pauses your site if you use them up. Resend sends up to 100 emails a day and 3,000 a month. Once your business depends on the CRM, a paid Supabase plan with backups is worth it."
+          },
+          {
+            "question": "Is it safe to type my details here?",
+            "answer": "The boxes only ask for things like usernames and your site name. They stay on your device and are never sent to us. Never type a password or secret key into this page or into a chat with Claude."
+          },
+          {
+            "question": "Can I use a different AI, or no AI?",
+            "answer": "Yes. The prompt works best in Claude Code, but other AI coding tools can follow it. To do it by hand, open SETUP.md in the Starter Kit folder and follow each step."
+          },
+          {
+            "question": "What if I get stuck?",
+            "answer": "Tell Claude what you see on your screen, or paste the error message with any keys removed. If you're still stuck, email sales@evergreenleadsmachine.com."
+          },
+          {
+            "question": "Can you set it up for me?",
+            "answer": "Yes. Basic CRM setup is $497 one time and includes the Starter Kit, your business details, logo, users, email, Google and Stripe. You pay nothing until you sign off."
+          }
+        ]
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-5",
+        "heading": "Rather have us do it?",
+        "text": "We'll install it, connect your accounts and hand it over ready to use. $497 one time.",
+        "buttonLabel": "Reserve my spot, $0 today",
+        "buttonHref": "/reserve/basic-crm/",
+        "secondaryLabel": "",
+        "secondaryHref": "",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-10",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "Tools",
+            "links": [
+              {
+                "label": "Pricing",
+                "href": "/tools/#pricing"
+              },
+              {
+                "label": "Bundle",
+                "href": "/tools/#bundle"
+              },
+              {
+                "label": "CRM Starter Kit",
+                "href": "/tools/#starter-kit"
+              },
+              {
+                "label": "Starter Kit setup",
+                "href": "/starter-kit-setup/"
+              }
+            ]
+          },
+          {
+            "title": "Account",
+            "links": [
+              {
+                "label": "Sign in",
+                "href": "https://rank.evergreenleadsmachine.com/login"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          },
+          {
+            "title": "Google Business Profile",
+            "links": [
+              {
+                "label": "Profile optimization",
+                "href": "/google-business-profile-optimization/"
+              },
+              {
+                "label": "Monthly profile management",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              }
+            ]
+          },
+          {
+            "title": "Website and SEO",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Leads and follow-up",
+            "links": [
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Paid ads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}
