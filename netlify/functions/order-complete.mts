@@ -33,7 +33,7 @@ export async function handle(req: Request, key: string | null, isProduction: boo
     return page("Your CRM Starter Kit", `<h1>Thanks, your CRM Starter Kit is ready</h1>
 <p>Download it below and bookmark this page. The link works again any time.</p>
 <a class="btn" href="/starter-kit-download/?session_id=${encodeURIComponent(id)}">Download the Starter Kit (.zip)</a>
-<h2>Getting started</h2><ol><li>Unzip the file and open <strong>SETUP.md</strong>. It takes about 30 minutes from zero to a working CRM.</li>
+<h2>Getting started</h2><ol><li>Unzip the file and open <strong>SETUP.md</strong>. It walks you through each step.</li>
 <li>You'll need free accounts at GitHub, Supabase, Netlify and Resend. Stripe and Google Calendar are optional.</li>
 <li>Customizing with Claude Code or another AI assistant? Point it at <strong>CLAUDE.md</strong> first.</li>
 <li>Your license covers one business. See <strong>LICENSE</strong>.</li></ol>
