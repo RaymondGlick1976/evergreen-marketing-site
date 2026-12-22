@@ -96,7 +96,7 @@
             "note": "or $240/year ($20/month)",
             "features": "Quotes, invoices and pipeline\nBooking and follow-up emails\nCustomer portal\nAI employees: bring your own Claude API key",
             "ctaLabel": "Get the CRM",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
+            "ctaHref": "/buy/crm/",
             "highlight": "no",
             "badge": ""
           },
@@ -132,7 +132,7 @@
             "note": "or $180/year per site ($15/month)",
             "features": "Pick a template and make it yours\nEdit with the block page builder\nOne subscription per site",
             "ctaLabel": "Get Page Builder",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
+            "ctaHref": "/buy/page-builder/",
             "highlight": "no",
             "badge": ""
           }
@@ -157,7 +157,7 @@
             "note": "or $588/year ($49/month). Extra sites are $19/month each.",
             "features": "CRM with AI employees\nRank Tracker\nSEO Audit\n1 Page Builder site included",
             "ctaLabel": "Get the Bundle",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/tracker",
+            "ctaHref": "/buy/bundle/",
             "highlight": "yes",
             "badge": "Best value"
           }
@@ -170,31 +170,31 @@
         "id": "Pricing-7",
         "anchor": "starter-kit",
         "heading": "Prefer to own your CRM?",
-        "intro": "The Contractor CRM Starter Kit is the CRM behind every Evergreen system as a downloadable folder you set up and keep for life.",
+        "intro": "The Contractor CRM Starter Kit is the CRM behind every Evergreen system as a downloadable folder you keep for life. Set it up yourself, or have us do it.",
         "columns": 2,
         "background": "white",
         "plans": [
           {
             "name": "CRM Starter Kit",
             "description": "The downloadable folder. Set it up yourself with the beginner guide.",
-            "price": "$99",
+            "price": "$199",
             "period": "one-time",
             "note": "Lifetime use. Single-business license.",
             "features": "Quotes, invoices and payments\nPipeline, booking forms and scheduler\nAutomated follow-up emails\nStep-by-step setup guide\nCLAUDE.md so AI can keep building it with you",
             "ctaLabel": "Get the Starter Kit",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/#crm-options",
+            "ctaHref": "/buy/starter-kit/",
             "highlight": "no",
             "badge": ""
           },
           {
-            "name": "Starter Kit + Setup Call",
-            "description": "Everything in the Kit, plus a 60-minute call to get it running.",
-            "price": "$199",
+            "name": "Basic CRM setup",
+            "description": "The Starter Kit, installed and set up for you.",
+            "price": "$497",
             "period": "one-time",
-            "note": "Lifetime use. Single-business license.",
-            "features": "Everything in the Starter Kit\n60-minute one-on-one setup call\nYour backend, hosting and first customer record",
-            "ctaLabel": "Get the Kit + call",
-            "ctaHref": "https://rank.evergreenleadsmachine.com/#crm-options",
+            "note": "Starter Kit included. No payment until you sign off.",
+            "features": "Everything in the Starter Kit\nWe set it up for you\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup, Google and Stripe integration\nOptional hosting and support, $97/month",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/basic-crm/",
             "highlight": "yes",
             "badge": "Most help"
           }
