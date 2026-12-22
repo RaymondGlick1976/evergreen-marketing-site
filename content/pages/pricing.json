@@ -16,7 +16,7 @@
         "id": "Hero-1",
         "eyebrow": "Pricing",
         "headline": "Clear prices for small local service businesses",
-        "subheadline": "Pick a package, or buy only the part you need. Nothing is due until your website or basic CRM is finished and you sign off. We handle a limited number of customers, so you may be placed on a waiting list.",
+        "subheadline": "Websites and custom CRMs are rent to own: make 12 monthly payments and it is yours. Pick a package, or buy only the part you need. Nothing is due until your website or basic CRM is finished and you sign off. We handle a limited number of customers, so you may be placed on a waiting list.",
         "primaryCtaLabel": "Ask about openings",
         "primaryCtaHref": "#quote",
         "secondaryCtaLabel": "See the packages",
@@ -33,6 +33,38 @@
           },
           {
             "text": "Rent to own in 12 payments"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ProcessSteps",
+      "props": {
+        "id": "ProcessSteps-rent-to-own",
+        "heading": "Rent to own: 12 payments and it's yours",
+        "intro": "This is how every website and custom CRM works. You are not locked into a contract, and you are not renting forever.",
+        "layout": "horizontal",
+        "background": "cream",
+        "steps": [
+          {
+            "title": "We build it",
+            "description": "You pay a one-time setup fee. For a website, nothing is due until it is finished and you sign off. Custom CRMs are half up front.",
+            "duration": "Setup"
+          },
+          {
+            "title": "You rent it",
+            "description": "Pay month to month while we host it, look after it and keep working on it. Cancel anytime. If you stop early, it stays with us unless you pay $97 for each month left.",
+            "duration": "Payments 1 to 12"
+          },
+          {
+            "title": "You own it",
+            "description": "Your 12th monthly payment makes it yours. There is no final buyout fee.",
+            "duration": "After payment 12"
+          },
+          {
+            "title": "You choose what's next",
+            "description": "Keep the monthly service going, or pause it anytime and pick it up again as needed.",
+            "duration": "From then on"
           }
         ]
       }
@@ -86,8 +118,8 @@
             "description": "A website built to be found, and kept up every month.",
             "price": "$497",
             "period": "setup",
-            "note": "then $97/month, no minimum term",
-            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nWebsite is yours after 12 payments\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "note": "then $97/month. Website is yours after 12 payments",
+            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
@@ -98,7 +130,7 @@
             "description": "For businesses that want to show up in more towns.",
             "price": "$497",
             "period": "setup",
-            "note": "then $497/month, no minimum term",
+            "note": "then $497/month. Website is yours after 12 payments",
             "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
@@ -110,7 +142,7 @@
             "description": "Your website, Google profile and CRM working together.",
             "price": "$897",
             "period": "setup",
-            "note": "then $597/month, no minimum term",
+            "note": "then $597/month. Website is yours after 12 payments",
             "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
@@ -202,8 +234,8 @@
             "description": "Built around the way you work.",
             "price": "$997",
             "period": "setup",
-            "note": "half up front, then $97/month support",
-            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration\nYours after 12 payments\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "note": "half up front, then $97/month. Yours after 12 payments",
+            "features": "Everything in Basic\nYour own deal stages\nQuotes and invoices tailored to you\nQuickBooks integration\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "yes",
@@ -214,8 +246,8 @@
             "description": "Ready to use on day one.",
             "price": "$1,997",
             "period": "setup",
-            "note": "half up front, then $97/month support",
-            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nYours after 12 payments\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "note": "half up front, then $97/month. Yours after 12 payments",
+            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 records\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Ask about openings",
             "ctaHref": "#quote",
             "highlight": "no",
