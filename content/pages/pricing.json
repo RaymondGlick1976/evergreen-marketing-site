@@ -142,8 +142,8 @@
             "description": "Your website, Google profile and CRM working together.",
             "price": "$897",
             "period": "setup",
-            "note": "then $597/month. Website is yours after 12 payments",
-            "features": "Everything in Growth\nBasic CRM setup, yours to keep\nCRM support: hosting, fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "note": "then $697/month. Website is yours after 12 payments",
+            "features": "Everything in Growth\nBasic CRM installed and set up, yours to keep\nLead pipeline\nQuotes and invoices\nBooking and enquiry forms\nAutomated email follow-up\nCRM hosting and maintenance\nCRM support: fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/full-machine/",
             "highlight": "no",
@@ -205,6 +205,40 @@
         "image": "",
         "imageAlt": "",
         "imageCaption": ""
+      }
+    },
+    {
+      "type": "Services",
+      "props": {
+        "id": "Services-crm-choice",
+        "heading": "CRM software or CRM service?",
+        "intro": "The $29 software subscription and our CRM setup service are two different things. Here is what you get with each.",
+        "columns": 3,
+        "background": "white",
+        "source": "custom",
+        "items": [
+          {
+            "title": "Rent the software: $29 a month",
+            "description": "The CRM on its own, hosted and updated for you. You set it up and run it yourself. Setup work, custom changes and the monthly support hour are not included.",
+            "icon": "layers",
+            "linkLabel": "See the CRM software",
+            "linkHref": "/tools/#pricing"
+          },
+          {
+            "title": "Own the files: $199 once",
+            "description": "The CRM Starter Kit. You install it on your own hosting, look after it yourself and keep it for life.",
+            "icon": "home",
+            "linkLabel": "See the Starter Kit",
+            "linkHref": "/tools/#starter-kit"
+          },
+          {
+            "title": "We set it up for you: from $497",
+            "description": "We install the CRM, set it up for your business and connect your email, Google and Stripe. Add support for $97 a month: hosting, fixes and one hour of changes. Full Machine includes the basic setup and the support.",
+            "icon": "wrench",
+            "linkLabel": "See CRM setup prices",
+            "linkHref": "#crm"
+          }
+        ]
       }
     },
     {
