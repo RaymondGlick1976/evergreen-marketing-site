@@ -14,7 +14,7 @@ const CUSTOM = "Half of the setup fee is charged once we confirm your spot and a
 
 export const SERVICES: Record<string, Service> = Object.fromEntries(([
   { slug: "foundation", name: "Foundation", blurb: "A website built to be found, and kept up every month.", price: "$497 setup, then $147 a month", charged: WEBSITE },
-  { slug: "growth", name: "Growth", blurb: "Foundation, plus new pages, weekly Google Business Profile management for one location work on turning visitors into calls, and a monthly lead report.", price: "$497 setup, then $497 a month", charged: WEBSITE },
+  { slug: "growth", name: "Growth", blurb: "Foundation, plus new pages, weekly Google Business Profile management for one location, work on turning visitors into calls, and a monthly lead report.", price: "$497 setup, then $497 a month", charged: WEBSITE },
   { slug: "full-machine", name: "Full Machine", blurb: "Your website, Google profile (up to 3 locations) and CRM working together, with follow-up emails we write and improve every month and a monthly pipeline report.", price: "$897 setup, then $697 a month", charged: WEBSITE + " The basic CRM is yours from day one." },
   { slug: "basic-crm", name: "Basic CRM setup", blurb: "The CRM Starter Kit, installed and set up for you. Yours to keep from day one.", price: "$497 setup. Support is optional at $97 a month", charged: "Nothing is due until your CRM is set up and you sign off. The $497 is charged then. The $97 monthly support starts only if you ask for it." },
   { slug: "custom-crm", name: "Custom CRM setup", blurb: "A CRM built around the way you work, with custom fields, your own deal stages and templates, testing and training.", price: "$1,500 setup, then $97 a month", charged: CUSTOM },
