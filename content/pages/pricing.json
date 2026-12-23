@@ -135,7 +135,7 @@
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/growth/",
             "highlight": "yes",
-            "badge": "Best for growing"
+            "badge": "Recommended"
           },
           {
             "name": "Full Machine",
@@ -147,7 +147,7 @@
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/full-machine/",
             "highlight": "no",
-            "badge": ""
+            "badge": "Premium upgrade"
           }
         ],
         "image": "",
