@@ -16,7 +16,7 @@
         "id": "Hero-1",
         "eyebrow": "Pricing",
         "headline": "Clear prices for small local service businesses",
-        "subheadline": "Websites and custom CRMs are rent to own: make 12 monthly payments and it is yours. Pick a package, or buy only the part you need. Nothing is due until your website or basic CRM is finished and you sign off. We handle a limited number of customers, so you may be placed on a waiting list.",
+        "subheadline": "Websites and custom CRMs are subscribe to own: make 12 monthly payments and it is yours. Pick a package, or buy only the part you need. Nothing is due until your website or basic CRM is finished and you sign off. We handle a limited number of customers, so you may be placed on a waiting list.",
         "primaryCtaLabel": "Ask about openings",
         "primaryCtaHref": "#quote",
         "secondaryCtaLabel": "See the packages",
@@ -32,7 +32,7 @@
             "text": "No contracts"
           },
           {
-            "text": "Rent to own in 12 payments"
+            "text": "Subscribe to own in 12 payments"
           }
         ]
       }
@@ -41,8 +41,8 @@
       "type": "ProcessSteps",
       "props": {
         "id": "ProcessSteps-rent-to-own",
-        "heading": "Rent to own: 12 payments and it's yours",
-        "intro": "This is how every website and custom CRM works. You are not locked into a contract, and you are not renting forever.",
+        "heading": "Subscribe to own: 12 payments and it's yours",
+        "intro": "This is how every website and custom CRM works. You are not locked into a contract, and you are not paying forever for something you never own.",
         "layout": "horizontal",
         "background": "cream",
         "steps": [
@@ -52,18 +52,18 @@
             "duration": "Setup"
           },
           {
-            "title": "You rent it",
-            "description": "Pay month to month while we host it, look after it and keep working on it. Cancel anytime. If you stop early, it stays with us unless you pay off the months left: $147 each for a website, $97 each for a custom CRM.",
+            "title": "You subscribe",
+            "description": "Pay month to month while we host it, look after it and keep working on it. Cancel anytime. If you stop early, it stays with us unless you pay off the payments left: $147 each for a website, $97 each for a custom CRM.",
             "duration": "Payments 1 to 12"
           },
           {
             "title": "You own it",
-            "description": "Your 12th monthly payment makes it yours. There is no final buyout fee.",
+            "description": "Your 12th monthly payment makes it yours, including the pages we added. There is no final buyout fee.",
             "duration": "After payment 12"
           },
           {
             "title": "You choose what's next",
-            "description": "Keep the monthly service going, or pause it anytime and pick it up again as needed. While paused, we can keep your website online for $19 a month, or you can move it to your own hosting.",
+            "description": "Monthly service is now optional. Keep it for hosting, updates and ongoing SEO. Or pause it and keep your website online for $19 a month. Or have us move it to your own accounts, free the first time.",
             "duration": "From then on"
           }
         ]
@@ -109,7 +109,7 @@
         "id": "Pricing-3",
         "anchor": "packages",
         "heading": "Packages",
-        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due until the website is complete and you sign off. Make 12 monthly payments and the website is yours.",
+        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due until the website is complete and you sign off. Make 12 monthly payments and the website is yours. After that, monthly service is optional: keep it for hosting, updates and ongoing SEO.",
         "columns": 3,
         "background": "cream",
         "plans": [
@@ -118,7 +118,7 @@
             "description": "A website built to be found, and kept up every month.",
             "price": "$497",
             "period": "setup",
-            "note": "then $147/month. Website is yours after 12 payments",
+            "note": "then $147/month. Your website is yours after 12 payments",
             "features": "No payment until you sign off\nWebsite up to 10 pages\nInitial Google Business Profile optimization\nHosting and maintenance\nMonthly technical SEO monitoring\n1 focused SEO or AEO improvement every month\nMonthly report\nNew content as needed, quoted separately\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/foundation/",
@@ -130,7 +130,7 @@
             "description": "Get found in more towns, and see how many enquiries it brings in.",
             "price": "$497",
             "period": "setup",
-            "note": "then $497/month. Website is yours after 12 payments",
+            "note": "then $497/month. Your website and every page we add are yours after 12 payments",
             "features": "Everything in Foundation\nUp to 4 new SEO pages a month, from a content plan you approve\nMonthly content planning\nWeekly Google Business Profile management for 1 location\n4 profile posts a month, one each week\nYour finished-job photos posted weekly, up to 8 a month (you send them)\nOngoing review replies\nWeekly on-page improvements\nBetter calls to action, estimate forms, page layouts and click-to-call buttons\nClick-to-call and form tracking in Google Analytics\nMonthly lead report: website visitors, search traffic, call taps and forms sent\nMonthly Google Maps visibility report\nMonthly list of completed improvements\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/growth/",
@@ -142,8 +142,8 @@
             "description": "Growth, plus a CRM that helps you turn enquiries into jobs.",
             "price": "$897",
             "period": "setup",
-            "note": "then $697/month. Website is yours after 12 payments",
-            "features": "Everything in Growth\nGoogle Business Profile management for up to 3 locations, with 4 posts and up to 8 photos a month for each\nBasic CRM installed and set up, yours to keep\nLead pipeline\nQuotes and invoices\nBooking and enquiry forms\nAutomated email follow-up\nWe write your follow-up emails and improve them every month\nLead source tracking in the CRM\nMonthly pipeline report: leads that became estimates, and estimates that became sales\nMonthly recommendations for winning more jobs\nCRM hosting and maintenance\nCRM support: fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "note": "then $697/month. Your whole Leads Machine is yours after 12 payments: website, added pages and CRM",
+            "features": "Everything in Growth\nGoogle Business Profile management for up to 3 locations, with 4 posts and up to 8 photos a month for each\nBasic CRM installed and set up, yours from day one\nLead pipeline\nQuotes and invoices\nBooking and enquiry forms\nAutomated email follow-up\nWe write your follow-up emails and improve them every month\nLead source tracking in the CRM\nMonthly pipeline report: leads that became estimates, and estimates that became sales\nMonthly recommendations for winning more jobs\nCRM hosting and maintenance\nCRM support: fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/full-machine/",
             "highlight": "no",
@@ -343,15 +343,27 @@
           },
           {
             "question": "Is there a contract?",
-            "answer": "No contracts. Monthly services run month to month and you can cancel at any time. Websites and custom CRMs are rent to own: once you have made 12 payments it is yours, and you can pause the monthly service anytime and pick it up again as needed. Google Business Profile management, ads management and basic CRM support can be paused at any time, because there is nothing to pay off."
+            "answer": "No contracts. Monthly services run month to month and you can cancel at any time. Websites and custom CRMs are subscribe to own: once you have made 12 payments it is yours, and you can pause the monthly service anytime and pick it up again as needed. Google Business Profile management, ads management and basic CRM support can be paused at any time, because there is nothing to pay off."
           },
           {
-            "question": "How does rent to own work?",
-            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support, SEO and any new pages in your package. To own it sooner, pay off the months left: $147 each for a website, or $97 each for a custom CRM. For example, after 3 payments on a website that is 9 x $147, or $1,323. On a larger package, each monthly payment counts as one of the 12 and the website payoff is still $147 for each month left. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
+            "question": "How does subscribe to own work?",
+            "answer": "Make 12 monthly payments and your website or custom CRM is yours. On Growth and Full Machine, $147 of each payment goes toward owning your website, and the rest pays for that month's work. We count payments, not months, so a missed payment does not count toward the 12. Hosting is included the whole time. To own it sooner, pay off the payments left: $147 each for a website on any package, or $97 each for a custom CRM. For example, after 3 payments on a website that is 9 x $147, or $1,323."
+          },
+          {
+            "question": "What happens after 12 payments?",
+            "answer": "Your website or custom CRM is yours, and you choose what comes next. Keep your monthly plan and we keep hosting and improving it. Pause it, and we can keep your website online for $19 a month. Or have us move it to your own accounts at no charge. Nothing moves unless you ask."
+          },
+          {
+            "question": "How does the free transfer work?",
+            "answer": "Once your website or custom CRM is yours, tell us you want to move it. We transfer it once, free, to accounts in your name or to your new web person, and check that it works after the move. For a website that means the website files and hosting. For a custom CRM it also includes your database. You pay your own hosting costs from then on. Any further moves or extra help are $97 an hour, agreed with you first."
+          },
+          {
+            "question": "What exactly do I own?",
+            "answer": "You own your finished website, the pages we add to it, its content, and your copy of the CRM. Your domain and Google accounts are yours from the start and stay in your name. The tools we use to do the work stay with us: our page editor, the website template we start from, and our rank tracking and audit tools. If you move your website away, you will need another way to edit it."
           },
           {
             "question": "What happens if I cancel before 12 payments?",
-            "answer": "You can stop at any time. The website or custom CRM stays with us unless you pay off the months left. Your domain, your words and photos, and your Google accounts are always yours. The basic CRM is yours from day one, so you can move it to your own hosting."
+            "answer": "You can stop at any time. The website or custom CRM stays with us unless you pay off the payments left. Your domain, your words and photos, and your Google accounts are always yours. The basic CRM is yours from day one, so you can move it to your own hosting."
           },
           {
             "question": "Why is there a waiting list?",

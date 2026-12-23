@@ -9,8 +9,8 @@ export type Service = {
   charged: string;
 };
 
-const WEBSITE = "Nothing is due until your website is finished and you sign off. The setup fee is charged then, and the monthly fee starts after that. After 12 monthly payments the website is yours. If you stop earlier, it stays with us unless you pay $147 for each month left.";
-const CUSTOM = "Half of the setup fee is charged once we confirm your spot and are ready to start, and half when you sign off. The $97 a month starts after that. After 12 monthly payments the CRM is yours. If you stop earlier, it stays with us unless you pay $97 for each month left.";
+const WEBSITE = "Nothing is due until your website is finished and you sign off. The setup fee is charged then, and the monthly fee starts after that. After 12 monthly payments the website is yours. We will move it to your own accounts once, free, if you ask. If you stop earlier, it stays with us unless you pay $147 for each payment left.";
+const CUSTOM = "Half of the setup fee is charged once we confirm your spot and are ready to start, and half when you sign off. The $97 a month starts after that. After 12 monthly payments the CRM is yours. We will move it to your own accounts once, free, if you ask. If you stop earlier, it stays with us unless you pay $97 for each payment left.";
 
 export const SERVICES: Record<string, Service> = Object.fromEntries(([
   { slug: "foundation", name: "Foundation", blurb: "A website built to be found, and kept up every month.", price: "$497 setup, then $147 a month", charged: WEBSITE },
