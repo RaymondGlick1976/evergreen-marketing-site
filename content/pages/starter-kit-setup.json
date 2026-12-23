@@ -5,7 +5,7 @@
       "description": "Step-by-step setup for the Contractor CRM Starter Kit. Open your accounts, fill in a few boxes and get a prompt that has Claude connect it all.",
       "ogImage": "",
       "canonicalUrl": "",
-      "noindex": "no",
+      "noindex": "yes",
       "localBusinessSchema": "no"
     }
   },
@@ -19,8 +19,8 @@
         "subheadline": "Open five accounts, fill in a few boxes, and this page writes a prompt that tells Claude how to set up your CRM and connect everything together.",
         "primaryCtaLabel": "Start with step 1",
         "primaryCtaHref": "#setup",
-        "secondaryCtaLabel": "I need the Starter Kit",
-        "secondaryCtaHref": "/buy/starter-kit/",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": "",
         "backgroundImage": "",
         "overlay": "dark",
         "align": "left",
@@ -191,23 +191,15 @@
         "hours": "",
         "columns": [
           {
-            "title": "Tools",
+            "title": "Services",
             "links": [
               {
-                "label": "Pricing",
-                "href": "/tools/#pricing"
+                "label": "Packages and pricing",
+                "href": "/pricing/"
               },
               {
-                "label": "Bundle",
-                "href": "/tools/#bundle"
-              },
-              {
-                "label": "CRM Starter Kit",
-                "href": "/tools/#starter-kit"
-              },
-              {
-                "label": "Starter Kit setup",
-                "href": "/starter-kit-setup/"
+                "label": "CRM setup",
+                "href": "/pricing/#crm"
               }
             ]
           },

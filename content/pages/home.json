@@ -281,20 +281,6 @@
       }
     },
     {
-      "type": "CTABanner",
-      "props": {
-        "id": "CTABanner-17",
-        "heading": "Prefer to do it yourself?",
-        "text": "Our rank tracker, SEO audit, CRM and page builder are available on their own.",
-        "buttonLabel": "See tools and pricing",
-        "buttonHref": "/tools/",
-        "secondaryLabel": "",
-        "secondaryHref": "",
-        "phone": "",
-        "style": "light"
-      }
-    },
-    {
       "type": "QuoteForm",
       "props": {
         "id": "QuoteForm-18",
@@ -368,23 +354,15 @@
         "hours": "",
         "columns": [
           {
-            "title": "Tools",
+            "title": "Services",
             "links": [
               {
-                "label": "All tools",
-                "href": "/tools/"
+                "label": "Packages and pricing",
+                "href": "/pricing/"
               },
               {
-                "label": "Pricing",
-                "href": "/tools/#pricing"
-              },
-              {
-                "label": "Bundle",
-                "href": "/tools/#bundle"
-              },
-              {
-                "label": "CRM Starter Kit",
-                "href": "/tools/#starter-kit"
+                "label": "CRM setup",
+                "href": "/pricing/#crm"
               }
             ]
           },

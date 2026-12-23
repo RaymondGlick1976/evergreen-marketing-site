@@ -4,3 +4,14 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Self-serve tools are no longer sold here; old links go to pricing.
+[[redirects]]
+  from = "/tools/*"
+  to = "/pricing/"
+  status = 302
+
+[[redirects]]
+  from = "/buy/*"
+  to = "/pricing/"
+  status = 302
