@@ -30,28 +30,28 @@
   },
   "services": [
     {
-      "title": "Rank Tracker",
-      "description": "See where you show up on Google Maps, street by street, and watch it improve week by week.",
+      "title": "Google Business Profile",
+      "description": "Your profile set up properly and looked after every month.",
       "icon": "star",
-      "href": "#pricing"
+      "href": "/google-business-profile/"
     },
     {
-      "title": "SEO Audit",
-      "description": "On-page checks, content scores and page plans that tell you exactly what to fix.",
-      "icon": "ruler",
-      "href": "#pricing"
-    },
-    {
-      "title": "CRM",
-      "description": "Quotes, invoices, pipeline and follow-up in one place.",
-      "icon": "layers",
-      "href": "#pricing"
-    },
-    {
-      "title": "Page Builder",
-      "description": "Start from a template and build a fast local-business website with blocks.",
+      "title": "Website and SEO",
+      "description": "A website built to be found, with search work every month.",
       "icon": "home",
-      "href": "#pricing"
+      "href": "/on-page-seo/"
+    },
+    {
+      "title": "Leads and follow-up",
+      "description": "A CRM set up for you, so every lead gets a reply.",
+      "icon": "layers",
+      "href": "/lead-follow-up/"
+    },
+    {
+      "title": "Paid ads",
+      "description": "Google, Facebook and Instagram ads for towns you do not rank in yet.",
+      "icon": "ruler",
+      "href": "/ads-machine/"
     }
   ],
   "locations": ""

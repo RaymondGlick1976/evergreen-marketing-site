@@ -236,40 +236,6 @@
       }
     },
     {
-      "type": "Services",
-      "props": {
-        "id": "Services-crm-choice",
-        "heading": "CRM software or CRM service?",
-        "intro": "The $29 software subscription and our CRM setup service are two different things. Here is what you get with each.",
-        "columns": 3,
-        "background": "white",
-        "source": "custom",
-        "items": [
-          {
-            "title": "Rent the software: $29 a month",
-            "description": "The CRM on its own, hosted and updated for you. You set it up and run it yourself. Setup work, custom changes and the monthly support hour are not included.",
-            "icon": "layers",
-            "linkLabel": "See the CRM software",
-            "linkHref": "/tools/#pricing"
-          },
-          {
-            "title": "Own the files: $199 once",
-            "description": "The CRM Starter Kit. You install it on your own hosting, look after it yourself and keep it for life.",
-            "icon": "home",
-            "linkLabel": "See the Starter Kit",
-            "linkHref": "/tools/#starter-kit"
-          },
-          {
-            "title": "We set it up for you: from $497",
-            "description": "We install the CRM, set it up for your business and connect your email, Google and Stripe. Add support for $97 a month: hosting, fixes and one hour of changes. Full Machine includes the basic setup and the support.",
-            "icon": "wrench",
-            "linkLabel": "See CRM setup prices",
-            "linkHref": "#crm"
-          }
-        ]
-      }
-    },
-    {
       "type": "Pricing",
       "props": {
         "id": "Pricing-5",
@@ -285,7 +251,7 @@
             "price": "$497",
             "period": "setup",
             "note": "support is optional, $97/month",
-            "features": "CRM Starter Kit included ($199 on its own)\nNo payment until you sign off\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup\nGoogle and Stripe integration\nYours to keep from day one\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
+            "features": "Ready-made contractor CRM, installed for you\nNo payment until you sign off\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup\nGoogle and Stripe integration\nYours to keep from day one\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/basic-crm/",
             "highlight": "no",
@@ -373,7 +339,7 @@
         "items": [
           {
             "question": "When do I pay?",
-            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. For websites and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For custom CRM setups ($1,500, or starting at $2,500 with data entry), half is due when we start and half when you sign off. With data entry, the price depends on how complex your data is, and we agree on it before anything is charged. Google Business Profile work and ads management are charged when we start. The CRM Starter Kit is paid when you download it."
+            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. For websites and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For custom CRM setups ($1,500, or starting at $2,500 with data entry), half is due when we start and half when you sign off. With data entry, the price depends on how complex your data is, and we agree on it before anything is charged. Google Business Profile work and ads management are charged when we start."
           },
           {
             "question": "Is there a contract?",
@@ -410,10 +376,6 @@
           {
             "question": "Is ad spend included?",
             "answer": "No. The management fee covers our work. You pay your ad budget directly to Google or Facebook."
-          },
-          {
-            "question": "Can I set up the CRM myself?",
-            "answer": "Yes. The CRM Starter Kit is $199 one time. You get the files and a beginner guide, install it on your own hosting and keep it for life. The $497 basic setup includes the same kit, and we install it for you. If you would rather rent a ready-made CRM with nothing to install, see the Tools page."
           }
         ]
       }
@@ -481,23 +443,15 @@
         "hours": "",
         "columns": [
           {
-            "title": "Tools",
+            "title": "Services",
             "links": [
               {
-                "label": "All tools",
-                "href": "/tools/"
+                "label": "Packages and pricing",
+                "href": "/pricing/"
               },
               {
-                "label": "Pricing",
-                "href": "/tools/#pricing"
-              },
-              {
-                "label": "Bundle",
-                "href": "/tools/#bundle"
-              },
-              {
-                "label": "CRM Starter Kit",
-                "href": "/tools/#starter-kit"
+                "label": "CRM setup",
+                "href": "/pricing/#crm"
               }
             ]
           },

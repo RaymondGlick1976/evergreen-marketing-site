@@ -1,4 +1,4 @@
-import { KIT_MINIMUM_CENTS, toolsForLookupKey, type Price, type Tool } from "./catalog.mts";
+import { KIT_MINIMUM_CENTS, toolsForLookupKey, type Tool } from "./catalog.mts";
 
 export type Stripe = <T>(method: "GET" | "POST", path: string, params?: Record<string, string>) => Promise<T>;
 
@@ -26,32 +26,6 @@ export function stripeClient(key: string): Stripe {
     if (!res.ok) throw new Error(`Stripe ${path.split("/")[0]} ${res.status}: ${json.error?.message ?? "unknown error"}`);
     return json;
   };
-}
-
-/** Finds the active price and refuses if Stripe would charge something other than what the page shows. */
-export async function priceId(stripe: Stripe, price: Price): Promise<string> {
-  const list = await stripe<{ data: { id: string; unit_amount: number | null; currency: string }[] }>("GET", "prices", { "lookup_keys[]": price.lookupKey, active: "true", limit: "1" });
-  const found = list.data[0];
-  if (!found) throw new Error(`No active Stripe price has the lookup key ${price.lookupKey}`);
-  if (found.unit_amount !== price.cents || found.currency !== "usd") throw new Error(`Stripe price ${price.lookupKey} is ${found.unit_amount} ${found.currency}, expected ${price.cents} usd`);
-  return found.id;
-}
-
-type Sub = { status: string; items: { data: { price: { lookup_key?: string | null } }[] } };
-export type Account = { hadSubscription: boolean; tools: Set<Tool> };
-
-/** What this email already pays for, across every Stripe customer record that shares it. */
-export async function accountFor(stripe: Stripe, email: string): Promise<Account> {
-  const customers = await stripe<{ data: { id: string }[] }>("GET", "customers", { email, limit: "100" });
-  const lists = await Promise.all(customers.data.map((c) => stripe<{ data: Sub[] }>("GET", "subscriptions", { customer: c.id, status: "all", limit: "100" })));
-  const subs = lists.flatMap((l) => l.data);
-  const tools = new Set<Tool>();
-  for (const s of subs) {
-    // past_due still belongs to the customer; selling a second plan would double-bill them.
-    if (!["active", "trialing", "past_due"].includes(s.status)) continue;
-    for (const i of s.items.data) for (const t of toolsForLookupKey(i.price.lookup_key)) tools.add(t);
-  }
-  return { hadSubscription: subs.length > 0, tools };
 }
 
 export type Session = {
