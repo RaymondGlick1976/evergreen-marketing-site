@@ -118,8 +118,8 @@
             "description": "A website built to be found, and kept up every month.",
             "price": "$497",
             "period": "setup",
-            "note": "then $97/month. Website is yours after 12 payments",
-            "features": "No payment until you sign off\nWebsite up to 10 pages\n1 new page added every month\nOne-time Google Business Profile optimization\nMonthly SEO and AEO on your pages\nMonthly website audit and report\nHosting and maintenance\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "note": "then $147/month. Website is yours after 12 payments",
+            "features": "No payment until you sign off\nWebsite up to 10 pages\nInitial Google Business Profile optimization\nHosting and maintenance\nMonthly technical SEO monitoring\n1 focused SEO or AEO improvement every month\nMonthly report\nNew content as needed, quoted separately\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/foundation/",
             "highlight": "no",
@@ -131,7 +131,7 @@
             "price": "$497",
             "period": "setup",
             "note": "then $497/month. Website is yours after 12 payments",
-            "features": "Everything in Foundation\n4 new pages a month instead of 1\nGoogle Business Profile management\nMonthly map ranking report\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "features": "Everything in Foundation\n4 new pages added every month\nGoogle Business Profile management\nMonthly map ranking report\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/growth/",
             "highlight": "yes",
@@ -270,8 +270,8 @@
         "source": "custom",
         "items": [
           {
-            "title": "Extra website pages",
-            "description": "$97 per page beyond the first 10 and the new pages included each month.",
+            "title": "New pages and content",
+            "description": "Pages and content beyond your first 10 pages are quoted as needed. Growth and Full Machine include 4 new pages a month.",
             "icon": "home",
             "linkLabel": "",
             "linkHref": ""
@@ -319,7 +319,7 @@
           },
           {
             "question": "How does rent to own work?",
-            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support, SEO and new pages if you want them. To own it sooner, pay $97 for each month left. For example, after 3 payments that is 9 x $97, or $873. On a larger package, each monthly payment counts as one of the 12 and the early payoff is still $97 for each month left. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
+            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support, SEO and any new pages in your package. To own it sooner, pay $97 for each month left. For example, after 3 payments that is 9 x $97, or $873. On a larger package, each monthly payment counts as one of the 12 and the early payoff is still $97 for each month left. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
           },
           {
             "question": "What happens if I cancel before 12 payments?",
