@@ -123,7 +123,7 @@ test("hours read naturally", () => {
   assert.equal(answerText({ Monday: { status: "open", open: "08:00", close: "17:30" }, Tuesday: { status: "closed", open: "", close: "" }, Wednesday: { status: "open", open: "00:15", close: "12:00" } }), "Monday: 8:00 AM to 5:30 PM\nTuesday: Closed\nWednesday: 12:15 AM to 12:00 PM");
 });
 
-const visit = (store: PortalStore, o: { form?: Record<string, string>; cookie?: string; query?: string } = {}) => admin(new Request(`${SITE}/client-portal-admin/${o.query ?? ""}`, { method: o.form ? "POST" : "GET", headers: { ...(o.cookie ? { cookie: o.cookie } : {}) }, ...(o.form ? { body: new URLSearchParams(o.form) } : {}) }), PASS, store, files, pages);
+const visit = (store: PortalStore, o: { form?: Record<string, string>; cookie?: string; query?: string } = {}) => admin(new Request(`${SITE}/client-portal-admin/${o.query ?? ""}`, { method: o.form ? "POST" : "GET", headers: { ...(o.cookie ? { cookie: o.cookie } : {}) }, ...(o.form ? { body: new URLSearchParams(o.form) } : {}) }), PASS, store, files, pages, null);
 const signIn = async (store: PortalStore) => (await visit(store, { form: { do: "login", passcode: PASS } })).headers.get("set-cookie")!.split(";")[0];
 
 test("the admin page shows nothing without the passcode", async () => {

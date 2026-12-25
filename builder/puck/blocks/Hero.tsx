@@ -6,6 +6,8 @@ import { imageField } from "../fields";
 import { HeroSlideshow } from "@/builder/components/HeroSlideshow";
 
 export type HeroProps = {
+  /** The style picker. Nothing is saved here. */
+  style?: undefined;
   eyebrow: string;
   headline: string;
   subheadline: string;

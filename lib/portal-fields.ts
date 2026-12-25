@@ -734,12 +734,15 @@ const START: Tab = {
   ],
 };
 
+/** Same names as HERO_STYLES in page-drafts.ts, which a test checks. */
+export const HERO_STYLE_NAMES = ["Faded photo", "Tilted frame", "Half and half", "Full photo", "Big title"];
+
 const PAGES: Tab = {
   id: "builder",
   label: "Page builder",
   intro: "Build your homepage, service pages and blog posts. Each one starts from your answers and photos, then you change it by clicking on it.",
   builder: true,
-  sections: [{ id: "page-look", title: "Colors", intro: "Used on every page you build here.", fields: [choice("colorScheme", "Color scheme", SCHEMES.map((s) => s.name))] }],
+  sections: [{ id: "page-look", title: "Look", intro: "Used on every page you build here. Once your website is connected, its own colors are used instead.", fields: [choice("heroStyle", "Top of new pages", HERO_STYLE_NAMES, { help: "You can change it on each page. Click the top of the page to see every style." }), choice("colorScheme", "Color scheme", SCHEMES.map((s) => s.name))] }],
 };
 
 export const TABS: Tab[] = [START, GOOGLE, WEBSITE, IMAGES, PAGES, SOCIAL, FACEBOOK_ADS, GOOGLE_ADS, CRM];

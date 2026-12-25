@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 import type { SavedPage } from "../../lib/page-drafts.ts";
 import { cleanData, filesIn, type PortalData } from "../../lib/portal-fields.ts";
+import type { SiteLink } from "./site-repo.mts";
 import { same } from "./admin-login.mts";
 
 export type ClientRecord = {
@@ -14,6 +15,8 @@ export type ClientRecord = {
   updatedAt?: string;
   finishedAt?: string;
   data: PortalData;
+  /** The client's website, once Raymond connects it. */
+  site?: SiteLink;
 };
 export type Saved = { record: ClientRecord; version: string };
 
@@ -82,6 +85,15 @@ export function fileStore(isProduction: boolean): FileStore {
       for (const b of (await store.list({ prefix: dir(c, f) })).blobs) await store.delete(b.key);
     },
   };
+}
+
+/** A finished upload in one piece, or null when there is no such file. */
+export async function readFile(files: FileStore, client: string, file: string): Promise<{ meta: FileMeta; bytes: Uint8Array } | null> {
+  const meta = await files.meta(client, file);
+  if (!meta) return null;
+  const parts = await Promise.all(Array.from({ length: meta.parts }, (_, n) => files.part(client, file, n)));
+  if (parts.some((p) => !p)) return null;
+  return { meta, bytes: new Uint8Array(Buffer.concat(parts.map((p) => new Uint8Array(p!)))) };
 }
 
 /** Streams a finished upload back, or null when there is no such file. */

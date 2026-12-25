@@ -5,6 +5,7 @@ import { PAGE_ID, type SavedPage } from "../../lib/page-drafts.ts";
 import { adminGate, backTo } from "../lib/admin-login.mts";
 import { esc, page } from "../lib/page.mts";
 import { clientLink, fileStore, newClient, pageStore, portalStore, sendFile, withNewLink, type ClientRecord, type FileStore, type PageStore, type PortalStore } from "../lib/portal-store.mts";
+import { isTemplateSite, REPO_NAME, siteRepo, type SiteLink, type SiteRepo } from "../lib/site-repo.mts";
 
 const PATH = "/client-portal-admin/";
 const TITLE = "Client portal";
@@ -35,15 +36,21 @@ function answers(r: ClientRecord): string {
 }
 
 const pageList = (id: string, all: SavedPage[]) => all.length
-  ? `<ul class="rows">${all.map((p) => `<li><strong>${esc(p.title)}</strong><br><span class="small">${{ home: "Homepage", service: "Service page", post: "Blog post" }[p.kind]}, saved ${day(p.updatedAt)}${p.toWrite ? `, ${p.toWrite} to write` : ""}</span><br><a href="${viewPath(id)}&amp;page=${p.id}">Download for the website editor</a></li>`).join("")}</ul><p class="small">To change a page, open the private link above and go to Page builder.</p>`
+  ? `<ul class="rows">${all.map((p) => `<li><strong>${esc(p.title)}</strong><br><span class="small">${{ home: "Homepage", service: "Service page", post: "Blog post", page: "Website page" }[p.kind]}, saved ${day(p.updatedAt)}${p.toWrite ? `, ${p.toWrite} to write` : ""}${p.live ? (p.live.at === p.updatedAt ? ", published" : ", changes not published") : ""}</span><br><a href="${viewPath(id)}&amp;page=${p.id}">Download for the website editor</a></li>`).join("")}</ul><p class="small">To change a page, open the private link above and go to Page builder.</p>`
   : "<p>None yet.</p>";
+
+const websiteBox = (r: ClientRecord, ready: boolean) => !ready
+  ? "<p>Publishing isn't set up yet. Add GITHUB_TOKEN to this site's Netlify variables: a GitHub fine-grained token with Contents set to read and write, for your client website repos only.</p>"
+  : `${r.site ? `<p>Connected to <strong>${esc(r.site.repo)}</strong> (${esc(r.site.branch)}). The client can edit its pages and publish to it from Page builder.</p>` : "<p>Connect the client's website so its pages open in Page builder and Publish puts changes on it. It has to be built on your Puck site template.</p>"}
+<form method="post" action="${PATH}"><input type="hidden" name="client" value="${r.id}"><p><label>GitHub repo<input name="repo" required maxlength="200" placeholder="RaymondGlick1976/client-site" value="${esc(r.site?.repo ?? "")}"></label></p><button class="btn" name="do" value="connect">${r.site ? "Change website" : "Connect website"}</button></form>
+${r.site ? `<form method="post" action="${PATH}"><input type="hidden" name="client" value="${r.id}"><p><button class="link" name="do" value="disconnect">Disconnect the website</button></p></form>` : ""}`;
 
 const linkBox = (link: string) => `<p><label>Private link<input readonly value="${esc(link)}" onfocus="this.select()"></label></p>
 <button class="btn" type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.querySelector('input').value).then(()=>{this.textContent='Copied'})">Copy link</button>`;
 
 const notFound = () => page(TITLE, `<h1>We couldn't find that client</h1><p><a href="${PATH}">See all clients</a></p>`, 404);
 
-export async function handle(req: Request, passcode: string | undefined, store: PortalStore, files: FileStore, pages: PageStore, now = Date.now()): Promise<Response> {
+export async function handle(req: Request, passcode: string | undefined, store: PortalStore, files: FileStore, pages: PageStore, sites: SiteRepo | null, now = Date.now()): Promise<Response> {
   const data = req.method === "POST" ? await req.formData() : null;
   const stop = adminGate({ title: TITLE, path: PATH, name: "client-portal-admin" }, req, passcode, data, now);
   if (stop) return stop;
@@ -56,15 +63,26 @@ export async function handle(req: Request, passcode: string | undefined, store: 
     if (!(await store.put(client, null))) throw new Error("Client id already used");
     return backTo(viewPath(client.id));
   }
-  if (data?.get("do") === "new-link") {
+  const doing = String(data?.get("do") ?? "");
+  if (data && ["new-link", "connect", "disconnect"].includes(doing)) {
     const id = String(data.get("client") ?? "");
+    let site: SiteLink | undefined;
+    if (doing === "connect") {
+      const back = `<p><a href="${viewPath(encodeURIComponent(id))}">Go back</a></p>`;
+      const repo = String(data.get("repo") ?? "").trim().replace(/^https:\/\/github\.com\//i, "").replace(/(\.git)?\/*$/, "");
+      if (!sites || !REPO_NAME.test(repo)) return page(TITLE, `<h1>That doesn't look like a GitHub repo</h1><p>Type it as owner/name, or paste its GitHub address.</p>${back}`, 400);
+      const branch = await sites.mainBranch(repo);
+      if (!branch) return page(TITLE, `<h1>We can't open that repo</h1><p>Check the name. If it's right, the GitHub token doesn't include this repo yet, so add it to the token on GitHub.</p>${back}`, 400);
+      site = { repo, branch };
+      if (!isTemplateSite(await sites.snapshot(site))) return page(TITLE, `<h1>That website can't use the page builder</h1><p>It isn't built on your Puck site template.</p>${back}`, 400);
+    }
     // The client may be saving at the same moment, so try again with their newest answers.
     for (let i = 0; i < 5; i++) {
       const found = await store.get(id);
       if (!found) return notFound();
-      if (await store.put(withNewLink(found.record), found.version)) return backTo(viewPath(id));
+      if (await store.put(doing === "new-link" ? withNewLink(found.record) : { ...found.record, site }, found.version)) return backTo(viewPath(id));
     }
-    return page(TITLE, `<h1>The client is saving right now</h1><p>The old link still works. <a href="${viewPath(encodeURIComponent(id))}">Go back and try again</a>.</p>`, 409);
+    return page(TITLE, `<h1>The client is saving right now</h1><p>Nothing was changed. <a href="${viewPath(encodeURIComponent(id))}">Go back and try again</a>.</p>`, 409);
   }
 
   const id = searchParams.get("client");
@@ -87,6 +105,7 @@ export async function handle(req: Request, passcode: string | undefined, store: 
 ${linkBox(clientLink(origin, r))}<p class="small">Anyone with this link can see and change the answers. Send it only to the client.</p>
 ${answers(r)}
 <h2>Pages they built</h2>${pageList(id, (await pages.list(id)).sort((a, b) => a.title.localeCompare(b.title)))}
+<h2>Website</h2>${websiteBox(r, !!sites)}
 <h2>Tools</h2><p><a href="${viewPath(id)}&amp;format=json">Download the answers as a file</a></p>
 <form method="post" action="${PATH}"><input type="hidden" name="client" value="${id}"><p>If the link reached the wrong person, make a new one. The old link stops working and the answers are kept.</p><button class="link" name="do" value="new-link">Make a new link</button></form>`);
   }
@@ -101,7 +120,7 @@ ${answers(r)}
 
 export default async (req: Request, context: Context) => {
   const isProduction = context.deploy.context === "production";
-  try { return await handle(req, Netlify.env.get("ADMIN_PASSCODE"), portalStore(isProduction), fileStore(isProduction), pageStore(isProduction)); }
+  try { return await handle(req, Netlify.env.get("ADMIN_PASSCODE"), portalStore(isProduction), fileStore(isProduction), pageStore(isProduction), siteRepo(Netlify.env.get("GITHUB_TOKEN"), isProduction)); }
   catch (e) { console.error("[client-portal-admin]", (e as Error).message); return page(TITLE, `<h1>Something went wrong</h1><p>Nothing was changed. Please try again in a minute.</p>`, 500); }
 };
 

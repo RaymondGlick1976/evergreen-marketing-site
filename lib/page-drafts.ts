@@ -4,16 +4,59 @@ import { mergeSite, type SiteSettings } from "../builder/lib/site-types.ts";
 import { DEFAULT_THEME, SCHEMES } from "../builder/lib/themes.ts";
 import { answerText, DAYS, type Answer, type DayHours, type FileRef, type Item, type ListKey, type PortalData } from "./portal-fields.ts";
 
-export const PAGE_KINDS = ["home", "service", "post"] as const;
+export const PAGE_KINDS = ["home", "service", "post", "page"] as const;
 export type PageKind = (typeof PAGE_KINDS)[number];
 type Block = { type: string; props: Record<string, unknown> };
 export type PageData = { root: { props: Record<string, string> }; content: Block[] };
-export type PageInfo = { id: string; kind: PageKind; title: string; slug: string; updatedAt: string; /** How many parts of a draft are still blank. */ toWrite: number };
+export type PageInfo = { id: string; kind: PageKind; title: string; slug: string; updatedAt: string; /** How many parts of a draft are still blank. */ toWrite: number;
+  /** Its file on the client's website: the version last loaded or published, and the save that matched it. */ live?: { path: string; sha: string; at: string } };
 export type SavedPage = PageInfo & { data: PageData };
 
 /** One page for each service and blog topic, so its id says which one it belongs to. */
-export const PAGE_ID = /^(?:home|service-[\w-]{1,40}|post-[\w-]{1,40})$/;
+export const PAGE_ID = /^(?:home|service-[\w-]{1,80}|post-[\w-]{1,80}|page-[\w-]{1,80})$/;
 export const pageId = (kind: PageKind, item = "") => (kind === "home" ? "home" : `${kind}-${item}`);
+
+/** The blocks the editor has. A test checks this against builder/puck/blocks. */
+export const BLOCKS = ["ArticleText", "BeforeAfter", "BlogList", "BookingEmbed", "CTABanner", "FAQ", "Footer", "Gallery", "Hero", "LandingHero", "MapSection", "ProcessSteps", "ProductSeries", "QuoteForm", "Services", "Testimonials", "TrustBar"];
+
+const LIVE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** Addresses the site template keeps for itself. */
+const RESERVED = ["home", "settings", "admin", "api"];
+/** Where a page is kept in the client's website, or null if it can't have that address. */
+export const sitePath = (kind: PageKind, slug: string) =>
+  kind === "home" ? "content/pages/home.json" : !LIVE_SLUG.test(slug) || (kind !== "post" && RESERVED.includes(slug)) ? null : `content/${kind === "post" ? "posts" : "pages"}/${slug}.json`;
+export const publicPath = (p: Pick<PageInfo, "kind" | "slug">) => (p.kind === "home" ? "/" : p.kind === "post" ? `/blog/${p.slug}/` : `/${p.slug}/`);
+export type LivePage = { kind: PageKind; slug: string };
+/** The pages and posts already on a website, from its file names. */
+export const livePages = (paths: Iterable<string>): LivePage[] => [...paths].flatMap((p) => {
+  const m = /^content\/(pages|posts)\/([a-z0-9-]+)\.json$/.exec(p);
+  return m ? [{ kind: m[1] === "posts" ? "post" : m[2] === "home" ? "home" : "page", slug: m[2] } as LivePage] : [];
+});
+const mapText = <T,>(v: T, fn: (s: string) => string): T => (typeof v === "string" ? fn(v) : Array.isArray(v) ? v.map((x) => mapText(x, fn)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mapText(x, fn)])) : v) as T;
+/** The website's own pictures have short addresses that only work on that website, so the editor needs them in full. */
+export const fullImages = <T,>(v: T, siteUrl: string): T => mapText(v, (s) => (s.startsWith("/images/") && /^https:\/\//.test(siteUrl) ? siteUrl.replace(/\/+$/, "") + s : s));
+export const shortImages = <T,>(v: T, siteUrl: string): T => mapText(v, (s) => (/^https:\/\//.test(siteUrl) && s.startsWith(`${siteUrl.replace(/\/+$/, "")}/images/`) ? s.slice(siteUrl.replace(/\/+$/, "").length) : s));
+/** Swaps whole-text values, such as picture addresses. */
+export const swapText = <T,>(v: T, to: Map<string, string>): T => mapText(v, (s) => to.get(s) ?? s);
+
+/** Hero styles to pick from. They only use settings every client website already has, so nothing needs updating there. */
+export const HERO_STYLES = [
+  { id: "faded", name: "Faded photo", about: "Large photo on the right that fades into the text", set: { layout: "split", blend: "on", tone: "light", align: "left" }, photo: "side" },
+  { id: "framed", name: "Tilted frame", about: "Photo in a tilted frame on a dark background", set: { layout: "framed", blend: "off", tone: "dark", align: "left" }, photo: "side" },
+  { id: "split", name: "Half and half", about: "Dark text side, photo side with a sharp edge", set: { layout: "split", blend: "off", tone: "dark", align: "left" }, photo: "side" },
+  { id: "full", name: "Full photo", about: "Text in the middle, on top of a wide photo", set: { layout: "framed", blend: "off", tone: "dark", align: "center", overlay: "medium" }, photo: "background" },
+  { id: "title", name: "Big title", about: "Large centered words and no photo", set: { layout: "text", blend: "off", tone: "light", align: "center" }, photo: "side" },
+] as const;
+export type HeroStyle = (typeof HERO_STYLES)[number];
+/** The settings that turn a hero into a style. Its words, buttons and photo stay. */
+export function heroSettings(style: HeroStyle, now: { sideImage?: string; backgroundImage?: string }): Record<string, string> {
+  const photo = [now.sideImage, now.backgroundImage].find((s) => s && s !== "/images/hero.svg") ?? "";
+  return { ...style.set, sideImage: style.photo === "side" ? photo : "", backgroundImage: style.photo === "background" ? photo : "" };
+}
+export const heroStyleOf = (p: Record<string, unknown>) => {
+  const onPhoto = !!p.backgroundImage && !p.sideImage && p.layout !== "text";
+  return HERO_STYLES.find((s) => (s.photo === "background") === onPhoto && s.set.layout === p.layout && (onPhoto || (s.set.tone === p.tone && (s.set.layout !== "split" || s.set.blend === (p.blend ?? "off")))))?.id;
+};
 
 export const WRITE_HERE = "[Write this part]";
 export const toWrite = (data: unknown) => JSON.stringify(data).split(WRITE_HERE).length - 1;
@@ -92,8 +135,8 @@ function parts(d: PortalData, client: string) {
 
   const hero = (o: { eyebrow: string; headline: string; text: string; photo?: { src: string; alt: string }; work?: boolean }) => block("Hero", {
     eyebrow: o.eyebrow, headline: o.headline, subheadline: o.text, primaryCtaLabel: button.label, primaryCtaHref: button.href,
-    secondaryCtaLabel: o.work ? "See our work" : "", secondaryCtaHref: o.work ? "#gallery" : "", backgroundImage: "", sideImage: o.photo?.src ?? "", sideImageAlt: o.photo?.alt ?? "", slides: [],
-    overlay: "medium", tone: "dark", layout: "framed", blend: "off", align: "left", badges: reasons.slice(0, 3).map((i) => ({ text: t(i, "name") })),
+    secondaryCtaLabel: o.work ? "See our work" : "", secondaryCtaHref: o.work ? "#gallery" : "", sideImageAlt: o.photo?.alt ?? "", slides: [], overlay: "medium",
+    ...heroSettings(HERO_STYLES.find((s) => s.name === f("heroStyle")) ?? HERO_STYLES[0], { sideImage: o.photo?.src }), badges: reasons.slice(0, 3).map((i) => ({ text: t(i, "name") })),
   });
   const trust = () => {
     const have = ticked("attributes");

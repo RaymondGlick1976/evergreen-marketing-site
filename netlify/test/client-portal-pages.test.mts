@@ -85,7 +85,7 @@ async function setup() {
     list: async (c) => [...kept].filter(([k]) => k.startsWith(`${c}/`)).map(([, v]) => v.page),
     remove: async (c, p) => { kept.delete(`${c}/${p}`); },
   };
-  const call = (key: string, id?: string, method = "GET", body?: object) => handle(new Request(`https://x.test/client-portal-pages/${id === undefined ? "" : `?id=${id}`}`, { method, headers: { "x-portal-key": key }, ...(body ? { body: JSON.stringify(body) } : {}) }), store, pages);
+  const call = (key: string, id?: string, method = "GET", body?: object) => handle(new Request(`https://x.test/client-portal-pages/${id === undefined ? "" : `?id=${id}`}`, { method, headers: { "x-portal-key": key }, ...(body ? { body: JSON.stringify(body) } : {}) }), store, pages, {} as FileStore, null, true);
   return { call, pages, client, key: clientKey(client), otherKey: clientKey(other) };
 }
 const page = { kind: "home", title: "Homepage", data: homeDraft(full, CLIENT, "Smith") };

@@ -18,6 +18,7 @@ import { BlogList, type BlogListProps } from "./blocks/BlogList";
 import { TrustBar, type TrustBarProps } from "./blocks/TrustBar";
 import { ProductSeries, type ProductSeriesProps } from "./blocks/ProductSeries";
 import { PostHeader } from "./post-header";
+import { heroStyleField } from "./hero-styles";
 import { imageField } from "./fields";
 
 export type Components = {
@@ -49,6 +50,9 @@ export type RootProps = {
   localBusinessSchema: "yes" | "no";
 };
 
+/** The one difference from the site-editor repo: a style picker above the Hero's other settings. */
+const HeroWithStyles: typeof Hero = { ...Hero, fields: { style: heroStyleField, ...Hero.fields! } };
+
 export const config: Config<{ components: Components; root: RootProps }> = {
   categories: {
     top: { title: "Top of page", components: ["Hero", "TrustBar"] },
@@ -56,7 +60,7 @@ export const config: Config<{ components: Components; root: RootProps }> = {
     conversion: { title: "Conversion", components: ["CTABanner", "BookingEmbed", "QuoteForm"] },
     bottom: { title: "Bottom of page", components: ["Footer"] },
   },
-  components: withTokens({ Hero, LandingHero, Services, BeforeAfter, Gallery, Testimonials, ProcessSteps, FAQ, CTABanner, QuoteForm, Footer, MapSection, BookingEmbed, ArticleText, BlogList, TrustBar, ProductSeries }),
+  components: withTokens({ Hero: HeroWithStyles, LandingHero, Services, BeforeAfter, Gallery, Testimonials, ProcessSteps, FAQ, CTABanner, QuoteForm, Footer, MapSection, BookingEmbed, ArticleText, BlogList, TrustBar, ProductSeries }),
   root: {
     fields: {
       title: { type: "text", label: "Page title (browser tab + Google)" },
