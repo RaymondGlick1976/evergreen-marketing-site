@@ -43,10 +43,15 @@ The site sells done-for-you services only. Self-serve tools and the CRM Starter 
 - `/reserve/<service>/`: reserve a done-for-you service (`netlify/lib/services.mts`). Saves a card in Stripe and charges nothing; charge it in Stripe when the work reaches the agreed point.
 - `/openings-admin/`: set how many spots are open and see reservations. No number set, or 0, shows the waiting list.
 
+- `/client-portal/`: clients fill in the facts that every tool uses, with a private link instead of a password. The questions and the shape of the answers are in `lib/portal-fields.ts`; services and towns are single lists shared between tabs. Pictures are converted and cut to size in the browser (`lib/image-tools.ts`). The "Start here" tab repeats the must-answer questions from the other tabs.
+- **Page builder** (the portal's Page builder tab): homepage, service pages and blog posts in the Puck block editor, opened with the same private link. `lib/page-drafts.ts` makes the first draft from the client's answers. `builder/` is a copy of the blocks in the `site-editor` repo, so keep the two the same: a page downloaded from `/client-portal-admin/` can then be used on a client site. Only `builder/puck/fields.tsx` (photos come from the portal) and the Hero style picker differ on purpose, and the 3D building viewer is left out.
+- **Publishing**: connect a client's GitHub repo on their `/client-portal-admin/` page. The repo has to be built on the Puck site template. Their pages then open in Page builder, and Publish saves the page and its photos to the repo's main branch in one commit. Deploy previews save to a `portal-test` branch instead, so testing never changes a live website. Needs `GITHUB_TOKEN` in Netlify: a fine-grained token with Contents read and write, for the client repos only.
+- `/client-portal-admin/`: add clients, copy or replace their links, and read or download their answers. Answers and uploads are kept in Netlify Blobs, with separate stores for previews.
+
 Netlify environment variables (scope: Functions):
 
 - `STRIPE_SECRET_KEY`: live key for Production, a test key for Deploy Previews. The public site refuses to sell with a test key.
-- `ADMIN_PASSCODE`: passcode for `/openings-admin/`, at least 12 characters.
+- `ADMIN_PASSCODE`: passcode for `/openings-admin/` and `/client-portal-admin/`, at least 12 characters.
 - `KIT_GITHUB_TOKEN`: read-only token for `contractor-crm-starter`. Needed once that repo is private.
 
 Run `npm run test:checkout` after any change here.
