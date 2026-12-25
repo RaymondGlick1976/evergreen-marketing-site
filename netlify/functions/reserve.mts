@@ -23,10 +23,10 @@ ${field("Business name", "business", f, 'autocomplete="organization" maxlength="
 ${field("Phone", "phone", f, 'type="tel" autocomplete="tel" maxlength="40"')}
 ${field("Email", "email", f, 'type="email" autocomplete="email" maxlength="254"')}
 ${field("Business name and town, exactly as on Google Maps", "profile", f, 'maxlength="300"')}
-<label class="check"><input type="checkbox" name="verified" value="yes" required><span>My business has a Google Business Profile that is set up and verified.</span></label>
+<label class="check"><input type="checkbox" name="verified" value="yes" required><span>${esc(s.needs ?? "My business has a Google Business Profile that is set up and verified.")}</span></label>
 <label class="check"><input type="checkbox" name="agree" value="yes" required><span>I agree that my saved card is charged as described above.</span></label>
 <button class="btn" type="submit">Reserve my spot, $0 today</button></form>
-<p class="small">We check that we are a good fit before starting. If we are not, your card is never charged. No contracts. <a href="/pricing/">Back to pricing</a></p>`, status);
+<p class="small">We check that we are a good fit before starting. If we are not, your card is never charged. ${esc(s.terms ?? "No contracts.")} <a href="/pricing/">Back to pricing</a></p>`, status);
 }
 
 const full = (s: Service) => page("Join the waiting list", `<h1>We're full right now</h1><p>We take a limited number of customers so the work gets done properly, and every spot is taken at the moment.</p><p>Join the waiting list and we'll contact you when a place opens. Mention <strong>${esc(s.name)}</strong> in your message.</p><a class="btn" href="/pricing/#quote">Join the waiting list</a>`);
@@ -48,7 +48,7 @@ export async function handle(req: Request, slug: string, key: string | null, sto
     const bad = (error: string) => form(s, { ...f, error }, 400);
     if (!f.name || !f.business || !f.phone || !f.profile) return bad("Please fill in every box.");
     if (f.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return bad("Please enter a valid email address.");
-    if (data.get("verified") !== "yes") return bad("You need a verified Google Business Profile before we can start.");
+    if (data.get("verified") !== "yes") return bad(s.needs ? "You need every account on the list before we can start." : "You need a verified Google Business Profile before we can start.");
     if (data.get("agree") !== "yes") return bad("Please agree to how your card is charged.");
 
     const meta = { kind: "reservation", service: s.slug, name: f.name, business: f.business, phone: f.phone, profile: f.profile, terms: `${s.price}. ${s.charged}`.slice(0, 490) };

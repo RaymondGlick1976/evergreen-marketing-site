@@ -98,6 +98,16 @@ test("reserving saves a card and never charges, for every service", async () => 
     for (const [k, v] of b) if (k.includes("metadata")) assert.ok(v.length <= 500);
   }
 });
+test("plans show their own price, minimum and account list", async () => {
+  for (const [slug, price, terms] of [["basic", "$397", "Month to month from the start"], ["growth", "$997", "3-month minimum"], ["full-machine", "$1,897", "3-month minimum"]]) {
+    world();
+    const html = await (await hold(slug, memory(1))).text();
+    for (const text of [price, terms, "Google Search Console"]) assert.ok(html.includes(text), `${slug}: ${text}`);
+    assert.ok(!html.includes("No contracts"));
+    const s = SERVICES[slug];
+    assert.ok(`${s.price}. ${s.charged}`.length <= 490, "terms are stored whole");
+  }
+});
 test("no number set, zero, or all taken: waiting list, and nothing is created", async () => {
   for (const [store, reservations] of [[memory(), []], [memory(0), []], [memory(2, 100), [held(100), held(200)]]] as const) {
     const calls = world({ reservations: [...reservations] });

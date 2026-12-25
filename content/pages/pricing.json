@@ -2,7 +2,7 @@
   "root": {
     "props": {
       "title": "Pricing for Local Service Businesses | Evergreen Leads Machine",
-      "description": "Prices for websites with SEO and AEO, Google Business Profile management, custom CRM setup and ads management for small local service businesses.",
+      "description": "Three monthly plans covering your Google profile, website, Search Console, Analytics, Google Ads and Facebook ads. Basic $397, Growth $997, Full Machine $1,897.",
       "ogImage": "",
       "canonicalUrl": "",
       "noindex": "no",
@@ -15,24 +15,131 @@
       "props": {
         "id": "Hero-1",
         "eyebrow": "Pricing",
-        "headline": "Clear prices for small local service businesses",
-        "subheadline": "Websites and custom CRMs are rent to own: make 12 monthly payments and it is yours. Pick a package, or buy only the part you need. Nothing is due until your website or basic CRM is finished and you sign off. We handle a limited number of customers, so you may be placed on a waiting list.",
+        "headline": "One full plan. You choose how much of the work we do.",
+        "subheadline": "Every plan covers your Google profile, website, Search Console, Analytics, Google Ads and Facebook. Do the fixes yourself on Basic, or hand them to us on Growth or Full Machine. We handle a limited number of customers, so you may be placed on a waiting list.",
         "primaryCtaLabel": "Ask about openings",
         "primaryCtaHref": "#quote",
-        "secondaryCtaLabel": "See the packages",
+        "secondaryCtaLabel": "See the plans",
         "secondaryCtaHref": "#packages",
         "backgroundImage": "",
         "overlay": "dark",
         "align": "left",
         "badges": [
           {
-            "text": "Pay after you sign off"
+            "text": "You own every account"
           },
           {
-            "text": "No contracts"
+            "text": "Basic is month to month"
           },
           {
-            "text": "Rent to own in 12 payments"
+            "text": "Full audit every month"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Pricing",
+      "props": {
+        "id": "Pricing-3",
+        "anchor": "packages",
+        "heading": "Plans",
+        "intro": "The same accounts and the same monthly audit on every plan. The difference is who does the work. You pay Google and Facebook directly for your ads.",
+        "columns": 3,
+        "background": "cream",
+        "plans": [
+          {
+            "name": "Basic",
+            "description": "We find what needs fixing. You fix it. Website changes, new pages and hosting are not included.",
+            "price": "$397",
+            "period": "/month",
+            "note": "plus $497 one-time setup. Month to month",
+            "features": "Full audit and report every month, covering all 6 accounts\nA clear list of what to fix, most important first\n1 new Google ad and 1 new Facebook ad a month, made with your photos\nGoogle Ads and Facebook ads each checked once a month\n2 Google profile posts a month",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/basic/",
+            "highlight": "no",
+            "badge": ""
+          },
+          {
+            "name": "Growth",
+            "description": "We find what needs fixing, and we fix it.",
+            "price": "$997",
+            "period": "/month",
+            "note": "plus $497 one-time setup. 3-month minimum, then month to month",
+            "features": "Everything in Basic\nWe make the fixes from your audit, most important first, up to a set amount each month\nUp to 2 new website pages a month, from a plan you approve",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/growth/",
+            "highlight": "yes",
+            "badge": "Recommended"
+          },
+          {
+            "name": "Full Machine",
+            "description": "More fixes, more pages, and ads looked after every week.",
+            "price": "$1,897",
+            "period": "/month",
+            "note": "plus $497 one-time setup. 3-month minimum, then month to month",
+            "features": "Everything in Growth\nA 30-minute call every month to go over your audit\nMore fixes each month than Growth\nUp to 4 new website pages a month, from a plan you approve\nGoogle Ads and Facebook ads checked every week, with new ads as needed\n4 posts a month on each Google profile, for up to 2 locations",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/full-machine/",
+            "highlight": "no",
+            "badge": ""
+          }
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": ""
+      }
+    },
+    {
+      "type": "Services",
+      "props": {
+        "id": "Services-2",
+        "heading": "What you need first",
+        "intro": "All three plans need these six accounts, and you give us access to each one. They stay in your name, and you can remove our access at any time. We also need photos of your finished jobs for your ads and posts.",
+        "columns": 3,
+        "background": "white",
+        "source": "custom",
+        "items": [
+          {
+            "title": "Google Business Profile",
+            "description": "Set up and verified with Google. Add us as a manager.",
+            "icon": "star",
+            "linkLabel": "How we work on your profile",
+            "linkHref": "/google-business-profile-optimization/"
+          },
+          {
+            "title": "Google Search Console",
+            "description": "Free from Google. It shows which searches bring people to your site.",
+            "icon": "ruler",
+            "linkLabel": "How we use it",
+            "linkHref": "/search-console/"
+          },
+          {
+            "title": "Google Analytics",
+            "description": "Free from Google. It shows who visits your site and what they do there.",
+            "icon": "layers",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
+            "title": "Google Ads",
+            "description": "An account in your name, with your own card on it for ad spend.",
+            "icon": "sparkles",
+            "linkLabel": "How we use Google Ads",
+            "linkHref": "/google-ads/"
+          },
+          {
+            "title": "Facebook",
+            "description": "Your business page and an ad account, with your own card on it for ad spend.",
+            "icon": "sparkles",
+            "linkLabel": "How we use Facebook ads",
+            "linkHref": "/facebook-instagram-ads/"
+          },
+          {
+            "title": "Your website",
+            "description": "A working website that we can log in to. On Growth and Full Machine we make changes there.",
+            "icon": "home",
+            "linkLabel": "No website yet? Start here",
+            "linkHref": "#website"
           }
         ]
       }
@@ -40,9 +147,81 @@
     {
       "type": "ProcessSteps",
       "props": {
+        "id": "ProcessSteps-plans",
+        "heading": "How the plans work",
+        "intro": "",
+        "layout": "horizontal",
+        "background": "cream",
+        "steps": [
+          {
+            "title": "Reserve your spot",
+            "description": "It costs $0. You save a card, and we check that we are a good fit before anything is charged.",
+            "duration": "Today"
+          },
+          {
+            "title": "We set you up",
+            "description": "The $497 setup covers access to your accounts, tracking and your first ad campaigns. Setup and your first month are charged when we start.",
+            "duration": "Setup"
+          },
+          {
+            "title": "We audit everything",
+            "description": "Every month we go through all six accounts and send you one report with the fixes in order.",
+            "duration": "Every month"
+          },
+          {
+            "title": "You or we fix it",
+            "description": "On Basic, you make the fixes. On Growth and Full Machine, we do. New pages and new ads wait for your yes.",
+            "duration": "Every month"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Pricing",
+      "props": {
+        "id": "Pricing-4",
+        "anchor": "website",
+        "heading": "No website yet?",
+        "intro": "The three plans need a working website. If you do not have one, we can build it first. Its price is separate from the plans. You can also book a one-time tune-up of your Google profile.",
+        "columns": 2,
+        "background": "white",
+        "plans": [
+          {
+            "name": "Foundation website",
+            "description": "A website built to be found, hosted and kept up every month.",
+            "price": "$497",
+            "period": "setup",
+            "note": "then $147/month. Website is yours after 12 payments",
+            "features": "No payment until you sign off\nWebsite up to 10 pages\nInitial Google Business Profile optimization\nHosting and maintenance\nMonthly technical SEO monitoring\n1 focused SEO or AEO improvement every month\nMonthly report\nNew content as needed, quoted separately\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/foundation/",
+            "highlight": "no",
+            "badge": ""
+          },
+          {
+            "name": "Profile optimization",
+            "description": "A one-time tune-up of your verified Google Business Profile.",
+            "price": "$297",
+            "period": "one-time",
+            "note": "No monthly plan needed",
+            "features": "Categories, services and description\nPhotos, hours and service area\nReview link set up\n50-point audit before we start",
+            "ctaLabel": "Reserve my spot, $0 today",
+            "ctaHref": "/reserve/profile-optimization/",
+            "highlight": "no",
+            "badge": ""
+          }
+        ],
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": ""
+      }
+    },
+    {
+      "type": "ProcessSteps",
+      "props": {
         "id": "ProcessSteps-rent-to-own",
-        "heading": "Rent to own: 12 payments and it's yours",
-        "intro": "This is how every website and custom CRM works. You are not locked into a contract, and you are not renting forever.",
+        "heading": "Websites and custom CRMs: 12 payments and it's yours",
+        "intro": "Websites and custom CRMs are rent to own. The plans above work on accounts you already own, so there is nothing to pay off.",
         "layout": "horizontal",
         "background": "cream",
         "steps": [
@@ -70,172 +249,6 @@
       }
     },
     {
-      "type": "Services",
-      "props": {
-        "id": "Services-2",
-        "heading": "Before we start",
-        "intro": "We only work with small local service businesses that already have a Google Business Profile. Three things need to be in place first.",
-        "columns": 3,
-        "background": "white",
-        "source": "custom",
-        "items": [
-          {
-            "title": "Your Google Business Profile",
-            "description": "You are responsible for getting your profile set up and verified with Google. Then add us as a manager. You stay the owner.",
-            "icon": "star",
-            "linkLabel": "How we work on your profile",
-            "linkHref": "/google-business-profile-optimization/"
-          },
-          {
-            "title": "Google Analytics",
-            "description": "Create a free Google Analytics account for your business and add us as a manager. It shows who visits your site and what they do there.",
-            "icon": "layers",
-            "linkLabel": "",
-            "linkHref": ""
-          },
-          {
-            "title": "Google Search Console",
-            "description": "Create a free Search Console account and give us full access. It shows which searches bring people to your site.",
-            "icon": "ruler",
-            "linkLabel": "How we use it",
-            "linkHref": "/search-console/"
-          }
-        ]
-      }
-    },
-    {
-      "type": "Pricing",
-      "props": {
-        "id": "Pricing-3",
-        "anchor": "packages",
-        "heading": "Packages",
-        "intro": "Every package includes a website, and the monthly fee includes SEO and AEO: getting found in Google search and in AI answers. No payment is due until the website is complete and you sign off. Make 12 monthly payments and the website is yours.",
-        "columns": 3,
-        "background": "cream",
-        "plans": [
-          {
-            "name": "Foundation",
-            "description": "A website built to be found, and kept up every month.",
-            "price": "$497",
-            "period": "setup",
-            "note": "then $147/month. Website is yours after 12 payments",
-            "features": "No payment until you sign off\nWebsite up to 10 pages\nInitial Google Business Profile optimization\nHosting and maintenance\nMonthly technical SEO monitoring\n1 focused SEO or AEO improvement every month\nMonthly report\nNew content as needed, quoted separately\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/foundation/",
-            "highlight": "no",
-            "badge": ""
-          },
-          {
-            "name": "Growth",
-            "description": "Get found in more towns, and see how many enquiries it brings in.",
-            "price": "$497",
-            "period": "setup",
-            "note": "then $497/month. Website is yours after 12 payments",
-            "features": "Everything in Foundation\nUp to 4 new SEO pages a month, from a content plan you approve\nMonthly content planning\nWeekly Google Business Profile management for 1 location\n4 profile posts a month, one each week\nYour finished-job photos posted weekly, up to 8 a month (you send them)\nOngoing review replies\nWeekly on-page improvements\nBetter calls to action, estimate forms, page layouts and click-to-call buttons\nClick-to-call and form tracking in Google Analytics\nMonthly lead report: website visitors, search traffic, call taps and forms sent\nMonthly Google Maps visibility report\nMonthly list of completed improvements\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/growth/",
-            "highlight": "yes",
-            "badge": "Recommended"
-          },
-          {
-            "name": "Full Machine",
-            "description": "Growth, plus a CRM that helps you turn enquiries into jobs.",
-            "price": "$897",
-            "period": "setup",
-            "note": "then $697/month. Website is yours after 12 payments",
-            "features": "Everything in Growth\nGoogle Business Profile management for up to 3 locations, with 4 posts and up to 8 photos a month for each\nBasic CRM installed and set up, yours to keep\nLead pipeline\nQuotes and invoices\nBooking and enquiry forms\nAutomated email follow-up\nWe write your follow-up emails and improve them every month\nLead source tracking in the CRM\nMonthly pipeline report: leads that became estimates, and estimates that became sales\nMonthly recommendations for winning more jobs\nCRM hosting and maintenance\nCRM support: fixes and 1 hour of changes a month\nAdd ads management any time for $497/month\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/full-machine/",
-            "highlight": "no",
-            "badge": "Premium upgrade"
-          }
-        ],
-        "image": "",
-        "imageAlt": "",
-        "imageCaption": ""
-      }
-    },
-    {
-      "type": "Pricing",
-      "props": {
-        "id": "Pricing-pro",
-        "anchor": "full-machine-pro",
-        "heading": "",
-        "intro": "",
-        "columns": 1,
-        "background": "cream",
-        "plans": [
-          {
-            "name": "Full Machine Pro",
-            "description": "For businesses that want their sales process built around the way they work.",
-            "price": "$897",
-            "period": "/month",
-            "note": "Setup price announced at launch",
-            "features": "Everything in Full Machine\nCustomized sales pipeline\nCustom quote and invoice workflows\nMore email automations\nLead nurturing sequences\nMore CRM customization, with a set monthly allowance\nMonthly conversion review",
-            "ctaLabel": "",
-            "ctaHref": "",
-            "highlight": "no",
-            "badge": "Coming soon"
-          }
-        ],
-        "image": "",
-        "imageAlt": "",
-        "imageCaption": ""
-      }
-    },
-    {
-      "type": "Pricing",
-      "props": {
-        "id": "Pricing-4",
-        "anchor": "single-services",
-        "heading": "Only need one part?",
-        "intro": "Each of these can be bought on its own or added to a package.",
-        "columns": 3,
-        "background": "white",
-        "plans": [
-          {
-            "name": "Profile optimization",
-            "description": "A one-time tune-up of your verified Google Business Profile.",
-            "price": "$297",
-            "period": "one-time",
-            "note": "Included with every website package",
-            "features": "Categories, services and description\nPhotos, hours and service area\nReview link set up\n50-point audit before we start",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/profile-optimization/",
-            "highlight": "no",
-            "badge": ""
-          },
-          {
-            "name": "Profile management",
-            "description": "Your Google Business Profile looked after every month.",
-            "price": "$297",
-            "period": "/month",
-            "note": "Extra locations $197/month each",
-            "features": "One location\n4 posts a month, one each week\nUp to 8 job photos a month (you send them)\nReview replies\nHours and services kept current\nMonthly score and map ranking report\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/profile-management/",
-            "highlight": "no",
-            "badge": ""
-          },
-          {
-            "name": "Ads management",
-            "description": "Google Ads, or Facebook and Instagram ads.",
-            "price": "$497",
-            "period": "/month",
-            "note": "plus $497 setup per platform",
-            "features": "Setup includes campaign creation, conversion tracking and initial testing\nOne platform, up to $3,000/month ad spend\nSecond platform adds $297/month\nAd spend paid directly to Google or Facebook\nFocused on towns you do not rank in yet\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/ads/",
-            "highlight": "no",
-            "badge": ""
-          }
-        ],
-        "image": "",
-        "imageAlt": "",
-        "imageCaption": ""
-      }
-    },
-    {
       "type": "Pricing",
       "props": {
         "id": "Pricing-5",
@@ -243,7 +256,7 @@
         "heading": "A CRM, set up for you",
         "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. The basic CRM is yours from day one. A custom CRM is yours after 12 monthly payments.",
         "columns": 3,
-        "background": "cream",
+        "background": "white",
         "plans": [
           {
             "name": "Basic setup",
@@ -293,13 +306,20 @@
         "id": "Services-6",
         "heading": "What costs extra",
         "intro": "So there are no surprises on the bill.",
-        "columns": 4,
-        "background": "white",
+        "columns": 3,
+        "background": "cream",
         "source": "custom",
         "items": [
           {
+            "title": "Ad spend",
+            "description": "Your ad budget is not part of the plan price. You set it, and you pay Google and Facebook directly.",
+            "icon": "sparkles",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          {
             "title": "New pages and content",
-            "description": "Pages and content beyond your first 10 pages are quoted as needed. Growth and Full Machine include up to 4 new pages a month.",
+            "description": "Growth includes up to 2 new pages a month and Full Machine up to 4. More pages, bigger jobs, and pages beyond the first 10 on a Foundation website are quoted first.",
             "icon": "home",
             "linkLabel": "",
             "linkHref": ""
@@ -321,7 +341,7 @@
           {
             "title": "Texting and AI",
             "description": "Not included in CRM support. Ask us if you want them added.",
-            "icon": "sparkles",
+            "icon": "wrench",
             "linkLabel": "",
             "linkHref": ""
           }
@@ -338,19 +358,31 @@
         "addSchema": "yes",
         "items": [
           {
-            "question": "When do I pay?",
-            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. For websites and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For custom CRM setups ($1,500, or starting at $2,500 with data entry), half is due when we start and half when you sign off. With data entry, the price depends on how complex your data is, and we agree on it before anything is charged. Google Business Profile work and ads management are charged when we start."
+            "question": "What is the difference between the three plans?",
+            "answer": "Who does the work, and how much of it. All three cover the same six accounts and include a full audit every month. On Basic you make the fixes yourself. On Growth we make them and add up to 2 new pages a month. Full Machine adds more fixes, up to 4 new pages, weekly ad checks and a monthly call."
           },
           {
-            "question": "Is there a contract?",
-            "answer": "No contracts. Monthly services run month to month and you can cancel at any time. Websites and custom CRMs are rent to own: once you have made 12 payments it is yours, and you can pause the monthly service anytime and pick it up again as needed. Google Business Profile management, ads management and basic CRM support can be paused at any time, because there is nothing to pay off."
+            "question": "How much fixing is included on Growth and Full Machine?",
+            "answer": "A set amount each month, with more on Full Machine. We start with the fixes that matter most. If a job is too big for the month, we tell you first and either spread it out or quote it separately."
+          },
+          {
+            "question": "Do the plans include a website or hosting?",
+            "answer": "No. You keep your own website and hosting. On Growth and Full Machine we make changes and add pages to it. If you need a website, we can build one first with a Foundation website, priced separately."
+          },
+          {
+            "question": "When do I pay?",
+            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. On Basic, Growth and Full Machine, the $497 setup and your first month are charged when we start. For a Foundation website and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For custom CRM setups ($1,500, or starting at $2,500 with data entry), half is due when we start and half when you sign off. With data entry, the price depends on how complex your data is, and we agree on it before anything is charged. Profile optimization is charged when we start."
+          },
+          {
+            "question": "Is there a minimum?",
+            "answer": "Basic has no minimum. It is month to month from the start. Growth and Full Machine have a 3-month minimum, because ads and SEO need time to show results. After that they are month to month too. Foundation websites and CRM support are also month to month. Websites and custom CRMs are rent to own, so they become yours after 12 payments."
           },
           {
             "question": "How does rent to own work?",
-            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support, SEO and any new pages in your package. To own it sooner, pay off the months left: $147 each for a website, or $97 each for a custom CRM. For example, after 3 payments on a website that is 9 x $147, or $1,323. On a larger package, each monthly payment counts as one of the 12 and the website payoff is still $147 for each month left. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
+            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support and SEO. To own it sooner, pay off the months left: $147 each for a website, or $97 each for a custom CRM. For example, after 3 payments on a website that is 9 x $147, or $1,323. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
           },
           {
-            "question": "What happens if I cancel before 12 payments?",
+            "question": "What happens if I cancel a website or custom CRM before 12 payments?",
             "answer": "You can stop at any time. The website or custom CRM stays with us unless you pay off the months left. Your domain, your words and photos, and your Google accounts are always yours. The basic CRM is yours from day one, so you can move it to your own hosting."
           },
           {
@@ -363,11 +395,11 @@
           },
           {
             "question": "What are SEO and AEO?",
-            "answer": "SEO (search engine optimization) helps your pages show up in Google search. AEO (answer engine optimization) makes your pages easy for AI tools and Google's AI answers to read and quote. Both are included in the website monthly fee."
+            "answer": "SEO (search engine optimization) helps your pages show up in Google search. AEO (answer engine optimization) makes your pages easy for AI tools and Google's AI answers to read and quote."
           },
           {
-            "question": "Will I get 4 new pages every month on Growth?",
-            "answer": "Up to 4. New pages are created according to an approved content strategy. Unnecessary or duplicate pages are never published just to meet a quota."
+            "question": "Will I get the full number of new pages every month?",
+            "answer": "Growth includes up to 2 a month and Full Machine up to 4. New pages follow a plan you approve. Unnecessary or duplicate pages are never published just to meet a quota."
           },
           {
             "question": "Do you guarantee rankings or leads?",
@@ -375,7 +407,7 @@
           },
           {
             "question": "Is ad spend included?",
-            "answer": "No. The management fee covers our work. You pay your ad budget directly to Google or Facebook."
+            "answer": "No. The plan price covers our work. You set your ad budget and pay it directly to Google or Facebook."
           }
         ]
       }
@@ -392,7 +424,7 @@
         "submitLabel": "Send my message",
         "serviceOptions": [
           {
-            "label": "Foundation"
+            "label": "Basic"
           },
           {
             "label": "Growth"
@@ -401,13 +433,13 @@
             "label": "Full Machine"
           },
           {
-            "label": "Google Business Profile only"
+            "label": "Foundation website"
+          },
+          {
+            "label": "Profile optimization"
           },
           {
             "label": "CRM only"
-          },
-          {
-            "label": "Ads management only"
           },
           {
             "label": "Not sure yet"
@@ -446,7 +478,7 @@
             "title": "Services",
             "links": [
               {
-                "label": "Packages and pricing",
+                "label": "Plans and pricing",
                 "href": "/pricing/"
               },
               {
