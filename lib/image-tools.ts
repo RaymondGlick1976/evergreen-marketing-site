@@ -16,11 +16,29 @@ export const fitWithin = (width: number, height: number, longest: number) => {
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 };
 
+const slug = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f'\u2019]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
 /** "Front Door.JPG" + "Square post" -> "front-door-square-post-1080x1080.jpg" */
 export function fileName(original: string, format: ImageRule["format"], size?: ImageSize): string {
-  const slug = (s: string) => s.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const base = slug(original.replace(/\.[^.]+$/, "")).slice(0, 80) || "picture";
   return `${base}${size ? `-${slug(size.name)}-${size.width}x${size.height}` : ""}.${format === "webp" ? "webp" : "jpg"}`;
+}
+
+/** Whether a description is the 2 to 5 words a good file name needs. */
+export const canName = (description: string) => {
+  const words = description.trim().split(/\s+/).filter(slug).length;
+  return words >= 2 && words <= 5;
+};
+
+/** "Oak arched panel door" -> "oak-arched-panel-door.webp". Keeps the size on sized pictures, and numbers a name that's taken. */
+export function renamed(current: string, description: string, sizes: ImageSize[] = [], taken: string[] = []): string {
+  const ext = /\.[^.]+$/.exec(current)?.[0] ?? "";
+  const size = sizes.map((s) => `-${slug(s.name)}-${s.width}x${s.height}${ext}`).find((end) => current.endsWith(end)) ?? ext;
+  const base = slug(description).slice(0, 80);
+  for (let n = 1; ; n++) {
+    const name = `${base}${n > 1 ? `-${n}` : ""}${size}`;
+    if (!taken.includes(name)) return name;
+  }
 }
 
 /** Reads a picture the right way up. Throws "type" when this browser can't open it. */

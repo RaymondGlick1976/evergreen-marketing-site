@@ -14,7 +14,7 @@ const status = (r: ClientRecord) => r.finishedAt ? `Finished ${day(r.finishedAt)
 
 function show(r: ClientRecord, f: Field, v: Answer | undefined): string {
   if (f.kind === "files") return ((v as FileRef[] | undefined) ?? []).map((x) => {
-    const src = `${viewPath(r.id)}&amp;file=${x.id}`;
+    const src = `${viewPath(r.id)}&amp;file=${x.id}&amp;as=${encodeURIComponent(x.name.toWellFormed())}`; // Renaming changes the answers, not the stored file.
     return `<a href="${src}" target="_blank" rel="noopener">${x.type.startsWith("image/") ? `<img src="${src}" alt="" loading="lazy" style="display:block;max-width:100%;max-height:14rem;margin-top:.5rem">` : ""}${esc(x.name)}</a>${x.note ? `<br>${esc(x.note)}` : ""}`;
   }).join("<br>");
   const text = answerText(v);
@@ -67,7 +67,7 @@ export async function handle(req: Request, passcode: string | undefined, store: 
     const r = /^[0-9a-f]{12}$/.test(id) ? (await store.get(id))?.record : undefined;
     if (!r) return notFound();
     const file = searchParams.get("file");
-    if (file !== null) return (FILE_ID.test(file) && (await sendFile(files, id, file))) || page(TITLE, `<h1>We couldn't find that file</h1>`, 404);
+    if (file !== null) return (FILE_ID.test(file) && (await sendFile(files, id, file, searchParams.get("as")))) || page(TITLE, `<h1>We couldn't find that file</h1>`, 404);
     if (searchParams.get("format") === "json") {
       const { secret: _, ...rest } = r;
       return new Response(JSON.stringify(rest, null, 2), { headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store", "Content-Disposition": `attachment; filename="client-${id}.json"` } });

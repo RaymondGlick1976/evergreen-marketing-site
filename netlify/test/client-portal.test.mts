@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { answerText, cleanData, FILE_PART_BYTES, MAX_FILE_BYTES, MAX_ITEMS, suggestedPages, TABS, unusedIdeas, type Field } from "../../lib/portal-fields.ts";
-import { cropBox, fileName, fitWithin } from "../../lib/image-tools.ts";
+import { canName, cropBox, fileName, fitWithin, renamed } from "../../lib/image-tools.ts";
 import { handle as admin } from "../functions/client-portal-admin.mts";
 import { handle as filesApi, sniff } from "../functions/client-portal-file.mts";
 import { handle as portal } from "../functions/client-portal-data.mts";
@@ -182,8 +182,9 @@ test("an upload is kept while an ad uses it, shown to the admin, and deleted aft
   const ad = { id: "a", name: "Spring", headlines: "One\nTwo", files: [file, { id: "bad", name: "x", type: "text/html" }] };
   ({ version } = await (await call(store, key, { version, data: { fields: {}, lists: { facebookAds: [ad] } } })).json());
   assert.deepEqual((await (await call(store, key)).json()).data.lists.facebookAds[0].files, [file]);
-  assert.match(await (await visit(store, { cookie, query: `?client=${client.id}` })).text(), new RegExp(`<img src="[^"]+file=${id}"`));
+  assert.match(await (await visit(store, { cookie, query: `?client=${client.id}` })).text(), new RegExp(`<img src="[^"]+file=${id}&amp;as=[^"]+"`));
   assert.equal((await visit(store, { cookie, query: `?client=${client.id}&file=${id}` })).headers.get("content-type"), "image/png");
+  assert.match((await visit(store, { cookie, query: `?client=${client.id}&file=${id}&as=oak-door.png` })).headers.get("content-disposition")!, /''oak-door\.png$/);
   assert.match((await visit(store, { query: `?client=${client.id}&file=${id}` })).headers.get("content-type")!, /html/);
   await call(store, key, { version, data: { fields: {}, lists: {} } });
   assert.equal((await fetchFile(store, key, id)).status, 404);
@@ -207,4 +208,11 @@ test("sample reasons disappear once used", () => {
   const left = unusedIdeas(s, [{ id: "a", name: "free estimates" }]).map((i) => i.name);
   assert.equal(left.length, s.ideas.length - 1);
   assert.ok(!left.includes("Free estimates"));
+});
+test("a short description becomes the file name", () => {
+  assert.equal(renamed("kucejko-door-style.webp", "Oak arched panel door"), "oak-arched-panel-door.webp");
+  assert.equal(renamed("a.webp", "Susan's caf\u00e9 counter", [], ["susans-cafe-counter.webp"]), "susans-cafe-counter-2.webp");
+  const sizes = [{ name: "Square post", width: 1080, height: 1080 }];
+  assert.equal(renamed("img-1-square-post-1080x1080.jpg", "white kitchen", sizes), "white-kitchen-square-post-1080x1080.jpg");
+  assert.deepEqual(["door", "oak door", "one two three four five", "one two three four five six", "oak - ", ""].map(canName), [false, true, true, false, false, false]);
 });

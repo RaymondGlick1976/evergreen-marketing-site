@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useId, useRef, useState, type Ref
 import { FileText, LoaderCircle, Upload, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cropBox, makeImage, openImage, type Focus, type ImageRule, type ImageSize } from "@/lib/image-tools";
+import { canName, cropBox, makeImage, openImage, renamed, type Focus, type ImageRule, type ImageSize } from "@/lib/image-tools";
 import { FILE_PART_BYTES, FILE_TYPES, MAX_FILE_BYTES, maxFiles, type Field, type FileRef } from "@/lib/portal-fields";
 
 const API = "/client-portal-file/";
@@ -97,7 +97,7 @@ export function FilesInput({ field, value, onChange }: { field: Field; value: Fi
                 <span className="min-w-0 flex-1 text-sm"><span className="block break-words font-medium leading-snug">{f.name}</span><span className="text-xs text-muted-foreground">{megabytes(f.size)}</span></span>
                 <Button variant="outline" className="min-h-11 flex-none px-3" aria-label={`Remove ${f.name}`} disabled={!!working} onClick={() => update((all) => all.filter((x) => x.id !== f.id))}>Remove</Button>
               </div>
-              {rule && <Input aria-label={`What does ${f.name} show?`} className="mt-2 text-base md:text-sm" placeholder="What does it show?" maxLength={300} value={f.note ?? ""} onChange={(e) => update((all) => all.map((x) => (x.id === f.id ? { ...x, note: e.target.value } : x)))} />}
+              {rule && <Describe file={f} newName={renamed(f.name, f.note ?? "", rule.sizes, value.filter((x) => x.id !== f.id).map((x) => x.name))} onChange={(change) => update((all) => all.map((x) => (x.id === f.id ? { ...x, ...change } : x)))} />}
             </li>
           ))}
         </ul>
@@ -109,6 +109,24 @@ export function FilesInput({ field, value, onChange }: { field: Field; value: Fi
         <span className="min-w-0 flex-1 break-words text-sm text-muted-foreground" role="status">{working ? <span className="flex items-center gap-2"><LoaderCircle className="h-4 w-4 flex-none animate-spin" aria-hidden /><span className="min-w-0 break-words">{working}</span></span> : rule ? "or drop them here." : `or drop them here. Up to ${MAX_FILE_BYTES / 1_000_000} MB each.`}</span>
       </div>
       {problems.length > 0 && <ul role="alert" className="mt-2 space-y-1 text-sm font-medium">{problems.map((p, i) => <li key={i} className="break-words">{p}</li>)}</ul>}
+    </div>
+  );
+}
+
+/** A short description of a picture, and a button that turns it into the file's name. */
+function Describe({ file, newName, onChange }: { file: FileRef; newName: string; onChange: (change: Partial<FileRef>) => void }) {
+  const id = useId();
+  const note = file.note ?? "";
+  const ok = canName(note);
+  const done = ok && newName === file.name;
+  const rename = () => { if (ok && !done) onChange({ name: newName }); };
+  return (
+    <div className="mt-2">
+      <div className="flex gap-2">
+        <Input aria-label={`Describe ${file.name} in 2 to 5 words`} aria-describedby={`${id}-hint`} className="h-11 min-w-0 flex-1 text-base md:text-sm" placeholder="Describe it in 2 to 5 words" maxLength={300} value={note} onChange={(e) => onChange({ note: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); rename(); } }} />
+        <Button variant="outline" className="min-h-11 flex-none px-3" aria-label={`Rename ${file.name}`} disabled={!ok || done} onClick={rename}>Rename</Button>
+      </div>
+      <p id={`${id}-hint`} role="status" className="mt-1 break-words text-xs text-muted-foreground">{!note.trim() ? "" : !ok ? "Use 2 to 5 words to rename it." : done ? "The file name matches." : `New name: ${newName}`}</p>
     </div>
   );
 }

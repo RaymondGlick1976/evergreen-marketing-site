@@ -75,7 +75,7 @@ export function fileStore(isProduction: boolean): FileStore {
 }
 
 /** Streams a finished upload back, or null when there is no such file. */
-export async function sendFile(files: FileStore, client: string, file: string): Promise<Response | null> {
+export async function sendFile(files: FileStore, client: string, file: string, name?: string | null): Promise<Response | null> {
   const meta = await files.meta(client, file);
   if (!meta) return null;
   let n = 0;
@@ -89,7 +89,7 @@ export async function sendFile(files: FileStore, client: string, file: string): 
   });
   return new Response(body, { headers: {
     "Content-Type": meta.type, "Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex",
-    "Content-Disposition": `${meta.type === "application/pdf" ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent(meta.name).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`,
+    "Content-Disposition": `${meta.type === "application/pdf" ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent((name || meta.name).slice(0, 200).toWellFormed()).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`,
   } });
 }
 
