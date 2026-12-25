@@ -33,6 +33,8 @@ export type ListSection = Heading & {
   fields: Field[];
   /** Offer the pages a site usually needs, plus one for each service and chosen town. */
   suggestPages?: boolean;
+  /** Sample answers for the naming field, offered as buttons until they are used. */
+  ideas?: string[];
 };
 export type Section = FieldSection | ListSection;
 export type Tab = { id: string; label: string; intro: string; sections: Section[] };
@@ -228,7 +230,14 @@ const WEBSITE: Tab = {
     {
       id: "reasons", title: "Why people choose you", intro: "Three to six reasons. Real numbers help, such as years in business or jobs finished.",
       list: "reasons", item: "reason", nameKey: "name",
-      fields: [text("name", "Reason", { placeholder: "One crew from start to finish" }), long("detail", "Tell us more")],
+      ideas: [
+        "Family owned and local", "Years of experience", "Licensed and insured", "Upfront, written prices", "One crew from start to finish",
+        "We show up when we say we will", "We clean up every day", "Work backed by a warranty", "Free estimates", "The owner is on every job", "Top reviews from neighbors", "Fast turnaround",
+      ],
+      fields: [
+        text("name", "Reason", { placeholder: "One crew from start to finish" }),
+        long("detail", "Tell us more", { help: "Back it up with a fact: a number, a promise, or how you do it.", placeholder: "Example: The same two people measure, build and install your job. We've worked this way since 2009, and you always have one number to call." }),
+      ],
     },
     {
       id: "website-services", title: "Services", intro: "These are the same services as on your Google Business Profile tab. Adding, renaming or removing one here changes it there too.",
@@ -634,6 +643,12 @@ export function suggestedPages(d: PortalData): { name: string; kind: string }[] 
   const seen = new Set(names("pages").map((n) => n.toLowerCase()));
   return all.filter((p) => !seen.has(p.name.toLowerCase()) && seen.add(p.name.toLowerCase()));
 }
+
+/** Sample answers this list doesn't use yet. */
+export const unusedIdeas = (s: ListSection, items: Item[]): { name: string }[] => {
+  const used = new Set(items.map((i) => answerText(i[s.nameKey]).toLowerCase()));
+  return (s.ideas ?? []).filter((name) => !used.has(name.toLowerCase())).map((name) => ({ name }));
+};
 
 /** Whether anything in this section has been answered. A shared list's names count only where nothing else would. */
 export function sectionStarted(s: Section, d: PortalData): boolean {

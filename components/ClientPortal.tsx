@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { answerText, DAYS, MAX_ITEMS, maxLength, sectionStarted, suggestedPages, TABS, type Answer, type DayHours, type Field, type FileRef, type Item, type ListKey, type ListSection, type PortalData } from "@/lib/portal-fields";
+import { answerText, DAYS, MAX_ITEMS, maxLength, sectionStarted, suggestedPages, TABS, unusedIdeas, type Answer, type DayHours, type Field, type FileRef, type Item, type ListKey, type ListSection, type PortalData } from "@/lib/portal-fields";
 
 const API = "/client-portal-data/";
 const SAVE_AFTER_MS = 1200;
@@ -193,7 +193,7 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
               <h2 id={`h-${s.id}`} className="text-xl font-bold md:text-2xl">{s.title}</h2>
               {s.intro && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">{s.intro}</p>}
               {s.list
-                ? <ListEditor section={s} items={data.lists[s.list] ?? []} suggestions={s.suggestPages ? suggestedPages(data) : []} onChange={(fn) => setList(s.list, fn)} />
+                ? <ListEditor section={s} items={data.lists[s.list] ?? []} suggestions={s.suggestPages ? suggestedPages(data) : unusedIdeas(s, data.lists[s.list] ?? [])} onChange={(fn) => setList(s.list, fn)} />
                 : <Fields fields={s.fields} get={(k) => data.fields[k]} set={setField} />}
             </section>
           ))}
@@ -327,7 +327,7 @@ function Hours({ label, value, onChange }: { label: string; value: Record<string
   );
 }
 
-function ListEditor({ section: s, items, suggestions, onChange }: { section: ListSection; items: Item[]; suggestions: { name: string; kind: string }[]; onChange: (fn: (items: Item[]) => Item[]) => void }) {
+function ListEditor({ section: s, items, suggestions, onChange }: { section: ListSection; items: Item[]; suggestions: { name: string; kind?: string }[]; onChange: (fn: (items: Item[]) => Item[]) => void }) {
   // Short boxes stay open. Long ones fold up so a list of ten services is still easy to scan.
   const folds = s.fields.length > 5;
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -349,6 +349,15 @@ function ListEditor({ section: s, items, suggestions, onChange }: { section: Lis
     added.current = id;
     setOpen((o) => new Set(o).add(id));
     onChange((all) => [...all, { id }]);
+  };
+  // A suggestion fills the first empty box, if there is one, instead of adding another.
+  const use = ({ name, kind }: { name: string; kind?: string }) => {
+    const answers = { [s.nameKey]: name, ...(kind && { kind }) };
+    const id = newId();
+    onChange((all) => {
+      const empty = all.find((i) => !s.fields.some((f) => answerText(i[f.key])));
+      return empty ? all.map((i) => (i === empty ? { ...i, ...answers } : i)) : [...all, { id, ...answers }];
+    });
   };
   const remove = (id: string) => { setRemoving(""); onChange((all) => all.filter((i) => i.id !== id)); addButton.current?.focus(); };
 
@@ -384,9 +393,9 @@ function ListEditor({ section: s, items, suggestions, onChange }: { section: Lis
       </ol>
       {suggestions.length > 0 && items.length < MAX_ITEMS && (
         <div className={cn("rounded-md bg-secondary p-4", items.length > 0 && "mt-4")}>
-          <p className="text-sm font-medium">Pages you may want</p>
+          <p className="text-sm font-medium">{s.ideas ? "Ideas. Click any that are true for you, then add your own details." : "Pages you may want"}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {suggestions.slice(0, 24).map((p) => <Button key={p.name} variant="outline" className="h-auto min-h-11 whitespace-normal bg-card px-3 py-2 text-left" onClick={() => onChange((all) => [...all, { id: newId(), ...p }])}><Plus className="h-4 w-4 flex-none" aria-hidden /> {p.name}</Button>)}
+            {suggestions.slice(0, 24).map((p) => <Button key={p.name} variant="outline" className="h-auto min-h-11 whitespace-normal bg-card px-3 py-2 text-left" onClick={() => use(p)}><Plus className="h-4 w-4 flex-none" aria-hidden /> {p.name}</Button>)}
           </div>
         </div>
       )}

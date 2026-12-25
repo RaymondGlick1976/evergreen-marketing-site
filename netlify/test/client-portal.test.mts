@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { answerText, cleanData, FILE_PART_BYTES, MAX_FILE_BYTES, MAX_ITEMS, suggestedPages, TABS, type Field } from "../../lib/portal-fields.ts";
+import { answerText, cleanData, FILE_PART_BYTES, MAX_FILE_BYTES, MAX_ITEMS, suggestedPages, TABS, unusedIdeas, type Field } from "../../lib/portal-fields.ts";
 import { cropBox, fileName, fitWithin } from "../../lib/image-tools.ts";
 import { handle as admin } from "../functions/client-portal-admin.mts";
 import { handle as filesApi, sniff } from "../functions/client-portal-file.mts";
@@ -200,4 +200,11 @@ test("pictures are cut to size without stretching", () => {
 test("suggested pages follow the services and towns, and skip pages already listed", () => {
   const d = cleanData({ lists: { services: [{ id: "a", name: "Roof repair" }, { id: "b" }], towns: [{ id: "a", name: "Palmer", ownPage: "Yes" }, { id: "b", name: "Ware", ownPage: "No" }], pages: [{ id: "a", name: "home" }] } });
   assert.deepEqual(suggestedPages(d).map((p) => p.name), ["About us", "Services", "Locations", "Our work", "Blog", "Contact", "Roof repair", "Palmer"]);
+});
+test("sample reasons disappear once used", () => {
+  const s = TABS.flatMap((t) => t.sections).find((x) => x.id === "reasons");
+  assert.ok(s?.list && s.ideas);
+  const left = unusedIdeas(s, [{ id: "a", name: "free estimates" }]).map((i) => i.name);
+  assert.equal(left.length, s.ideas.length - 1);
+  assert.ok(!left.includes("Free estimates"));
 });
