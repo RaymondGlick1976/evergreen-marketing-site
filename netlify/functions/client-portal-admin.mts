@@ -1,9 +1,10 @@
 // /client-portal-admin/ : Raymond adds clients, copies their private links and reads their answers.
 import type { Config, Context } from "@netlify/functions";
 import { answerText, FILE_ID, sectionStarted, TABS, type Answer, type Field, type FileRef } from "../../lib/portal-fields.ts";
+import { PAGE_ID, type SavedPage } from "../../lib/page-drafts.ts";
 import { adminGate, backTo } from "../lib/admin-login.mts";
 import { esc, page } from "../lib/page.mts";
-import { clientLink, fileStore, newClient, portalStore, sendFile, withNewLink, type ClientRecord, type FileStore, type PortalStore } from "../lib/portal-store.mts";
+import { clientLink, fileStore, newClient, pageStore, portalStore, sendFile, withNewLink, type ClientRecord, type FileStore, type PageStore, type PortalStore } from "../lib/portal-store.mts";
 
 const PATH = "/client-portal-admin/";
 const TITLE = "Client portal";
@@ -22,7 +23,7 @@ function show(r: ClientRecord, f: Field, v: Answer | undefined): string {
 }
 
 function answers(r: ClientRecord): string {
-  return TABS.filter((t) => !t.start).map((t) => {
+  return TABS.filter((t) => !t.start && !t.builder).map((t) => {
     const body = t.sections.filter((s) => sectionStarted(s, r.data)).map((s) => {
       const lines = (from: Record<string, unknown>, skip = "") => s.fields.filter((f) => f.key !== skip && answerText(from[f.key] as Answer)).map((f) => `<p><span class="small">${esc(f.label)}</span><br>${show(r, f, from[f.key] as Answer)}</p>`).join("");
       if (!s.list) return `<h3>${esc(s.title)}</h3>${lines(r.data.fields)}`;
@@ -33,12 +34,16 @@ function answers(r: ClientRecord): string {
   }).join("");
 }
 
+const pageList = (id: string, all: SavedPage[]) => all.length
+  ? `<ul class="rows">${all.map((p) => `<li><strong>${esc(p.title)}</strong><br><span class="small">${{ home: "Homepage", service: "Service page", post: "Blog post" }[p.kind]}, saved ${day(p.updatedAt)}${p.toWrite ? `, ${p.toWrite} to write` : ""}</span><br><a href="${viewPath(id)}&amp;page=${p.id}">Download for the website editor</a></li>`).join("")}</ul><p class="small">To change a page, open the private link above and go to Page builder.</p>`
+  : "<p>None yet.</p>";
+
 const linkBox = (link: string) => `<p><label>Private link<input readonly value="${esc(link)}" onfocus="this.select()"></label></p>
 <button class="btn" type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.querySelector('input').value).then(()=>{this.textContent='Copied'})">Copy link</button>`;
 
 const notFound = () => page(TITLE, `<h1>We couldn't find that client</h1><p><a href="${PATH}">See all clients</a></p>`, 404);
 
-export async function handle(req: Request, passcode: string | undefined, store: PortalStore, files: FileStore, now = Date.now()): Promise<Response> {
+export async function handle(req: Request, passcode: string | undefined, store: PortalStore, files: FileStore, pages: PageStore, now = Date.now()): Promise<Response> {
   const data = req.method === "POST" ? await req.formData() : null;
   const stop = adminGate({ title: TITLE, path: PATH, name: "client-portal-admin" }, req, passcode, data, now);
   if (stop) return stop;
@@ -68,6 +73,12 @@ export async function handle(req: Request, passcode: string | undefined, store: 
     if (!r) return notFound();
     const file = searchParams.get("file");
     if (file !== null) return (FILE_ID.test(file) && (await sendFile(files, id, file, searchParams.get("as")))) || page(TITLE, `<h1>We couldn't find that file</h1>`, 404);
+    const wanted = searchParams.get("page");
+    if (wanted !== null) {
+      const found = PAGE_ID.test(wanted) ? await pages.get(id, wanted) : null;
+      if (!found) return page(TITLE, `<h1>We couldn't find that page</h1>`, 404);
+      return new Response(JSON.stringify(found.page.data, null, 2), { headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store", "Content-Disposition": `attachment; filename="${found.page.slug}.json"` } });
+    }
     if (searchParams.get("format") === "json") {
       const { secret: _, ...rest } = r;
       return new Response(JSON.stringify(rest, null, 2), { headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store", "Content-Disposition": `attachment; filename="client-${id}.json"` } });
@@ -75,6 +86,7 @@ export async function handle(req: Request, passcode: string | undefined, store: 
     return page(r.name, `<p><a href="${PATH}">All clients</a></p><h1>${esc(r.name)}</h1><p>${status(r)}</p>
 ${linkBox(clientLink(origin, r))}<p class="small">Anyone with this link can see and change the answers. Send it only to the client.</p>
 ${answers(r)}
+<h2>Pages they built</h2>${pageList(id, (await pages.list(id)).sort((a, b) => a.title.localeCompare(b.title)))}
 <h2>Tools</h2><p><a href="${viewPath(id)}&amp;format=json">Download the answers as a file</a></p>
 <form method="post" action="${PATH}"><input type="hidden" name="client" value="${id}"><p>If the link reached the wrong person, make a new one. The old link stops working and the answers are kept.</p><button class="link" name="do" value="new-link">Make a new link</button></form>`);
   }
@@ -89,7 +101,7 @@ ${answers(r)}
 
 export default async (req: Request, context: Context) => {
   const isProduction = context.deploy.context === "production";
-  try { return await handle(req, Netlify.env.get("ADMIN_PASSCODE"), portalStore(isProduction), fileStore(isProduction)); }
+  try { return await handle(req, Netlify.env.get("ADMIN_PASSCODE"), portalStore(isProduction), fileStore(isProduction), pageStore(isProduction)); }
   catch (e) { console.error("[client-portal-admin]", (e as Error).message); return page(TITLE, `<h1>Something went wrong</h1><p>Nothing was changed. Please try again in a minute.</p>`, 500); }
 };
 

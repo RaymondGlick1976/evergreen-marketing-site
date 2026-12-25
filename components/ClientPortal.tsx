@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Check, ChevronDown, CircleAlert, LoaderCircle, Plus } from "lucide-react";
+import { PageBuilder } from "@/components/PageBuilder";
 import { FilesInput, PortalContext } from "@/components/PortalFiles";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
@@ -44,7 +45,7 @@ export function ClientPortal({ siteName, supportEmail }: { siteName: string; sup
   return (
     <div className="min-h-screen bg-secondary text-secondary-foreground">
       <header className="border-b bg-card">
-        <div className="mx-auto flex h-16 max-w-5xl items-center px-4 md:px-8">
+        <div className="mx-auto flex h-16 max-w-6xl items-center px-4 md:px-8">
           <a href="/" className="font-[family-name:var(--site-font-heading)] text-lg font-bold">{siteName}</a>
         </div>
       </header>
@@ -160,7 +161,7 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
 
   return (
     <PortalContext.Provider value={shared}>
-    <main className="mx-auto max-w-5xl px-4 pb-24 pt-8 md:px-8">
+    <main className="mx-auto max-w-6xl px-4 pb-24 pt-8 md:px-8">
       <h1 className="text-3xl font-bold md:text-4xl">{answerText(data.fields.businessName) || loaded.name}</h1>
       <p className="mt-3 max-w-2xl leading-relaxed">Tell us about your business and we&apos;ll use it for your Google profile, website, social media, ads and CRM. Everything saves as you type, so you can stop and come back with the same link. Skip anything that doesn&apos;t apply.</p>
 
@@ -192,6 +193,7 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
       {TABS.map((t) => (
         <div key={t.id} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={t.id !== tab}>
           {opened.includes(t.id) && <p className="mt-6 max-w-2xl leading-relaxed">{t.intro}</p>}
+          {opened.includes(t.id) && t.builder && <PageBuilder data={data} name={loaded.name} onChange={change} />}
           {opened.includes(t.id) && t.sections.map((s) => (
             <section key={s.id} aria-labelledby={`h-${s.id}`} className="mt-6 rounded-lg border bg-card p-4 text-card-foreground md:p-7">
               <h2 id={`h-${s.id}`} className="text-xl font-bold md:text-2xl">{s.title}</h2>

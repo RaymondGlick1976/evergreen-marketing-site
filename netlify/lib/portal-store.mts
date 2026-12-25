@@ -1,6 +1,7 @@
 // Where client portal answers are kept: one record per client in Netlify Blobs.
 import { randomBytes } from "node:crypto";
 import { getStore } from "@netlify/blobs";
+import type { SavedPage } from "../../lib/page-drafts.ts";
 import { cleanData, filesIn, type PortalData } from "../../lib/portal-fields.ts";
 import { same } from "./admin-login.mts";
 
@@ -32,6 +33,15 @@ export interface FileStore {
   part(client: string, file: string, part: number): Promise<ArrayBuffer | null>;
   count(client: string): Promise<number>;
   remove(client: string, file: string): Promise<void>;
+}
+
+/** Pages made in the portal's page builder. */
+export interface PageStore {
+  get(client: string, page: string): Promise<{ page: SavedPage; version: string } | null>;
+  /** Same rule as PortalStore.put. */
+  put(client: string, page: SavedPage, version: string | null): Promise<string | null>;
+  list(client: string): Promise<SavedPage[]>;
+  remove(client: string, page: string): Promise<void>;
 }
 
 /** Previews get their own store, so testing never touches real clients. */
@@ -93,10 +103,35 @@ export async function sendFile(files: FileStore, client: string, file: string, n
   } });
 }
 
-/** Deletes uploads that an earlier version of the answers used and the saved one doesn't. */
-export async function dropUnused(files: FileStore, client: string, before: PortalData, after: PortalData) {
+export function pageStore(isProduction: boolean): PageStore {
+  const store = getStore({ name: isProduction ? "client-portal-pages" : "client-portal-pages-preview", consistency: "strong" });
+  const key = (client: string, page = "") => `page/${client}/${page}`;
+  return {
+    async get(c, p) {
+      const found = await store.getWithMetadata(key(c, p), { type: "json" });
+      return found?.etag ? { page: found.data as SavedPage, version: found.etag } : null;
+    },
+    async put(c, page, version) {
+      const done = await store.setJSON(key(c, page.id), page, version === null ? { onlyIfNew: true } : { onlyIfMatch: version });
+      if (!done.modified) return null;
+      if (!done.etag) throw new Error("Saved without a version");
+      return done.etag;
+    },
+    async list(c) {
+      const { blobs } = await store.list({ prefix: key(c) });
+      return (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" }) as Promise<SavedPage | null>))).filter((p) => p !== null);
+    },
+    remove: (c, p) => store.delete(key(c, p)),
+  };
+}
+
+/** Deletes uploads that an earlier version of the answers used and the saved one doesn't, unless a page still shows them. */
+export async function dropUnused(files: FileStore, pages: PageStore, client: string, before: PortalData, after: PortalData) {
   const kept = new Set(filesIn(after).map((f) => f.id));
-  for (const f of filesIn(before)) if (!kept.has(f.id)) await files.remove(client, f.id);
+  const gone = filesIn(before).filter((f) => !kept.has(f.id));
+  if (!gone.length) return;
+  const onPages = JSON.stringify(await pages.list(client));
+  for (const f of gone) if (!onPages.includes(f.id)) await files.remove(client, f.id);
 }
 
 const newSecret = () => randomBytes(24).toString("base64url");

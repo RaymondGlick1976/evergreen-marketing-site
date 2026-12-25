@@ -5,7 +5,7 @@ import { canName, cropBox, fileName, fitWithin, renamed } from "../../lib/image-
 import { handle as admin } from "../functions/client-portal-admin.mts";
 import { handle as filesApi, sniff } from "../functions/client-portal-file.mts";
 import { handle as portal } from "../functions/client-portal-data.mts";
-import { clientKey, newClient, type ClientRecord, type FileStore, type PortalStore } from "../lib/portal-store.mts";
+import { clientKey, newClient, type ClientRecord, type FileStore, type PageStore, type PortalStore } from "../lib/portal-store.mts";
 
 const SITE = "https://evergreenleadsmachine.com", PASS = "correct horse battery";
 function memory(): PortalStore & { rows: Map<string, { record: ClientRecord; version: string }> } {
@@ -32,6 +32,19 @@ const files: FileStore = {
   count: async (c) => [...blobs.keys()].filter((k) => k.startsWith(`meta/${c}/`)).length,
   remove: async (c, f) => { for (const k of blobs.keys()) if (k.includes(`/${c}/${f}`)) blobs.delete(k); },
 };
+const saved = new Map<string, any>();
+let turn = 0;
+const pages: PageStore = {
+  get: async (c, p) => structuredClone(saved.get(`${c}/${p}`)) ?? null,
+  put: async (c, p, version) => {
+    if ((saved.get(`${c}/${p.id}`)?.version ?? null) !== version) return null;
+    const next = `p${++turn}`;
+    saved.set(`${c}/${p.id}`, { page: structuredClone(p), version: next });
+    return next;
+  },
+  list: async (c) => [...saved].filter(([k]) => k.startsWith(`${c}/`)).map(([, v]) => structuredClone(v.page)),
+  remove: async (c, p) => { saved.delete(`${c}/${p}`); },
+};
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 function mailbox() {
@@ -44,7 +57,7 @@ async function setup() {
   await store.put(client, null);
   return { store, client, key: clientKey(client) };
 }
-const call = (store: PortalStore, key: string, body?: object, now?: Date) => portal(new Request(`${SITE}/client-portal-data/`, { method: body ? "PUT" : "GET", headers: { "x-portal-key": key }, ...(body ? { body: JSON.stringify(body) } : {}) }), store, files, true, now);
+const call = (store: PortalStore, key: string, body?: object, now?: Date) => portal(new Request(`${SITE}/client-portal-data/`, { method: body ? "PUT" : "GET", headers: { "x-portal-key": key }, ...(body ? { body: JSON.stringify(body) } : {}) }), store, files, pages, true, now);
 
 test("a client opens, saves and comes back to their answers", async () => {
   const { store, key } = await setup();
@@ -110,7 +123,7 @@ test("hours read naturally", () => {
   assert.equal(answerText({ Monday: { status: "open", open: "08:00", close: "17:30" }, Tuesday: { status: "closed", open: "", close: "" }, Wednesday: { status: "open", open: "00:15", close: "12:00" } }), "Monday: 8:00 AM to 5:30 PM\nTuesday: Closed\nWednesday: 12:15 AM to 12:00 PM");
 });
 
-const visit = (store: PortalStore, o: { form?: Record<string, string>; cookie?: string; query?: string } = {}) => admin(new Request(`${SITE}/client-portal-admin/${o.query ?? ""}`, { method: o.form ? "POST" : "GET", headers: { ...(o.cookie ? { cookie: o.cookie } : {}) }, ...(o.form ? { body: new URLSearchParams(o.form) } : {}) }), PASS, store, files);
+const visit = (store: PortalStore, o: { form?: Record<string, string>; cookie?: string; query?: string } = {}) => admin(new Request(`${SITE}/client-portal-admin/${o.query ?? ""}`, { method: o.form ? "POST" : "GET", headers: { ...(o.cookie ? { cookie: o.cookie } : {}) }, ...(o.form ? { body: new URLSearchParams(o.form) } : {}) }), PASS, store, files, pages);
 const signIn = async (store: PortalStore) => (await visit(store, { form: { do: "login", passcode: PASS } })).headers.get("set-cookie")!.split(";")[0];
 
 test("the admin page shows nothing without the passcode", async () => {

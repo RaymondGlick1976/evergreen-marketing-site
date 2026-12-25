@@ -18,7 +18,7 @@ const PROBLEMS: Record<string, string> = {
   link: "didn't upload because this link has been replaced. Open the newest link we sent you.",
 };
 
-async function upload(file: File, portalKey: string, onProgress: (done: number) => void): Promise<FileRef> {
+export async function uploadFile(file: File, portalKey: string, onProgress: (done: number) => void): Promise<FileRef> {
   if (file.size > MAX_FILE_BYTES) throw new Error("size");
   if (!file.size) throw new Error("type");
   const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
@@ -55,7 +55,7 @@ export function FilesInput({ field, value, onChange }: { field: Field; value: Fi
   const send = async (file: File) => {
     if (latest.current.length >= most) throw new Error("room");
     setWorking(`Uploading ${file.name}`);
-    const ref = await upload(file, portalKey, (done) => setWorking(`Uploading ${file.name}, ${Math.round(done * 100)}%`));
+    const ref = await uploadFile(file, portalKey, (done) => setWorking(`Uploading ${file.name}, ${Math.round(done * 100)}%`));
     update((all) => [...all, ref]);
   };
   /** Runs one job for each file, carrying on past any that fail. */

@@ -44,6 +44,7 @@ The site sells done-for-you services only. Self-serve tools and the CRM Starter 
 - `/openings-admin/`: set how many spots are open and see reservations. No number set, or 0, shows the waiting list.
 
 - `/client-portal/`: clients fill in the facts that every tool uses, with a private link instead of a password. The questions and the shape of the answers are in `lib/portal-fields.ts`; services and towns are single lists shared between tabs. Pictures are converted and cut to size in the browser (`lib/image-tools.ts`). The "Start here" tab repeats the must-answer questions from the other tabs.
+- **Page builder** (the portal's Page builder tab): homepage, service pages and blog posts in the Puck block editor, opened with the same private link. `lib/page-drafts.ts` makes the first draft from the client's answers. `builder/` is a copy of the blocks in the `site-editor` repo, so keep the two the same: a page downloaded from `/client-portal-admin/` can then be used on a client site. Only `builder/puck/fields.tsx` (photos come from the portal) differs on purpose, and the 3D building viewer is left out. Pages are saved by `client-portal-pages` and are not published anywhere yet.
 - `/client-portal-admin/`: add clients, copy or replace their links, and read or download their answers. Answers and uploads are kept in Netlify Blobs, with separate stores for previews.
 
 Netlify environment variables (scope: Functions):

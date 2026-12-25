@@ -1,7 +1,7 @@
 // /client-portal-data/ : loads and saves the answers behind /client-portal/. The client's private key is the login.
 import type { Config, Context } from "@netlify/functions";
 import { cleanData } from "../../lib/portal-fields.ts";
-import { dropUnused, fileStore, findByKey, portalStore, type ClientRecord, type FileStore, type PortalStore } from "../lib/portal-store.mts";
+import { dropUnused, fileStore, findByKey, pageStore, portalStore, type ClientRecord, type FileStore, type PageStore, type PortalStore } from "../lib/portal-store.mts";
 
 const MAX_BYTES = 1_000_000;
 const QUIET_MS = 10 * 60_000;
@@ -19,7 +19,7 @@ async function notify(r: ClientRecord, origin: string, isProduction: boolean) {
   } catch (e) { console.error("[client-portal] notify", (e as Error).message); }
 }
 
-export async function handle(req: Request, store: PortalStore, files: FileStore, isProduction: boolean, now = new Date()): Promise<Response> {
+export async function handle(req: Request, store: PortalStore, files: FileStore, pages: PageStore, isProduction: boolean, now = new Date()): Promise<Response> {
   try {
     const found = await findByKey(store, req.headers.get("x-portal-key") ?? "");
     if (!found) return json({ error: "link" }, 401);
@@ -39,7 +39,7 @@ export async function handle(req: Request, store: PortalStore, files: FileStore,
     const saved = await store.put(next, version);
     if (!saved) return json({ error: "conflict" }, 409);
     // The answers are saved either way, so a leftover file is only worth a note in the log.
-    await dropUnused(files, record.id, record.data, next.data).catch((e) => console.error("[client-portal] cleanup", (e as Error).message));
+    await dropUnused(files, pages, record.id, record.data, next.data).catch((e) => console.error("[client-portal] cleanup", (e as Error).message));
     if (finish && now.getTime() - Date.parse(record.finishedAt ?? "1970-01-01") > QUIET_MS) await notify(next, new URL(req.url).origin, isProduction);
     return json({ version: saved, finishedAt: next.finishedAt ?? null });
   } catch (e) {
@@ -50,7 +50,7 @@ export async function handle(req: Request, store: PortalStore, files: FileStore,
 
 export default async (req: Request, context: Context) => {
   const isProduction = context.deploy.context === "production";
-  return handle(req, portalStore(isProduction), fileStore(isProduction), isProduction);
+  return handle(req, portalStore(isProduction), fileStore(isProduction), pageStore(isProduction), isProduction);
 };
 
 export const config: Config = {

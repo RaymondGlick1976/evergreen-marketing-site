@@ -5,6 +5,7 @@
 // Services and towns are single lists shown on more than one tab, so a service on the website is
 // always the same service that is on Google. Other tools read these keys: rename one only with care.
 
+import { SCHEMES } from "../builder/lib/themes.ts";
 import type { ImageRule } from "./image-tools";
 
 export type Field = {
@@ -38,7 +39,7 @@ export type ListSection = Heading & {
   ideasIntro?: string;
 };
 export type Section = FieldSection | ListSection;
-export type Tab = { id: string; label: string; intro: string; sections: Section[]; /** Repeats questions from the other tabs, so progress counts questions and the admin page skips it. */ start?: boolean };
+export type Tab = { id: string; label: string; intro: string; sections: Section[]; /** Repeats questions from the other tabs, so progress counts questions and the admin page skips it. */ start?: boolean; /** Holds the page builder, which PageBuilder.tsx draws above its questions. */ builder?: boolean };
 
 export type ListKey = "services" | "towns" | "branches" | "reasons" | "steps" | "team" | "reviews" | "projects" | "faqs" | "competitors" | "otherSocial" | "facebookAds" | "googleAds" | "sitelinks" | "pages" | "videos" | "blogTopics" | "leadQuestions" | "appointmentTypes" | "paymentSteps" | "stages" | "crmUsers";
 export type DayHours = { status: "" | "open" | "closed" | "24h"; open: string; close: string };
@@ -328,6 +329,7 @@ const WEBSITE: Tab = {
         text("name", "Customer's name as it should appear", { placeholder: "Dana R." }),
         text("town", "Town"),
         text("service", "Service"),
+        choice("stars", "How many stars?", ["5 stars", "4 stars", "3 stars", "2 stars", "1 star"], { help: "The page builder shows stars, so it only uses reviews with this filled in." }),
         long("quote", "What they said"),
         text("source", "Where is it from?", { placeholder: "Google, Facebook, a card" }),
       ],
@@ -732,7 +734,15 @@ const START: Tab = {
   ],
 };
 
-export const TABS: Tab[] = [START, GOOGLE, WEBSITE, IMAGES, SOCIAL, FACEBOOK_ADS, GOOGLE_ADS, CRM];
+const PAGES: Tab = {
+  id: "builder",
+  label: "Page builder",
+  intro: "Build your homepage, service pages and blog posts. Each one starts from your answers and photos, then you change it by clicking on it.",
+  builder: true,
+  sections: [{ id: "page-look", title: "Colors", intro: "Used on every page you build here.", fields: [choice("colorScheme", "Color scheme", SCHEMES.map((s) => s.name))] }],
+};
+
+export const TABS: Tab[] = [START, GOOGLE, WEBSITE, IMAGES, PAGES, SOCIAL, FACEBOOK_ADS, GOOGLE_ADS, CRM];
 
 const sections = TABS.flatMap((t) => t.sections);
 const FIELDS = new Map(sections.flatMap((s) => (s.list ? [] : s.fields)).map((f) => [f.key, f]));
@@ -840,6 +850,7 @@ export const unusedIdeas = (s: ListSection, items: Item[]): { name: string }[] =
 
 /** How far along a tab is, as shown under its name. */
 export function progress(t: Tab, d: PortalData): string {
+  if (t.builder) return "Homepage, services, blog";
   if (!t.start) return `${t.sections.filter((s) => sectionStarted(s, d)).length} of ${t.sections.length} started`;
   const questions = t.sections.flatMap((s) => (s.list ? [sectionStarted(s, d)] : s.fields.map((f) => !!answerText(d.fields[f.key]))));
   return `${questions.filter(Boolean).length} of ${questions.length} answered`;
