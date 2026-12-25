@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Check, ChevronDown, CircleAlert, LoaderCircle, Plus, Trash2 } from "lucide-react";
+import { Check, ChevronDown, CircleAlert, LoaderCircle, Plus } from "lucide-react";
 import { FilesInput, PortalContext } from "@/components/PortalFiles";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
@@ -368,7 +368,7 @@ function ListEditor({ section: s, items, suggestions, onChange }: { section: Lis
                     <span className="min-w-0"><span className="block break-words font-semibold">{n + 1}. {name}</span><span className="block text-xs text-muted-foreground">{answered} of {s.fields.length - 1} answered</span></span>
                   </button>
                 ) : <span className="min-w-0 break-words font-semibold">{n + 1}. {name}</span>}
-                <button type="button" aria-label={`Remove ${name}`} onClick={() => setRemoving(item.id)} className="flex h-11 w-11 flex-none items-center justify-center rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Trash2 className="h-5 w-5" aria-hidden /></button>
+                <Button variant="outline" className="min-h-11 flex-none px-3" aria-label={`Remove ${name}`} onClick={() => setRemoving(item.id)}>Remove</Button>
               </div>
               {removing === item.id && (
                 <div role="alert" className="mt-3 flex flex-wrap items-center gap-3 rounded-md bg-secondary p-3 text-sm">

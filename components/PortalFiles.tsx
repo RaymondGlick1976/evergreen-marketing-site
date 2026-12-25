@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useId, useRef, useState, type RefObject } from "react";
-import { FileText, LoaderCircle, Trash2, Upload, Video } from "lucide-react";
+import { FileText, LoaderCircle, Upload, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cropBox, makeImage, openImage, type Focus, type ImageRule, type ImageSize } from "@/lib/image-tools";
@@ -95,7 +95,7 @@ export function FilesInput({ field, value, onChange }: { field: Field; value: Fi
               <div className="flex items-center gap-3">
                 <Thumb file={f} portalKey={portalKey} />
                 <span className="min-w-0 flex-1 text-sm"><span className="block break-words font-medium leading-snug">{f.name}</span><span className="text-xs text-muted-foreground">{megabytes(f.size)}</span></span>
-                <button type="button" aria-label={`Remove ${f.name}`} disabled={!!working} onClick={() => update((all) => all.filter((x) => x.id !== f.id))} className="flex h-11 w-11 flex-none items-center justify-center rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"><Trash2 className="h-5 w-5" aria-hidden /></button>
+                <Button variant="outline" className="min-h-11 flex-none px-3" aria-label={`Remove ${f.name}`} disabled={!!working} onClick={() => update((all) => all.filter((x) => x.id !== f.id))}>Remove</Button>
               </div>
               {rule && <Input aria-label={`What does ${f.name} show?`} className="mt-2 text-base md:text-sm" placeholder="What does it show?" maxLength={300} value={f.note ?? ""} onChange={(e) => update((all) => all.map((x) => (x.id === f.id ? { ...x, note: e.target.value } : x)))} />}
             </li>

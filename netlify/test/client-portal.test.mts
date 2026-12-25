@@ -199,5 +199,5 @@ test("pictures are cut to size without stretching", () => {
 });
 test("suggested pages follow the services and towns, and skip pages already listed", () => {
   const d = cleanData({ lists: { services: [{ id: "a", name: "Roof repair" }, { id: "b" }], towns: [{ id: "a", name: "Palmer", ownPage: "Yes" }, { id: "b", name: "Ware", ownPage: "No" }], pages: [{ id: "a", name: "home" }] } });
-  assert.deepEqual(suggestedPages(d).map((p) => p.name), ["About us", "Our work", "Contact", "Roof repair", "Palmer"]);
+  assert.deepEqual(suggestedPages(d).map((p) => p.name), ["About us", "Services", "Locations", "Our work", "Blog", "Contact", "Roof repair", "Palmer"]);
 });

@@ -625,7 +625,9 @@ export const filesIn = (d: PortalData): FileRef[] => [d.fields, ...Object.values
 export function suggestedPages(d: PortalData): { name: string; kind: string }[] {
   const names = (key: ListKey, keep = (_: Item) => true) => (d.lists[key] ?? []).filter(keep).map((i) => answerText(i.name)).filter(Boolean);
   const all = [
-    ...["Home", "About us", "Our work", "Contact"].map((name) => ({ name, kind: "Main page" })),
+    ...["Home", "About us", "Services", "Locations", "Our work"].map((name) => ({ name, kind: "Main page" })),
+    { name: "Blog", kind: "Blog or advice" },
+    { name: "Contact", kind: "Main page" },
     ...names("services").map((name) => ({ name, kind: "Service page" })),
     ...names("towns", (t) => t.ownPage === "Yes").map((name) => ({ name, kind: "Town page" })),
   ];
