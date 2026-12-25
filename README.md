@@ -43,10 +43,13 @@ The site sells done-for-you services only. Self-serve tools and the CRM Starter 
 - `/reserve/<service>/`: reserve a done-for-you service (`netlify/lib/services.mts`). Saves a card in Stripe and charges nothing; charge it in Stripe when the work reaches the agreed point.
 - `/openings-admin/`: set how many spots are open and see reservations. No number set, or 0, shows the waiting list.
 
+- `/client-portal/`: clients fill in the facts that every tool uses, with a private link instead of a password. The questions and the shape of the answers are in `lib/portal-fields.ts`; services and towns are single lists shared between tabs. Pictures are converted and cut to size in the browser (`lib/image-tools.ts`).
+- `/client-portal-admin/`: add clients, copy or replace their links, and read or download their answers. Answers and uploads are kept in Netlify Blobs, with separate stores for previews.
+
 Netlify environment variables (scope: Functions):
 
 - `STRIPE_SECRET_KEY`: live key for Production, a test key for Deploy Previews. The public site refuses to sell with a test key.
-- `ADMIN_PASSCODE`: passcode for `/openings-admin/`, at least 12 characters.
+- `ADMIN_PASSCODE`: passcode for `/openings-admin/` and `/client-portal-admin/`, at least 12 characters.
 - `KIT_GITHUB_TOKEN`: read-only token for `contractor-crm-starter`. Needed once that repo is private.
 
 Run `npm run test:checkout` after any change here.
