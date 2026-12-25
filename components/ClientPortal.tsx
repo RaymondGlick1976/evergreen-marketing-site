@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { answerText, DAYS, MAX_ITEMS, maxLength, sectionStarted, suggestedPages, TABS, unusedIdeas, type Answer, type DayHours, type Field, type FileRef, type Item, type ListKey, type ListSection, type PortalData } from "@/lib/portal-fields";
+import { answerText, DAYS, MAX_ITEMS, maxLength, progress, suggestedPages, TABS, unusedIdeas, type Answer, type DayHours, type Field, type FileRef, type Item, type ListKey, type ListSection, type PortalData } from "@/lib/portal-fields";
 
 const API = "/client-portal-data/";
 const SAVE_AFTER_MS = 1200;
@@ -72,6 +72,8 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
   const [finishedAt, setFinishedAt] = useState(loaded.finishedAt);
   const [finishing, setFinishing] = useState(false);
   const [tab, setTab] = useState(TABS[0].id);
+  // A tab is built when it's first opened, then kept so uploads carry on in the background.
+  const [opened, setOpened] = useState([TABS[0].id]);
   const latest = useRef(loaded.data);
   const version = useRef(loaded.version);
   const dirty = useRef(false);
@@ -138,7 +140,7 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
   const setField = (key: string, v: Answer) => change((d) => ({ ...d, fields: { ...d.fields, [key]: v } }));
   const setList = (key: ListKey, fn: (items: Item[]) => Item[]) => change((d) => ({ ...d, lists: { ...d.lists, [key]: fn(d.lists[key] ?? []) } }));
 
-  const openTab = (id: string) => { setTab(id); window.scrollTo({ top: 0 }); document.getElementById(`tab-${id}`)?.scrollIntoView({ block: "nearest", inline: "center" }); };
+  const openTab = (id: string) => { setTab(id); setOpened((o) => (o.includes(id) ? o : [...o, id])); window.scrollTo({ top: 0 }); document.getElementById(`tab-${id}`)?.scrollIntoView({ block: "nearest", inline: "center" }); };
   const onTabKey = (e: KeyboardEvent, i: number) => {
     const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
     if (to === undefined) return;
@@ -153,6 +155,9 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
   const nextTab = TABS[current + 1];
   const blocked = status === "conflict" || status === "link";
 
+  const finishButton = (label: string, variant?: "outline") => <Button variant={variant} disabled={finishing || blocked} onClick={finish}>{finishing ? "Sending" : finishedAt ? "Tell us you made changes" : label}</Button>;
+  const thanks = finishedAt && !finishing && <p role="status" className="mt-4 flex items-center gap-2 font-semibold"><Check className="h-5 w-5 text-primary" aria-hidden /> Thanks, we have it.</p>;
+
   return (
     <PortalContext.Provider value={shared}>
     <main className="mx-auto max-w-5xl px-4 pb-24 pt-8 md:px-8">
@@ -161,16 +166,15 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
 
       <div className="sticky top-0 z-30 -mx-4 mt-6 border-b bg-secondary px-4 pt-2 md:-mx-8 md:px-8">
         <SaveStatus status={status} onRetry={() => save()} />
-        <div role="tablist" aria-label="Your information" className="flex gap-1 overflow-x-auto">
+        <div role="tablist" aria-label="Your information" className="flex overflow-x-auto">
           {TABS.map((t, i) => {
-            const done = t.sections.filter((s) => sectionStarted(s, data)).length;
             const on = t.id === tab;
             return (
               <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={on} aria-controls={`panel-${t.id}`} tabIndex={on ? 0 : -1}
                 onClick={() => openTab(t.id)} onKeyDown={(e) => onTabKey(e, i)}
-                className={cn("flex-none whitespace-nowrap rounded-t-md border-b-4 px-3 py-2.5 text-left text-sm font-semibold leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:px-4 md:text-base", on ? "border-primary bg-card" : "border-transparent hover:bg-muted")}>
+                className={cn("flex-none whitespace-nowrap rounded-t-md border-b-4 px-2.5 py-2.5 text-left text-sm font-semibold leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", on ? "border-primary bg-card" : "border-transparent hover:bg-muted")}>
                 {t.label}
-                <span className="mt-1 block text-xs font-normal">{done} of {t.sections.length} started</span>
+                <span className="mt-1 block text-xs font-normal">{progress(t, data)}</span>
               </button>
             );
           })}
@@ -187,8 +191,8 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
 
       {TABS.map((t) => (
         <div key={t.id} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={t.id !== tab}>
-          <p className="mt-6 max-w-2xl leading-relaxed">{t.intro}</p>
-          {t.sections.map((s) => (
+          {opened.includes(t.id) && <p className="mt-6 max-w-2xl leading-relaxed">{t.intro}</p>}
+          {opened.includes(t.id) && t.sections.map((s) => (
             <section key={s.id} aria-labelledby={`h-${s.id}`} className="mt-6 rounded-lg border bg-card p-4 text-card-foreground md:p-7">
               <h2 id={`h-${s.id}`} className="text-xl font-bold md:text-2xl">{s.title}</h2>
               {s.intro && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">{s.intro}</p>}
@@ -202,13 +206,17 @@ function Portal({ loaded, portalKey, mail }: { loaded: Loaded; portalKey: string
 
       <div className="mt-8 rounded-lg border bg-card p-5 md:p-7">
         {nextTab ? (
-          <><p>Done with this tab? Your answers are saved as you go.</p><Button className="mt-4" onClick={() => openTab(nextTab.id)}>Next: {nextTab.label}</Button></>
+          <>
+            <p>{TABS[current].start ? "That's enough for us to begin. Send it now, or keep going. The more you tell us, the better your pages and ads will be." : "Done with this tab? Your answers are saved as you go."}</p>
+            <div className="mt-4 flex flex-wrap gap-3"><Button onClick={() => openTab(nextTab.id)}>Next: {nextTab.label}</Button>{TABS[current].start && finishButton("Send what I have", "outline")}</div>
+            {TABS[current].start && thanks}
+          </>
         ) : (
           <>
             <h2 className="text-xl font-bold">All done?</h2>
             <p className="mt-2 leading-relaxed">Let us know and we&apos;ll read through it. You can still change your answers afterwards.</p>
-            <Button className="mt-4" disabled={finishing || blocked} onClick={finish}>{finishing ? "Sending" : finishedAt ? "Tell us you made changes" : "Tell us you're finished"}</Button>
-            {finishedAt && !finishing && <p role="status" className="mt-4 flex items-center gap-2 font-semibold"><Check className="h-5 w-5 text-primary" aria-hidden /> Thanks, we have it.</p>}
+            <div className="mt-4">{finishButton("Tell us you're finished")}</div>
+            {thanks}
           </>
         )}
       </div>
@@ -393,7 +401,7 @@ function ListEditor({ section: s, items, suggestions, onChange }: { section: Lis
       </ol>
       {suggestions.length > 0 && items.length < MAX_ITEMS && (
         <div className={cn("rounded-md bg-secondary p-4", items.length > 0 && "mt-4")}>
-          <p className="text-sm font-medium">{s.ideas ? "Ideas. Click any that are true for you, then add your own details." : "Pages you may want"}</p>
+          <p className="text-sm font-medium">{s.ideasIntro ?? "Pages you may want"}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {suggestions.slice(0, 24).map((p) => <Button key={p.name} variant="outline" className="h-auto min-h-11 whitespace-normal bg-card px-3 py-2 text-left" onClick={() => use(p)}><Plus className="h-4 w-4 flex-none" aria-hidden /> {p.name}</Button>)}
           </div>

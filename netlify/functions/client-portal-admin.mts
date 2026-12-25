@@ -22,7 +22,7 @@ function show(r: ClientRecord, f: Field, v: Answer | undefined): string {
 }
 
 function answers(r: ClientRecord): string {
-  return TABS.map((t) => {
+  return TABS.filter((t) => !t.start).map((t) => {
     const body = t.sections.filter((s) => sectionStarted(s, r.data)).map((s) => {
       const lines = (from: Record<string, unknown>, skip = "") => s.fields.filter((f) => f.key !== skip && answerText(from[f.key] as Answer)).map((f) => `<p><span class="small">${esc(f.label)}</span><br>${show(r, f, from[f.key] as Answer)}</p>`).join("");
       if (!s.list) return `<h3>${esc(s.title)}</h3>${lines(r.data.fields)}`;

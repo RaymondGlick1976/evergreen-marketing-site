@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { answerText, cleanData, FILE_PART_BYTES, MAX_FILE_BYTES, MAX_ITEMS, suggestedPages, TABS, unusedIdeas, type Field } from "../../lib/portal-fields.ts";
+import { answerText, cleanData, FILE_PART_BYTES, MAX_FILE_BYTES, MAX_ITEMS, progress, suggestedPages, TABS, unusedIdeas, type Field } from "../../lib/portal-fields.ts";
 import { canName, cropBox, fileName, fitWithin, renamed } from "../../lib/image-tools.ts";
 import { handle as admin } from "../functions/client-portal-admin.mts";
 import { handle as filesApi, sniff } from "../functions/client-portal-file.mts";
@@ -80,7 +80,7 @@ test("finishing sends one message, not one per click", async () => {
   let { version, data } = await (await call(store, key)).json();
   for (const min of [0, 1, 30]) ({ version } = await (await call(store, key, { data, version, finish: true }, at(min))).json());
   assert.equal(sent.length, 2);
-  assert.match(sent[0].get("message")!, /^Smith Roofing finished/);
+  assert.match(sent[0].get("message")!, /^Smith Roofing sent/);
 });
 test("only known questions are kept, at the lengths shown", () => {
   const d = cleanData({
@@ -98,7 +98,8 @@ test("only known questions are kept, at the lengths shown", () => {
 });
 test("question names don't clash, and choices have options", () => {
   const all = TABS.flatMap((t) => t.sections);
-  const keys = all.flatMap((s) => (s.list ? [] : s.fields.map((f) => f.key)));
+  // "Start here" repeats questions from other tabs on purpose
+  const keys = TABS.filter((t) => !t.start).flatMap((t) => t.sections).flatMap((s) => (s.list ? [] : s.fields.map((f) => f.key)));
   assert.equal(new Set(keys).size, keys.length);
   assert.equal(new Set(all.map((s) => s.id)).size, all.length);
   for (const s of all) for (const f of s.fields) if (f.kind === "choice" || f.kind === "checks") assert.ok(f.options?.length, f.key);
@@ -215,4 +216,25 @@ test("a short description becomes the file name", () => {
   const sizes = [{ name: "Square post", width: 1080, height: 1080 }];
   assert.equal(renamed("img-1-square-post-1080x1080.jpg", "white kitchen", sizes), "white-kitchen-square-post-1080x1080.jpg");
   assert.deepEqual(["door", "oak door", "one two three four five", "one two three four five six", "oak - ", ""].map(canName), [false, true, true, false, false, false]);
+});
+test("Start here repeats real questions and counts each one", () => {
+  const start = TABS.find((t) => t.start)!, rest = TABS.filter((t) => !t.start).flatMap((t) => t.sections);
+  for (const s of start.sections) for (const f of s.fields) {
+    const same = rest.filter((o) => o.list === s.list).flatMap((o) => o.fields).find((g) => g.key === f.key);
+    assert.deepEqual({ ...f, label: "" }, { ...same, label: "" }, f.key);
+  }
+  assert.equal(progress(start, cleanData({})), "0 of 16 answered");
+  assert.equal(progress(start, cleanData({ fields: { businessName: "Smith" }, lists: { services: [{ id: "a", name: "Roofs" }], towns: [{ id: "a" }] } })), "2 of 16 answered");
+});
+test("spreadsheets are allowed by name and contents, and always download", async () => {
+  const b = (s: string) => Uint8Array.from(Buffer.from(s, "latin1")).buffer;
+  assert.equal(sniff(b("name,phone"), "customers.CSV"), "text/csv");
+  assert.equal(sniff(b("<html>"), "page.html"), null);
+  assert.equal(sniff(b("a\0b"), "x.csv"), null);
+  assert.match(sniff(b("PK\x03\x04rest"), "list.xlsx")!, /spreadsheetml/);
+  assert.equal(sniff(b("PK\x03\x04rest"), "app.zip"), null);
+  const { store, key } = await setup();
+  const id = "c".repeat(32), headers = { "x-portal-key": key };
+  assert.equal((await filesApi(new Request(`${SITE}/client-portal-file/?id=${id}&part=0&size=10&name=c.csv`, { method: "PUT", headers, body: "name,phone" }), store, files)).status, 200);
+  assert.match((await filesApi(new Request(`${SITE}/client-portal-file/?id=${id}`, { headers }), store, files)).headers.get("content-disposition")!, /^attachment/);
 });

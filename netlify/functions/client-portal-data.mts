@@ -13,7 +13,7 @@ async function notify(r: ClientRecord, origin: string, isProduction: boolean) {
   try {
     const res = await fetch(`${origin}/`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({
       "form-name": "contact", name: f("contactName") || r.name, phone: f("contactPhone") || f("phone"), email: f("contactEmail") || f("email"), town: f("city"),
-      message: `${isProduction ? "" : "TEST. "}${r.name} finished their client information. See ${origin}/client-portal-admin/`,
+      message: `${isProduction ? "" : "TEST. "}${r.name} sent their client information. See ${origin}/client-portal-admin/`,
     }) });
     if (!res.ok) console.error("[client-portal] form", res.status);
   } catch (e) { console.error("[client-portal] notify", (e as Error).message); }

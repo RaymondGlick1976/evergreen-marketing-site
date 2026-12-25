@@ -89,7 +89,7 @@ export async function sendFile(files: FileStore, client: string, file: string, n
   });
   return new Response(body, { headers: {
     "Content-Type": meta.type, "Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex",
-    "Content-Disposition": `${meta.type === "application/pdf" ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent((name || meta.name).slice(0, 200).toWellFormed()).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`,
+    "Content-Disposition": `${/^(image|video)\//.test(meta.type) ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent((name || meta.name).slice(0, 200).toWellFormed()).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`,
   } });
 }
 

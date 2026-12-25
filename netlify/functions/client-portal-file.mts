@@ -6,8 +6,8 @@ import { fileStore, findByKey, portalStore, sendFile, type FileStore, type Porta
 export const MAX_CLIENT_FILES = 600;
 const json = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
 
-/** What the file really is, from its first bytes. Its name and claimed type can be wrong. */
-export function sniff(bytes: ArrayBuffer): string | null {
+/** What the file really is, from its first bytes. Its name only matters for spreadsheets, which have no mark of their own. */
+export function sniff(bytes: ArrayBuffer, name = ""): string | null {
   const s = Buffer.from(bytes.slice(0, 12)).toString("latin1");
   if (s.startsWith("\xff\xd8\xff")) return "image/jpeg";
   if (s.startsWith("\x89PNG\r\n\x1a\n")) return "image/png";
@@ -15,6 +15,8 @@ export function sniff(bytes: ArrayBuffer): string | null {
   if (s.startsWith("RIFF") && s.slice(8) === "WEBP") return "image/webp";
   if (s.startsWith("%PDF-")) return "application/pdf";
   if (s.slice(4, 8) === "ftyp") return s.slice(8) === "qt  " ? "video/quicktime" : /^(isom|iso\d|mp4\d|avc1|M4V |dash|MSNV)/.test(s.slice(8)) ? "video/mp4" : null;
+  if (/\.xlsx$/i.test(name) && s.startsWith("PK\x03\x04")) return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  if (/\.csv$/i.test(name) && !new Uint8Array(bytes).includes(0)) return "text/csv";
   return null;
 }
 
@@ -30,6 +32,7 @@ export async function handle(req: Request, store: PortalStore, files: FileStore)
 
     const part = Number(q.get("part")), size = Number(q.get("size"));
     if (!Number.isInteger(size) || size < 1 || size > MAX_FILE_BYTES) return json({ error: "size" }, 413);
+    const named = (q.get("name") ?? "").replace(/[\u0000-\u001f\u007f/\\]/g, " ").trim();
     const parts = Math.ceil(size / FILE_PART_BYTES);
     if (!Number.isInteger(part) || part < 0 || part >= parts) return json({ error: "part" }, 400);
     if (await files.meta(client, id)) return json({ error: "exists" }, 409);
@@ -37,7 +40,7 @@ export async function handle(req: Request, store: PortalStore, files: FileStore)
     if (bytes.byteLength !== (part === parts - 1 ? size - part * FILE_PART_BYTES : FILE_PART_BYTES)) return json({ error: "part" }, 400);
 
     if (part === 0) {
-      if (!sniff(bytes)) return json({ error: "type" }, 415);
+      if (!sniff(bytes, named)) return json({ error: "type" }, 415);
       if ((await files.count(client)) >= MAX_CLIENT_FILES) return json({ error: "full" }, 409);
     }
     await files.putPart(client, id, part, bytes);
@@ -46,9 +49,9 @@ export async function handle(req: Request, store: PortalStore, files: FileStore)
     // The last piece: check the rest are there before calling it a file.
     const first = part === 0 ? bytes : await files.part(client, id, 0);
     for (let n = 1; n < part; n++) if (!(await files.part(client, id, n))) return json({ error: "part" }, 400);
-    const type = first && sniff(first);
+    const type = first && sniff(first, named);
     if (!type) return json({ error: "part" }, 400);
-    const name = (q.get("name") ?? "").replace(/[\u0000-\u001f\u007f/\\]/g, " ").trim().slice(0, 200) || `Upload.${FILE_TYPES[type].toLowerCase()}`;
+    const name = named.slice(0, 200) || `Upload.${FILE_TYPES[type].toLowerCase()}`;
     await files.finish(client, id, { name, type, size, parts });
     return json({ file: { id, name, type, size } });
   } catch (e) {

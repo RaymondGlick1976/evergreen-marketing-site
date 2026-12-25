@@ -35,11 +35,12 @@ export type ListSection = Heading & {
   suggestPages?: boolean;
   /** Sample answers for the naming field, offered as buttons until they are used. */
   ideas?: string[];
+  ideasIntro?: string;
 };
 export type Section = FieldSection | ListSection;
-export type Tab = { id: string; label: string; intro: string; sections: Section[] };
+export type Tab = { id: string; label: string; intro: string; sections: Section[]; /** Repeats questions from the other tabs, so progress counts questions and the admin page skips it. */ start?: boolean };
 
-export type ListKey = "services" | "towns" | "branches" | "reasons" | "steps" | "team" | "reviews" | "projects" | "faqs" | "competitors" | "otherSocial" | "facebookAds" | "googleAds" | "sitelinks" | "pages";
+export type ListKey = "services" | "towns" | "branches" | "reasons" | "steps" | "team" | "reviews" | "projects" | "faqs" | "competitors" | "otherSocial" | "facebookAds" | "googleAds" | "sitelinks" | "pages" | "videos" | "blogTopics" | "leadQuestions" | "appointmentTypes" | "paymentSteps" | "stages" | "crmUsers";
 export type DayHours = { status: "" | "open" | "closed" | "24h"; open: string; close: string };
 /** An uploaded file. The file itself is served by /client-portal-file/. */
 export type FileRef = { id: string; name: string; type: string; size: number; /** What the picture shows. */ note?: string };
@@ -55,7 +56,7 @@ export const MAX_FILES = 20;
 export const MAX_FILE_BYTES = 15_000_000;
 /** Uploads are sent in pieces this size, under the host's request limit. */
 export const FILE_PART_BYTES = 4_000_000;
-export const FILE_TYPES: Record<string, string> = { "image/jpeg": "JPG", "image/png": "PNG", "image/gif": "GIF", "image/webp": "WebP", "application/pdf": "PDF", "video/mp4": "MP4", "video/quicktime": "MOV" };
+export const FILE_TYPES: Record<string, string> = { "image/jpeg": "JPG", "image/png": "PNG", "image/gif": "GIF", "image/webp": "WebP", "application/pdf": "PDF", "video/mp4": "MP4", "video/quicktime": "MOV", "text/csv": "CSV", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "XLSX" };
 export const FILE_ID = /^[0-9a-f]{32}$/;
 export const emptyData = (): PortalData => ({ fields: {}, lists: {} });
 
@@ -72,12 +73,18 @@ const sized = (...sizes: [string, number, number][]): ImageRule => ({ format: "j
 
 const ACCESS = ["Yes, you have access", "Not yet", "I don't know how", "I don't have this account"];
 const serviceName = text("name", "Service name", { placeholder: "Kitchen cabinet refacing" });
+const reasonName = text("name", "Reason", { placeholder: "One crew from start to finish" });
+const REASON_INTRO = "Ideas. Click any that are true for you, then add your own details.";
+const REASON_IDEAS = [
+  "Family owned and local", "Years of experience", "Licensed and insured", "Upfront, written prices", "One crew from start to finish",
+  "We show up when we say we will", "We clean up every day", "Work backed by a warranty", "Free estimates", "The owner is on every job", "Top reviews from neighbors", "Fast turnaround",
+];
 const townName = text("name", "Town or area", { placeholder: "Springfield, MA" });
 
 const GOOGLE: Tab = {
   id: "google",
   label: "Google Business Profile",
-  intro: "Start here. Your name, address, phone, services and towns are used everywhere else, so you only type them once.",
+  intro: "Your name, address, phone, services and towns are used everywhere else, so you only type them once.",
   sections: [
     {
       id: "basics", title: "Business basics", intro: "Write your name, address and phone exactly as they should appear everywhere online.",
@@ -203,7 +210,10 @@ const WEBSITE: Tab = {
         text("headline", "Headline idea"),
         long("mustSay", "What must it say?", { help: "One point per line." }),
         files("photos", "Photos for this page", { image: WEB_IMAGE, help: "Say what each one shows. We turn them into WebP so the page loads fast." }),
+        url("video", "Video for this page", { placeholder: "https://www.youtube.com/" }),
         text("button", "What should visitors do on this page?", { placeholder: "Ask for a quote" }),
+        choice("form", "Which form goes on this page?", ["Ask for a quote", "Book an appointment", "Short contact form", "No form, just call", "You decide"]),
+        text("afterForm", "What should happen after they send it?", { placeholder: "Thank them and say when we'll call" }),
         text("search", "What would someone type into Google to find this page?"),
       ],
     },
@@ -230,12 +240,9 @@ const WEBSITE: Tab = {
     {
       id: "reasons", title: "Why people choose you", intro: "Three to six reasons. Real numbers help, such as years in business or jobs finished.",
       list: "reasons", item: "reason", nameKey: "name",
-      ideas: [
-        "Family owned and local", "Years of experience", "Licensed and insured", "Upfront, written prices", "One crew from start to finish",
-        "We show up when we say we will", "We clean up every day", "Work backed by a warranty", "Free estimates", "The owner is on every job", "Top reviews from neighbors", "Fast turnaround",
-      ],
+      ideas: REASON_IDEAS, ideasIntro: REASON_INTRO,
       fields: [
-        text("name", "Reason", { placeholder: "One crew from start to finish" }),
+        reasonName,
         long("detail", "Tell us more", { help: "Back it up with a fact: a number, a promise, or how you do it.", placeholder: "Example: The same two people measure, build and install your job. We've worked this way since 2009, and you always have one number to call." }),
       ],
     },
@@ -256,7 +263,9 @@ const WEBSITE: Tab = {
         long("priceNotes", "What makes the price go up or down?"),
         text("warranty", "Warranty on this service"),
         long("questions", "Questions customers ask about it"),
-        url("photos", "Link to photos of this service"),
+        files("pictures", "Photos of this service", { image: WEB_IMAGE, help: "Describe each one in 2 to 5 words." }),
+        url("photos", "Link to more photos"),
+        url("video", "Video of this service"),
       ],
     },
     {
@@ -289,9 +298,28 @@ const WEBSITE: Tab = {
       ],
     },
     {
+      id: "proof", title: "Numbers that build trust", intro: "Only numbers you can back up.",
+      fields: [
+        text("jobsDone", "About how many jobs have you finished?", { placeholder: "400 kitchens" }),
+        text("googleRating", "Google rating", { placeholder: "4.9" }),
+        text("reviewCount", "How many Google reviews?", { placeholder: "87" }),
+        text("repeatWork", "How much work is repeat or referral?", { placeholder: "About half" }),
+        long("otherProof", "Other facts worth sharing"),
+      ],
+    },
+    {
+      id: "financing", title: "Financing",
+      fields: [
+        choice("financing", "Do you offer financing?", ["Yes", "No", "I'd like to"]),
+        text("financingCompany", "Who is it through?"),
+        long("financingDetails", "Terms you're allowed to advertise", { help: "Copy these from the lender. Ads for credit have strict rules." }),
+        url("financingLink", "Link to apply"),
+      ],
+    },
+    {
       id: "team", title: "Your team", intro: "Only people who are happy to be on the website.",
       list: "team", item: "person", nameKey: "name",
-      fields: [text("name", "Name"), text("role", "Role"), long("bio", "A few words about them")],
+      fields: [text("name", "Name"), text("role", "Role"), long("bio", "A few words about them"), files("photo", "Photo", { image: WEB_IMAGE, maxFiles: 3 })],
     },
     {
       id: "reviews", title: "Customer reviews", intro: "Real reviews only, word for word.",
@@ -312,7 +340,10 @@ const WEBSITE: Tab = {
         text("town", "Town"),
         text("service", "Service"),
         long("detail", "What was the problem, and what did you do?"),
-        url("photos", "Link to photos"),
+        files("before", "Before photos", { image: WEB_IMAGE }),
+        files("after", "After photos", { image: WEB_IMAGE, help: "Taken from the same spot as the before photo, if you can." }),
+        url("photos", "Link to more photos"),
+        long("customerWords", "What did the customer say?"),
       ],
     },
     {
@@ -321,18 +352,16 @@ const WEBSITE: Tab = {
       fields: [text("name", "Question", { placeholder: "Do you charge for estimates?" }), long("answer", "Your answer")],
     },
     {
-      id: "booking", title: "Leads, quotes and booking", intro: "Your CRM uses these too.",
-      fields: [
-        { key: "leadEmail", label: "Send new leads to this email", kind: "email" },
-        { key: "leadPhone", label: "Text new leads to this number", kind: "tel" },
-        text("replyTime", "How fast do you usually reply?", { placeholder: "Same day" }),
-        choice("estimates", "How do you give prices?", ["Free visit", "Paid visit", "Over the phone", "From photos", "Set prices"]),
-        text("minimumJob", "Smallest job you take"),
-        text("averageJob", "Average job size"),
-        long("quoteQuestions", "What do you need to know before you can quote?"),
-        text("deposit", "Deposit and payment terms"),
-        text("crm", "What do you use to track customers now?", { placeholder: "Paper, spreadsheet, a CRM" }),
-      ],
+      id: "videos", title: "Videos", intro: "Links to videos about your work, on YouTube, Facebook or anywhere else.",
+      list: "videos", item: "video", nameKey: "name",
+      fields: [text("name", "What does it show?", { placeholder: "Refacing a kitchen in two days" }), url("link", "Link"), text("page", "Which page should it go on?")],
+    },
+    {
+      id: "blog-topics", title: "Blog topics", intro: "Questions customers ask you make the best posts.",
+      list: "blogTopics", item: "topic", nameKey: "name",
+      ideas: ["What does it cost?", "How long does it take?", "Should I repair or replace it?", "Mistakes to avoid", "How to choose a contractor", "How to get ready for the job", "How to take care of it", "Best time of year to do it"],
+      ideasIntro: "Ideas. Click any you like, then make them about your work.",
+      fields: [text("name", "Topic", { placeholder: "What does it cost to reface a kitchen?" }), long("detail", "What would you tell a customer?")],
     },
     {
       id: "look", title: "Look and feel", intro: "Your logo and photos go on the Images tab.",
@@ -544,7 +573,166 @@ const IMAGES: Tab = {
   ],
 };
 
-export const TABS: Tab[] = [GOOGLE, WEBSITE, IMAGES, SOCIAL, FACEBOOK_ADS, GOOGLE_ADS];
+const CRM: Tab = {
+  id: "crm",
+  label: "CRM",
+  intro: "How you handle leads, visits, quotes and invoices. We use this to set up your CRM. Your name, address, logo, hours and services come from the other tabs.",
+  sections: [
+    {
+      id: "crm-now", title: "Your CRM",
+      fields: [
+        choice("crmChoice", "Which CRM will you use?", ["Ledgerline CRM", "The one I have now", "Not sure yet"]),
+        text("crm", "What do you use to track customers now?", { placeholder: "Paper, spreadsheet, a CRM" }),
+        choice("timeZone", "Your time zone", ["Eastern", "Central", "Mountain", "Arizona", "Pacific", "Alaska", "Hawaii"]),
+        text("bookkeeping", "Bookkeeping software", { placeholder: "QuickBooks, or none" }),
+      ],
+    },
+    {
+      id: "crm-leads", title: "New leads",
+      fields: [
+        { key: "leadEmail", label: "Send new leads to this email", kind: "email" },
+        text("replyTime", "How fast do you usually reply?", { placeholder: "Same day" }),
+        choice("leadPhotos", "Should people send photos with a request?", ["Yes, they have to", "They can if they want", "No"]),
+        checks("leadSources", "How do customers find you?", ["Referral", "Google", "Facebook", "Instagram", "Repeat customer", "Yard sign", "Home show", "Nextdoor", "Angi", "Thumbtack", "Website"], { help: "These become the choices under \"How did you hear about us?\"" }),
+        text("leadSourcesOther", "Anywhere else?"),
+        long("leadThanks", "What should people see after they send a request?", { placeholder: "Example: Thanks! We'll call you by the end of the next business day to set up a visit." }),
+      ],
+    },
+    {
+      id: "lead-questions", title: "Questions on your request form", intro: "Name, phone, email and address are already on it. Fewer questions get you more requests, so keep it to about five.",
+      list: "leadQuestions", item: "question", nameKey: "name",
+      ideas: ["What do you need done?", "When would you like it done?", "Do you own the home?", "How big is the job?", "What is your budget?", "How old is the home?"],
+      ideasIntro: "Ideas. Click any you'd like to ask.",
+      fields: [
+        text("name", "Question", { placeholder: "What do you need done?" }),
+        choice("answerType", "How do they answer?", ["A short answer", "A long answer", "Pick one from a list", "Tick a box"]),
+        long("choices", "Choices, if they pick from a list", { help: "One per line." }),
+        choice("required", "Do they have to answer?", ["Yes", "No"]),
+      ],
+    },
+    {
+      id: "appointment-types", title: "Appointments", intro: "One box for each kind of visit or call.",
+      list: "appointmentTypes", item: "appointment type", nameKey: "name",
+      ideas: ["On-site estimate", "Site visit", "Phone call", "Shop visit", "Project start"],
+      ideasIntro: "Ideas. Click any you use, then fill in the details.",
+      fields: [
+        text("name", "Appointment", { placeholder: "On-site estimate" }),
+        choice("length", "How long is it?", ["15 minutes", "30 minutes", "45 minutes", "1 hour", "1 and a half hours", "2 hours", "3 hours", "Half a day", "All day"]),
+        choice("online", "Can customers book it online?", ["Yes", "No, we set it up"]),
+        choice("gap", "Time you need between them", ["None", "15 minutes", "30 minutes", "1 hour", "2 hours"], { help: "For driving and cleaning up." }),
+        text("perDay", "Most in one day", { placeholder: "3" }),
+        text("who", "Who goes?"),
+        checks("days", "Which days?", DAYS),
+        text("times", "What times?", { placeholder: "8 AM to 3 PM" }),
+      ],
+    },
+    {
+      id: "crm-calendar", title: "Calendar and reminders",
+      fields: [
+        choice("calendar", "Which calendar do you use?", ["Google Calendar", "Outlook", "Apple Calendar", "Paper", "None"]),
+        text("calendarOwner", "Whose calendar should visits go on?"),
+        choice("leadTime", "How much notice do you need?", ["1 hour", "2 hours", "4 hours", "8 hours", "12 hours", "24 hours", "48 hours", "72 hours"]),
+        text("bookAhead", "How far ahead can people book?", { placeholder: "60 days" }),
+        choice("reminder", "When should customers get a reminder email?", ["1 hour before", "4 hours before", "24 hours before", "48 hours before", "No reminder"]),
+        long("daysOff", "Days you're closed or away", { help: "Holidays, vacations and days you never book." }),
+      ],
+    },
+    {
+      id: "crm-quotes", title: "Quotes",
+      fields: [
+        choice("estimates", "How do you give prices?", ["Free visit", "Paid visit", "Over the phone", "From photos", "Set prices"]),
+        text("quoteDays", "How many days is a quote good for?", { placeholder: "30" }),
+        checks("pricedBy", "How do you price the work?", ["Each item", "Square foot", "Linear foot", "By the hour", "One price for the job", "Percentage"]),
+        files("priceList", "Price list", { help: "A spreadsheet, PDF or photo of what you charge. Leave out what things cost you if you'd rather not share it." }),
+        text("taxRate", "Sales tax rate", { placeholder: "6.25%", help: "Your accountant can tell you the rate and what to charge it on." }),
+        text("taxed", "What do you charge sales tax on?", { placeholder: "Materials only" }),
+        text("minimumJob", "Smallest job you take"),
+        text("averageJob", "Average job size"),
+        long("quoteQuestions", "What do you need to know before you can quote?"),
+        long("quoteTerms", "Terms on your quotes", { help: "Paste what you use now." }),
+      ],
+    },
+    {
+      id: "payment-steps", title: "When customers pay", intro: "One box for each payment on a normal job.",
+      list: "paymentSteps", item: "payment", nameKey: "name",
+      ideas: ["Deposit", "When materials arrive", "Halfway", "Final payment"],
+      ideasIntro: "Ideas. Click any you use, then add the amount.",
+      fields: [
+        text("name", "Payment", { placeholder: "Deposit" }),
+        text("amount", "How much?", { placeholder: "50% or $500" }),
+        text("due", "When is it due?", { placeholder: "When they sign" }),
+      ],
+    },
+    {
+      id: "crm-invoices", title: "Invoices and payments", intro: "Please don't type bank or card numbers here. You enter those with the payment company, not with us.",
+      fields: [
+        text("invoiceDays", "How many days do customers have to pay?", { placeholder: "30" }),
+        text("lateFee", "Late fee, if you charge one", { help: "It has to be in your terms, and states set limits." }),
+        choice("cardPayments", "Do you want to take cards online?", ["Yes", "No", "Tell me more"]),
+        choice("stripe", "Do you have a Stripe account?", ["Yes", "No, I'll set it up", "No, I'd like help", "I use something else"], { help: "Stripe takes the card payment and sends the money to your bank." }),
+        text("nextQuote", "Next quote number", { placeholder: "1001" }),
+        text("nextInvoice", "Next invoice number", { placeholder: "1001" }),
+        long("invoiceTerms", "Terms on your invoices"),
+      ],
+    },
+    {
+      id: "job-stages", title: "Steps of a job", intro: "What a job moves through, from new lead to finished. Put them in order.",
+      list: "stages", item: "step", nameKey: "name",
+      ideas: ["New lead", "Estimate scheduled", "Quote sent", "Quote accepted", "Materials ordered", "In progress", "Completed", "Lost or on hold"],
+      ideasIntro: "Ideas. Click any you use, in order.",
+      fields: [text("name", "Step", { placeholder: "Quote sent" }), text("detail", "What has to happen before it moves on?")],
+    },
+    {
+      id: "crm-users", title: "People who need a login", intro: "Please don't type passwords, PINs or pay rates here. Each person sets up their own login.",
+      list: "crmUsers", item: "person", nameKey: "name",
+      fields: [
+        text("name", "Name"),
+        { key: "email", label: "Email", kind: "email" },
+        choice("access", "What should they see?", ["Everything", "Quotes, invoices and customers", "Customers and quotes, no invoices", "Jobs only"]),
+      ],
+    },
+    {
+      id: "crm-emails", title: "Emails to customers",
+      fields: [
+        text("emailSender", "Name on your emails", { placeholder: "Dana at Smith Roofing" }),
+        checks("emailTopics", "Which emails would you like sent for you?", ["Thanks for your request", "Follow-up after a quote", "Quote accepted, what happens next", "Job finished, thank you", "Please leave us a review"]),
+        text("quoteFollowUp", "When should we follow up on a quote?", { placeholder: "After 3 days, then after 10" }),
+        long("emailSignoff", "How do you sign off?", { placeholder: "Example: Thanks, Dana" }),
+      ],
+    },
+    {
+      id: "crm-moving", title: "Moving your records in", intro: "Only send lists you're allowed to share. Leave out card numbers and Social Security numbers.",
+      fields: [
+        text("customerCount", "About how many customers do you have?"),
+        choice("customerSource", "Where is your customer list?", ["Another CRM", "A spreadsheet", "QuickBooks", "My phone", "Paper", "I don't have one"]),
+        files("customerList", "Customer list", { help: "A spreadsheet saved as CSV or Excel (.xlsx) works best." }),
+        files("openWork", "Open quotes and unpaid invoices", { help: "PDFs, photos or a spreadsheet." }),
+        long("movingNotes", "Anything we should know about your records?"),
+      ],
+    },
+  ],
+};
+
+/** The questions we can't begin without, picked from the other tabs. An answer here fills in there too. */
+const pick = (from: Tab, ...keys: string[]) => keys.map((key) => from.sections.flatMap((s) => (s.list ? [] : s.fields)).find((f) => f.key === key)!);
+const START: Tab = {
+  id: "start",
+  label: "Start here",
+  intro: "Answer these first. They're enough for us to begin, and each answer fills in the other tabs for you.",
+  start: true,
+  sections: [
+    { id: "start-business", title: "Your business", fields: [...pick(GOOGLE, "businessName", "phone"), { ...pick(GOOGLE, "contactName")[0], label: "Your name" }, { ...pick(GOOGLE, "contactEmail")[0], label: "Your email" }, ...pick(GOOGLE, "serviceType", "city")] },
+    { id: "start-hours", title: "Hours", fields: pick(GOOGLE, "hours") },
+    { id: "start-services", title: "Services", intro: "Just the names for now.", list: "services", item: "service", nameKey: "name", fields: [serviceName] },
+    { id: "start-towns", title: "Towns you serve", intro: "Put the ones that matter most first.", list: "towns", item: "town", nameKey: "name", fields: [townName] },
+    { id: "start-customers", title: "Why people call you", fields: [...pick(WEBSITE, "oneSentence"), { ...pick(WEBSITE, "mainAction")[0], label: "What should customers do first?" }] },
+    { id: "start-reasons", title: "Why people choose you", list: "reasons", item: "reason", nameKey: "name", ideas: REASON_IDEAS, ideasIntro: REASON_INTRO, fields: [reasonName] },
+    { id: "start-accounts", title: "What you have now", fields: [...pick(GOOGLE, "profileStatus"), { ...pick(WEBSITE, "siteStatus")[0], label: "Do you have a website?" }] },
+    { id: "start-pictures", title: "Logo and photos", fields: [...pick(IMAGES, "logoFiles"), { ...pick(IMAGES, "websiteImages")[0], label: "A few photos of your work" }] },
+  ],
+};
+
+export const TABS: Tab[] = [START, GOOGLE, WEBSITE, IMAGES, SOCIAL, FACEBOOK_ADS, GOOGLE_ADS, CRM];
 
 const sections = TABS.flatMap((t) => t.sections);
 const FIELDS = new Map(sections.flatMap((s) => (s.list ? [] : s.fields)).map((f) => [f.key, f]));
@@ -649,6 +837,13 @@ export const unusedIdeas = (s: ListSection, items: Item[]): { name: string }[] =
   const used = new Set(items.map((i) => answerText(i[s.nameKey]).toLowerCase()));
   return (s.ideas ?? []).filter((name) => !used.has(name.toLowerCase())).map((name) => ({ name }));
 };
+
+/** How far along a tab is, as shown under its name. */
+export function progress(t: Tab, d: PortalData): string {
+  if (!t.start) return `${t.sections.filter((s) => sectionStarted(s, d)).length} of ${t.sections.length} started`;
+  const questions = t.sections.flatMap((s) => (s.list ? [sectionStarted(s, d)] : s.fields.map((f) => !!answerText(d.fields[f.key]))));
+  return `${questions.filter(Boolean).length} of ${questions.length} answered`;
+}
 
 /** Whether anything in this section has been answered. A shared list's names count only where nothing else would. */
 export function sectionStarted(s: Section, d: PortalData): boolean {

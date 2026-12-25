@@ -104,7 +104,7 @@ export function FilesInput({ field, value, onChange }: { field: Field; value: Fi
       )}
       {sizing[0] && rule && <SizePicker key={`${sizing[0].file.name}-${sizing.length}`} waiting={sizing[0]} left={sizing.length} rule={rule} disabled={!!working} onSave={(sizes, focus) => makeSizes(sizing[0], sizes, focus)} onSkip={() => { sizing[0].image.close(); setSizing((all) => all.slice(1)); }} />}
       <div className="mt-2 flex flex-wrap items-center gap-3 rounded-md border border-dashed border-input p-4">
-        <input ref={input} type="file" multiple hidden accept={rule ? "image/*" : Object.keys(FILE_TYPES).join(",")} onChange={(e) => { const picked = [...(e.target.files ?? [])]; e.target.value = ""; if (picked.length) add(picked); }} />
+        <input ref={input} type="file" multiple hidden accept={rule ? "image/*" : [...Object.keys(FILE_TYPES), ".csv", ".xlsx"].join(",")} onChange={(e) => { const picked = [...(e.target.files ?? [])]; e.target.value = ""; if (picked.length) add(picked); }} />
         <Button variant="outline" size="sm" className="h-11" aria-describedby={`${id}-label`} disabled={!!working || value.length >= most} onClick={() => input.current?.click()}><Upload className="h-4 w-4" aria-hidden /> {rule ? "Choose pictures" : "Choose files"}</Button>
         <span className="min-w-0 flex-1 break-words text-sm text-muted-foreground" role="status">{working ? <span className="flex items-center gap-2"><LoaderCircle className="h-4 w-4 flex-none animate-spin" aria-hidden /><span className="min-w-0 break-words">{working}</span></span> : rule ? "or drop them here." : `or drop them here. Up to ${MAX_FILE_BYTES / 1_000_000} MB each.`}</span>
       </div>
