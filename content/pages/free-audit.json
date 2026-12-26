@@ -1,0 +1,207 @@
+{
+  "root": {
+    "props": {
+      "title": "Free Website and Google Profile Audit | Evergreen Leads Machine",
+      "description": "Find out what is holding your business back on Google. Get a free audit of your website and Google Business Profile, with a score and a ranked list of fixes.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "yes",
+      "localBusinessSchema": "no"
+    }
+  },
+  "content": [
+    {
+      "type": "AuditHero",
+      "props": {
+        "id": "AuditHero-1",
+        "headline": "Get More Customers From Google",
+        "subheadline": "Find out what is holding your business back with a free audit of your website and Google Business Profile.",
+        "bullets": [
+          {
+            "text": "A score out of 100"
+          },
+          {
+            "text": "How you compare with nearby businesses on Google Maps"
+          },
+          {
+            "text": "A ranked list of what to fix first"
+          },
+          {
+            "text": "No passwords or logins needed"
+          }
+        ],
+        "formHeading": "Get your free audit",
+        "submitLabel": "Get my free audit",
+        "consentLabel": "Also send me tips and offers from Evergreen Leads Machine. Unsubscribe anytime.",
+        "privacyNote": "One free audit per business.",
+        "successUrl": "/free-audit-thank-you/"
+      }
+    },
+    {
+      "type": "CheckLists",
+      "props": {
+        "id": "CheckLists-2",
+        "heading": "What we check",
+        "intro": "We look at your business the way a customer finds it: your website, your Google profile and who shows up next to you.",
+        "background": "white",
+        "groups": [
+          {
+            "title": "Your website",
+            "icon": "home",
+            "items": "Phone number and call links\nCall button on phones\nContact form loads and is easy to use\nTitles, headings and descriptions\nBusiness details Google can read\nTown and service pages\nSpeed on a phone\nReviews shown on your site"
+          },
+          {
+            "title": "Your Google profile",
+            "icon": "star",
+            "items": "Name, phone and service area\nHours and holiday hours\nCategories and description\nWebsite link works\nPhotos\nReviews and replies\nPosts\nDetails match on other directories"
+          },
+          {
+            "title": "Your competition",
+            "icon": "ruler",
+            "items": "Your place on Google Maps\nYour place in Google Search\nRatings and review counts nearby"
+          }
+        ],
+        "note": "We only use what anyone can see online. If something can't be checked, your audit says so. We don't guess."
+      }
+    },
+    {
+      "type": "SampleReport",
+      "props": {
+        "id": "SampleReport-3",
+        "heading": "See a sample audit",
+        "intro": "This is what arrives in your inbox: a score, the main findings in plain language, and what to fix first.",
+        "background": "cream",
+        "pages": [
+          {
+            "image": "/images/sample-audit-score.webp",
+            "alt": "First page of a sample audit with an overall score of 50 out of 100, scores for each area and the main findings",
+            "caption": "Your score and main findings"
+          },
+          {
+            "image": "/images/sample-audit-fixes.webp",
+            "alt": "Second page of a sample audit listing fixes ranked high and medium, with the effort for each",
+            "caption": "What to fix first"
+          }
+        ],
+        "buttonLabel": "Open the full sample (PDF)",
+        "buttonHref": "/sample-audit.pdf",
+        "note": "A real audit, with the names, places and contact details changed."
+      }
+    },
+    {
+      "type": "ProcessSteps",
+      "props": {
+        "id": "ProcessSteps-4",
+        "heading": "How it works",
+        "intro": "",
+        "layout": "horizontal",
+        "background": "white",
+        "steps": [
+          {
+            "title": "Send the form",
+            "description": "Your business name, your Google profile name and your email.",
+            "duration": ""
+          },
+          {
+            "title": "We run the audit",
+            "description": "We check your website, your Google profile and your nearby competition.",
+            "duration": ""
+          },
+          {
+            "title": "Get your PDF",
+            "description": "Your audit arrives by email, usually within one business day.",
+            "duration": ""
+          },
+          {
+            "title": "Decide what's next",
+            "description": "Fix things yourself, or reply and ask us to help. It's up to you.",
+            "duration": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "FAQ",
+      "props": {
+        "id": "FAQ-5",
+        "heading": "Questions",
+        "intro": "",
+        "background": "cream",
+        "addSchema": "no",
+        "items": [
+          {
+            "question": "Is it really free?",
+            "answer": "Yes. There is no charge and no card needed. Each business can have one free audit."
+          },
+          {
+            "question": "I own more than one business. Can I get an audit for each?",
+            "answer": "Yes. Send the form once for each business. You can use the same email."
+          },
+          {
+            "question": "Do you need my passwords?",
+            "answer": "No. We only look at what the public can see. We don't change anything on your website or Google profile."
+          },
+          {
+            "question": "What if I don't have a website?",
+            "answer": "You can still get an audit of your Google profile. The website part is left out."
+          },
+          {
+            "question": "What can't the audit tell me?",
+            "answer": "How many people viewed your profile, called you or visited your site, and whether your form messages reach you. Only you can see those."
+          },
+          {
+            "question": "Will you put me on an email list?",
+            "answer": "Only if you tick the box. Otherwise we email your audit and answer you if you reply."
+          }
+        ]
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-6",
+        "heading": "See what's holding your business back",
+        "text": "It takes about a minute to ask.",
+        "buttonLabel": "Get my free audit",
+        "buttonHref": "#audit-form",
+        "secondaryLabel": "",
+        "secondaryHref": "",
+        "phone": "",
+        "style": "forest"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-7",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "Links",
+            "links": [
+              {
+                "label": "Privacy",
+                "href": "/privacy/"
+              },
+              {
+                "label": "Home",
+                "href": "/"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

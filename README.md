@@ -50,3 +50,20 @@ Netlify environment variables (scope: Functions):
 - `KIT_GITHUB_TOKEN`: read-only token for `contractor-crm-starter`. Needed once that repo is private.
 
 Run `npm run test:checkout` after any change here.
+
+## Free audit page
+
+`/free-audit/` is the landing page for the Facebook ad. A page whose first block is `AuditHero` gets the ad's colors and no menu.
+
+- `GET /api/audit-listing?q=` finds Google listings to pick from (DataForSEO). If it is unavailable, the form asks for the town and website instead.
+- `POST /api/audit-request` saves the request. Each business gets one free audit; the same email can be used for different businesses. Requests from anywhere but the live site are marked `is_test`.
+- Requests are in `free_audit_requests` in the Local Rank Tracker database (`supabase/migrations`). To allow a business a second audit, set `allow_another` to true on its earlier row.
+
+Netlify settings: `AUDIT_DB_KEY`, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PAGESPEED_API_KEY`, `AUDIT_MAIL_PASSWORD`, `AUDIT_TASK_KEY`. `/api/audit-check` on a deploy preview says which of them work. A changed setting only takes effect after a new deploy.
+
+### Running the audits
+
+- `POST /api/audit-task` is what the hourly task uses, with `AUDIT_TASK_KEY` as a bearer token. It can take the next request, look up that one business, and hand back the PDF. It never sees the requester's email address. A 401 says either that no key arrived or that the two keys differ.
+- Each finished audit is emailed to `review_email` with a link to `/api/audit-approve`. Nothing goes to the business until the Send button there is pressed. `review_email` gets a hidden copy of every audit sent to a business.
+- `free_audit_settings` holds `review_email`, `postal_address` (the email footer) and `auto_send`. Set `auto_send` to `true` to skip the approval step.
+- Previews only handle test requests, and a test audit is only ever sent to `review_email`. The live site only handles real ones.

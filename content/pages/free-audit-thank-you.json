@@ -1,0 +1,64 @@
+{
+  "root": {
+    "props": {
+      "title": "Your Free Audit Is On Its Way | Evergreen Leads Machine",
+      "description": "We have your free audit request.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "yes",
+      "localBusinessSchema": "no"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "Request received",
+        "headline": "Thank you. Your audit is in line.",
+        "subheadline": "We'll email your PDF, usually within one business day. It comes from sales@evergreenleadsmachine.com, so check your spam folder if you don't see it.",
+        "primaryCtaLabel": "See the sample audit",
+        "primaryCtaHref": "/sample-audit.pdf",
+        "secondaryCtaLabel": "Back to home",
+        "secondaryCtaHref": "/",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-2",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "Links",
+            "links": [
+              {
+                "label": "Privacy",
+                "href": "/privacy/"
+              },
+              {
+                "label": "Home",
+                "href": "/"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}
