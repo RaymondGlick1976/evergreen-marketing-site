@@ -58,7 +58,8 @@ test("a test audit never goes to the address on the form, even with auto-send on
 test("auto-send skips the approval step", async () => {
   const s = setup({ auto_send: true });
   await s.finish();
-  assert.deepEqual(s.mails.map((m) => m.to), ["owner@joe.example"]);
+  assert.deepEqual(s.mails.map((m) => [m.to, m.bcc]), [["owner@joe.example", "raymond@review.example"]]);
+  assert.ok(!s.mails[0].html.includes("raymond@"));
 });
 
 test("skipping sends nothing, and a mail failure can be tried again", async () => {

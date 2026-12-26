@@ -4,7 +4,7 @@ import nodemailer from "nodemailer";
 import { getStore } from "@netlify/blobs";
 import { MAILBOX, type AuditRow, type TaskDb } from "./audit.mts";
 
-export type Mail = { to: string; subject: string; text: string; html: string; attachments: { filename: string; content: Buffer; contentType: string }[] };
+export type Mail = { to: string; bcc?: string; subject: string; text: string; html: string; attachments: { filename: string; content: Buffer; contentType: string }[] };
 export type Tools = { send(m: Mail): Promise<void>; loadPdf(path: string): Promise<Buffer | null>; savePdf(path: string, pdf: Buffer): Promise<void> };
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -55,13 +55,15 @@ export function reviewMail(r: AuditRow, problems: string[], pdf: Buffer, link: s
 export function auditMail(r: AuditRow, pdf: Buffer): Mail {
   const to = r.is_test ? r.review_email! : r.email;
   const foot = `Evergreen Leads Machine, ${r.postal_address}. You're getting this because you asked for a free audit at evergreenleadsmachine.com. Reply "stop" and we won't email you again.`;
-  return build(to, `${r.is_test ? "[Test] " : ""}Your free audit for ${r.business_name}`, [
+  const mail = build(to, `${r.is_test ? "[Test] " : ""}Your free audit for ${r.business_name}`, [
     "Hi,",
     `Your free audit for ${r.business_name} is attached.${r.score == null ? "" : ` Your overall score is ${r.score} out of 100.`}`,
     "Start with \"What to do first\". It lists the fixes in order, with the ones that matter most at the top.",
     "If you have a question or would like help with any of it, just reply to this email.",
     "Evergreen Leads Machine",
   ], pdf, r.business_name, `<p style="font-size:12px;color:#4a5a68">${esc(foot)}</p>`, foot);
+  // Raymond gets a hidden copy of everything a business is sent
+  return !r.is_test && r.review_email ? { ...mail, bcc: r.review_email } : mail;
 }
 
 /** Sends a ready audit once. Returns false when it was already sent, skipped or isn't ready. */
