@@ -5,7 +5,7 @@
       "description": "What Evergreen Leads Machine collects, how it is used, and how to have it deleted.",
       "ogImage": "",
       "canonicalUrl": "",
-      "noindex": "yes",
+      "noindex": "no",
       "localBusinessSchema": "no"
     }
   },
