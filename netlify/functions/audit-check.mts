@@ -30,7 +30,7 @@ export default async (_req: Request, context: Context) => {
       return "works";
     }),
   ]);
-  return Response.json({ dataForSeo, pageSpeed, mailbox, database: get("AUDIT_DB_KEY") ? "set" : "not set" }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json({ dataForSeo, pageSpeed, mailbox, database: get("AUDIT_DB_KEY") ? "set" : "not set", taskKey: !get("AUDIT_TASK_KEY") ? "not set" : get("AUDIT_TASK_KEY").length < 20 ? "too short" : "set" }, { headers: { "Cache-Control": "no-store" } });
 };
 
 export const config: Config = { path: "/api/audit-check", method: "GET", rateLimit: { windowLimit: 3, windowSize: 60, aggregateBy: ["domain"] } };
