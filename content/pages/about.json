@@ -1,0 +1,220 @@
+{
+  "root": {
+    "props": {
+      "title": "About Raymond Glick | Evergreen Leads Machine",
+      "description": "Raymond Glick taught himself SEO after his own website fell to almost no traffic. Now he helps small service businesses get their own leads from Google.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "no",
+      "localBusinessSchema": "yes"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "About Raymond Glick",
+        "headline": "I wanted my own leads. First I learned how not to get them.",
+        "subheadline": "I'm Raymond Glick. I'm a contractor, and I started Evergreen Leads Machine because I know what it is like to need more work and have no idea why your website isn't bringing it in.",
+        "primaryCtaLabel": "Get my free audit",
+        "primaryCtaHref": "/free-audit/",
+        "secondaryCtaLabel": "Talk to us",
+        "secondaryCtaHref": "/#quote",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "background": "white",
+        "content": "<h2>I was tired of depending on lead services</h2><p>My leads used to come from places like HomeAdvisor and Thumbtack. They worked, and they brought me money. But I wanted leads that came straight to me.</p><p>So six or seven years ago I started working on my own website. I knew nothing about SEO or web design. I had read that doing it wrong could hurt more than help, and that I'd be better off hiring someone. But I was wary of spending a lot of money on SEO, and I was stubborn enough to want to learn it myself.</p><h2>Then I made about every mistake in the book</h2><p>For a while I was getting some traffic, so I must have been doing something right. Then I made changes that hurt more than they helped. My traffic dropped to basically zero, and I couldn't get it back up. That held my business back for years.</p><p>It also made me desperate enough to really learn this. I watched YouTube, joined Facebook groups and listened to a lot of people who disagreed with each other. In time I noticed that the ones who had tested their ideas kept saying the same thing. One who helped me most was Kyle Roof, along with his tool, Page Optimizer Pro, which I still recommend.</p><h2>The word I kept hearing was \"relevance\"</h2><p>Be relevant. Be helpful. Build pages that answer what people are searching for, and don't try to trick Google.</p><p>There is a technical side too: headings, page titles, descriptions, and how your pages link together. Most of it is simpler than people make it sound, and those basics do most of the heavy lifting.</p><p>Nobody has Google completely figured out. It changes all the time, and tricks that worked once stop working. The basics are what last.</p><h2>So I made a plan and stuck to it</h2><p>About a year ago I put what I had learned to work on my own website, and then on other people's. I didn't flood Google with new pages. I kept a steady rhythm: check the numbers, fix something, add something useful, and check again.</p><p>I record the leads that come in every week and every month. I can see the climb there, and I can see it in Google Analytics.</p><h2>Why I do this for other businesses</h2><p>I saw too many businesses spend thousands of dollars on SEO and end up unhappy, with nothing to show what was done. How many pages? What was changed? Did it work? Often nobody tells them.</p><p>You should know what you are paying for. When we work on your website, every change is logged with its date and the numbers behind it. You get a plain-language report each month, and nothing new goes live without your yes.</p>"
+      }
+    },
+    {
+      "type": "Services",
+      "props": {
+        "id": "Services-3",
+        "heading": "Wherever you are, there is a place to start",
+        "intro": "",
+        "columns": 3,
+        "background": "cream",
+        "source": "custom",
+        "items": [
+          {
+            "title": "You want to do it yourself",
+            "description": "Start with a free audit. It gives you a ranked list of what to fix, in plain language.",
+            "icon": "wrench",
+            "linkLabel": "Get my free audit",
+            "linkHref": "/free-audit/"
+          },
+          {
+            "title": "You don't have the time",
+            "description": "Hand it over and get back to the work you are good at. I understand that money can be tight, so there is more than one way to do this.",
+            "icon": "shield-check",
+            "linkLabel": "See the plans",
+            "linkHref": "/pricing/"
+          },
+          {
+            "title": "You are ready to grow",
+            "description": "Reach more towns, add paid ads where they make sense, and bring in enough work to hire.",
+            "icon": "sparkles",
+            "linkLabel": "How the Ads Machine works",
+            "linkHref": "/ads-machine/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "CTABanner",
+      "props": {
+        "id": "CTABanner-5",
+        "heading": "Find out what to fix first",
+        "text": "I can't promise you a ranking or a number of leads, and I'd be careful with anyone who does. I can promise that you'll see the work and what it did.",
+        "buttonLabel": "Get my free audit",
+        "buttonHref": "/free-audit/",
+        "secondaryLabel": "Talk to us",
+        "secondaryHref": "/#quote",
+        "phone": "",
+        "style": "walnut"
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-4",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "Google Business Profile",
+            "links": [
+              {
+                "label": "Profile optimization",
+                "href": "/google-business-profile-optimization/"
+              },
+              {
+                "label": "Monthly profile management",
+                "href": "/google-business-profile/"
+              },
+              {
+                "label": "Reviews",
+                "href": "/reviews/"
+              },
+              {
+                "label": "Local rank tracking",
+                "href": "/local-rank-tracking/"
+              }
+            ]
+          },
+          {
+            "title": "Website and SEO",
+            "links": [
+              {
+                "label": "First-look SEO checks",
+                "href": "/seo-first-look/"
+              },
+              {
+                "label": "What Google trusts",
+                "href": "/what-google-trusts/"
+              },
+              {
+                "label": "Technical SEO audit",
+                "href": "/technical-seo-audit/"
+              },
+              {
+                "label": "On-page SEO",
+                "href": "/on-page-seo/"
+              },
+              {
+                "label": "Website structure",
+                "href": "/website-structure/"
+              },
+              {
+                "label": "Search Console growth",
+                "href": "/search-console/"
+              },
+              {
+                "label": "Blog posts",
+                "href": "/blog-posts/"
+              },
+              {
+                "label": "SEO in plain English",
+                "href": "/seo-glossary/"
+              }
+            ]
+          },
+          {
+            "title": "Leads and follow-up",
+            "links": [
+              {
+                "label": "Lead funnels",
+                "href": "/lead-funnel/"
+              },
+              {
+                "label": "Lead magnets",
+                "href": "/lead-magnets/"
+              },
+              {
+                "label": "Lead follow-up and CRM",
+                "href": "/lead-follow-up/"
+              }
+            ]
+          },
+          {
+            "title": "Paid ads",
+            "links": [
+              {
+                "label": "The Ads Machine",
+                "href": "/ads-machine/"
+              },
+              {
+                "label": "Google Ads",
+                "href": "/google-ads/"
+              },
+              {
+                "label": "Facebook and Instagram ads",
+                "href": "/facebook-instagram-ads/"
+              },
+              {
+                "label": "Retargeting ads",
+                "href": "/retargeting-ads/"
+              }
+            ]
+          },
+          {
+            "title": "Evergreen",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              },
+              {
+                "label": "Pricing",
+                "href": "/pricing/"
+              },
+              {
+                "label": "Free scan",
+                "href": "https://rank.evergreenleadsmachine.com/#quick-scan"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}
