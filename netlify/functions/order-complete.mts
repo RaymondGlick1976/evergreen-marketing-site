@@ -38,7 +38,7 @@ export async function handle(req: Request, key: string | null, isProduction: boo
 <li>Rather do it by hand? Follow <strong>SETUP.md</strong> in the folder.</li>
 <li>Your license covers one business. See <strong>LICENSE</strong>.</li></ol>
 <a class="btn" href="/starter-kit-setup/" target="_blank" rel="noopener">Open the setup guide</a>
-<p class="small">Lost this page later? Email ${mail} from the address you paid with. Would you rather have us install it? <a href="/pricing/#quote">Ask about basic CRM setup</a>.</p>`);
+<p class="small">Lost this page later? Email ${mail} from the address you paid with. Would you rather have us help set it up? It is $97 an hour. Email us first and we'll agree on the hours.</p>`);
   }
 
   if (isReservation(session) && (session.livemode || !isProduction)) {

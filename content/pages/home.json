@@ -42,8 +42,8 @@
             "text": "A page for each service and town, SEO audits, weekly fixes"
           },
           {
-            "title": "Custom CRM, leads and follow-up",
-            "text": "Tailored to your business, plus lead funnels"
+            "title": "CRM, leads and follow-up",
+            "text": "The Ledgerline CRM app, included with Growth and Full Machine"
           },
           {
             "title": "Paid ads",
@@ -263,7 +263,7 @@
           },
           {
             "question": "Who owns the accounts and the work?",
-            "answer": "Your Google listing, domain, analytics and ad accounts are yours, along with their history. We work as a manager you add. If you already have a website, it stays yours. If we build one for you, it is rent to own: make 12 monthly payments and it is yours, or pay off the months left to own it sooner. The basic CRM is yours from day one."
+            "answer": "Your Google listing, domain, analytics and ad accounts are yours, along with their history. We work as a manager you add. If you already have a website, it stays yours. If we build one for you, it is rent to own: make 12 monthly payments and it is yours, or pay off the months left to own it sooner. The records you keep in the Ledgerline CRM app are yours too."
           },
           {
             "question": "What do you need from me?",
@@ -357,11 +357,11 @@
             "title": "Services",
             "links": [
               {
-                "label": "Packages and pricing",
+                "label": "Plans and pricing",
                 "href": "/pricing/"
               },
               {
-                "label": "CRM setup",
+                "label": "Ledgerline CRM",
                 "href": "/pricing/#crm"
               }
             ]

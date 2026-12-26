@@ -35,6 +35,7 @@ const unavailable = () => page("Not available", `<h1>Reservations aren't availab
 export async function handle(req: Request, slug: string, key: string | null, store: OpeningsStore): Promise<Response> {
   const s = Object.hasOwn(SERVICES, slug) ? SERVICES[slug] : undefined;
   if (!s) return page("Not found", `<h1>We couldn't find that service</h1><p><a href="/pricing/">See all prices</a></p>`, 404);
+  if (s.retired) return new Response(null, { status: 302, headers: { Location: "/pricing/", "Cache-Control": "no-store" } });
   if (!key) return unavailable();
   const stripe = stripeClient(key);
   try {
