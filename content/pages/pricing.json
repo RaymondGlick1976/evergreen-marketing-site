@@ -2,7 +2,7 @@
   "root": {
     "props": {
       "title": "Pricing for Local Service Businesses | Evergreen Leads Machine",
-      "description": "Three monthly plans covering your Google profile, website, Search Console, Analytics, Google Ads and Facebook ads. Basic $397, Growth $997, Full Machine $1,897.",
+      "description": "Monthly marketing plans for local service businesses. Google Profile $297, Growth $997, Full Machine $1,897. The bigger two include the Ledgerline CRM app.",
       "ogImage": "",
       "canonicalUrl": "",
       "noindex": "no",
@@ -15,8 +15,8 @@
       "props": {
         "id": "Hero-1",
         "eyebrow": "Pricing",
-        "headline": "One full plan. You choose how much of the work we do.",
-        "subheadline": "Every plan covers your Google profile, website, Search Console, Analytics, Google Ads and Facebook. Do the fixes yourself on Basic, or hand them to us on Growth or Full Machine. We handle a limited number of customers, so you may be placed on a waiting list.",
+        "headline": "Start with your Google profile. Hand us the rest when you're ready.",
+        "subheadline": "Google Profile keeps your listing active for $297 a month. Growth and Full Machine cover your website, Search Console, Analytics and ads too, and include the Ledgerline CRM app. We handle a limited number of customers, so you may be placed on a waiting list.",
         "primaryCtaLabel": "Ask about openings",
         "primaryCtaHref": "#quote",
         "secondaryCtaLabel": "See the plans",
@@ -29,10 +29,10 @@
             "text": "You own every account"
           },
           {
-            "text": "Basic is month to month"
+            "text": "Google Profile is month to month"
           },
           {
-            "text": "Full audit every month"
+            "text": "CRM included with Growth and Full Machine"
           }
         ]
       }
@@ -43,29 +43,29 @@
         "id": "Pricing-3",
         "anchor": "packages",
         "heading": "Plans",
-        "intro": "The same accounts and the same monthly audit on every plan. The difference is who does the work. You pay Google and Facebook directly for your ads.",
+        "intro": "Pick how much you want us to look after. You pay Google and Facebook directly for your ads.",
         "columns": 3,
         "background": "cream",
         "plans": [
           {
-            "name": "Basic",
-            "description": "We find what needs fixing. You fix it. Website changes, new pages and hosting are not included.",
-            "price": "$397",
+            "name": "Google Profile",
+            "description": "We look after your Google Business Profile every month.",
+            "price": "$297",
             "period": "/month",
-            "note": "plus $497 one-time setup. Month to month",
-            "features": "Full audit and report every month, covering all 6 accounts\nA clear list of what to fix, most important first\n1 new Google ad and 1 new Facebook ad a month, made with your photos\nGoogle Ads and Facebook ads each checked once a month\n2 Google profile posts a month",
+            "note": "No setup fee. Month to month",
+            "features": "4 posts a month\nUp to 8 of your job photos added each month\nReplies to your reviews\nYour profile scored every month\n1 location. Extra locations are $197 a month each",
             "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/basic/",
+            "ctaHref": "/reserve/profile-management/",
             "highlight": "no",
             "badge": ""
           },
           {
             "name": "Growth",
-            "description": "We find what needs fixing, and we fix it.",
+            "description": "We find what needs fixing on your profile, website and ads, and we fix it.",
             "price": "$997",
             "period": "/month",
             "note": "plus $497 one-time setup. 3-month minimum, then month to month",
-            "features": "Everything in Basic\nWe make the fixes from your audit, most important first, up to a set amount each month\nUp to 2 new website pages a month, from a plan you approve",
+            "features": "Everything in Google Profile\nFull audit and report every month, covering all 6 accounts\nUp to 4 hours of fixes a month, most important first\nUp to 2 new website pages a month, from a plan you approve\n1 new Google ad and 1 new Facebook ad a month, made with your photos\nGoogle Ads and Facebook ads each checked once a month\nLedgerline CRM app included, normally $59 a month",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/growth/",
             "highlight": "yes",
@@ -77,7 +77,7 @@
             "price": "$1,897",
             "period": "/month",
             "note": "plus $497 one-time setup. 3-month minimum, then month to month",
-            "features": "Everything in Growth\nA 30-minute call every month to go over your audit\nMore fixes each month than Growth\nUp to 4 new website pages a month, from a plan you approve\nGoogle Ads and Facebook ads checked every week, with new ads as needed\n4 posts a month on each Google profile, for up to 2 locations",
+            "features": "Everything in Growth, including the Ledgerline CRM app\nUp to 8 hours of fixes a month\nUp to 4 new website pages a month, from a plan you approve\nGoogle Ads and Facebook ads checked every week, with new ads as needed\n4 posts a month on each Google profile, for up to 2 locations\nA 30-minute call every month to go over your audit",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/full-machine/",
             "highlight": "no",
@@ -94,7 +94,7 @@
       "props": {
         "id": "Services-2",
         "heading": "What you need first",
-        "intro": "All three plans need these six accounts, and you give us access to each one. They stay in your name, and you can remove our access at any time. We also need photos of your finished jobs for your ads and posts.",
+        "intro": "Google Profile only needs the first one. Growth and Full Machine need all six, and you give us access to each. They stay in your name, and you can remove our access at any time. We also need photos of your finished jobs.",
         "columns": 3,
         "background": "white",
         "source": "custom",
@@ -136,7 +136,7 @@
           },
           {
             "title": "Your website",
-            "description": "A working website that we can log in to. On Growth and Full Machine we make changes there.",
+            "description": "A working website that we can log in to, so we can make changes there.",
             "icon": "home",
             "linkLabel": "No website yet? Start here",
             "linkHref": "#website"
@@ -160,17 +160,17 @@
           },
           {
             "title": "We set you up",
-            "description": "The $497 setup covers access to your accounts, tracking and your first ad campaigns. Setup and your first month are charged when we start.",
+            "description": "On Growth and Full Machine, the $497 setup covers access to your accounts, tracking, your first ad campaigns and getting you started in Ledgerline. Google Profile has no setup fee. Your first month is charged when we start.",
             "duration": "Setup"
           },
           {
-            "title": "We audit everything",
-            "description": "Every month we go through all six accounts and send you one report with the fixes in order.",
+            "title": "We check everything",
+            "description": "Google Profile gets a monthly profile score. On Growth and Full Machine we go through all six accounts and send you one report with the fixes in order.",
             "duration": "Every month"
           },
           {
-            "title": "You or we fix it",
-            "description": "On Basic, you make the fixes. On Growth and Full Machine, we do. New pages and new ads wait for your yes.",
+            "title": "We do the work",
+            "description": "Posts, photos and review replies on every plan. Fixes, pages and ads on Growth and Full Machine. New pages and new ads wait for your yes.",
             "duration": "Every month"
           }
         ]
@@ -182,7 +182,7 @@
         "id": "Pricing-4",
         "anchor": "website",
         "heading": "No website yet?",
-        "intro": "The three plans need a working website. If you do not have one, we can build it first. Its price is separate from the plans. You can also book a one-time tune-up of your Google profile.",
+        "intro": "Growth and Full Machine need a working website. If you do not have one, we can build it first. Its price is separate from the plans. You can also book a one-time tune-up of your Google profile.",
         "columns": 2,
         "background": "white",
         "plans": [
@@ -220,19 +220,19 @@
       "type": "ProcessSteps",
       "props": {
         "id": "ProcessSteps-rent-to-own",
-        "heading": "Websites and custom CRMs: 12 payments and it's yours",
-        "intro": "Websites and custom CRMs are rent to own. The plans above work on accounts you already own, so there is nothing to pay off.",
+        "heading": "Websites: 12 payments and it's yours",
+        "intro": "Foundation websites are rent to own. The plans above work on accounts you already own, so there is nothing to pay off.",
         "layout": "horizontal",
         "background": "cream",
         "steps": [
           {
             "title": "We build it",
-            "description": "Reserve your spot for $0. For a website, the setup fee is due when it is finished and you sign off. For a custom CRM, half is due when we start and half when you sign off.",
+            "description": "Reserve your spot for $0. The setup fee is due when your website is finished and you sign off.",
             "duration": "Setup"
           },
           {
             "title": "You rent it",
-            "description": "Pay month to month while we host it, look after it and keep working on it. Cancel anytime. If you stop early, it stays with us unless you pay off the months left: $147 each for a website, $97 each for a custom CRM.",
+            "description": "Pay month to month while we host it, look after it and keep working on it. Cancel anytime. If you stop early, it stays with us unless you pay off the months left at $147 each.",
             "duration": "Payments 1 to 12"
           },
           {
@@ -253,44 +253,44 @@
       "props": {
         "id": "Pricing-5",
         "anchor": "crm",
-        "heading": "A CRM, set up for you",
-        "intro": "No new website needed. One place for your leads, quotes, jobs and invoices. The basic CRM is yours from day one. A custom CRM is yours after 12 monthly payments.",
+        "heading": "Your CRM: Ledgerline",
+        "intro": "Ledgerline is our CRM for contractors and home services. It keeps your leads, quotes, jobs and invoices in one place, and it has its own website.",
         "columns": 3,
         "background": "white",
         "plans": [
           {
-            "name": "Basic setup",
-            "description": "Your business in a ready-made CRM.",
-            "price": "$497",
-            "period": "setup",
-            "note": "support is optional, $97/month",
-            "features": "Ready-made contractor CRM, installed for you\nNo payment until you sign off\nBusiness info, logo and users\nStandard deal stages, quotes and invoices\nEmail setup\nGoogle and Stripe integration\nYours to keep from day one\nNO contracts. Pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/basic-crm/",
-            "highlight": "no",
-            "badge": ""
-          },
-          {
-            "name": "Custom setup",
-            "description": "Built around the way you work.",
-            "price": "$1,500",
-            "period": "setup",
-            "note": "half to start, then $97/month. Yours after 12 payments",
-            "features": "Everything in Basic\nData structure planned around your business\nCustom fields\nYour own deal stages\nQuote and invoice templates tailored to you\nTesting and training\nQuickBooks integration (coming soon)\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/custom-crm/",
+            "name": "With Growth or Full Machine",
+            "description": "The hosted Ledgerline app, as part of your plan.",
+            "price": "Included",
+            "period": "",
+            "note": "For as long as your plan is active",
+            "features": "Pipeline, quotes, invoices, booking and customer portal\nHosting, updates and support by email\nIf your plan ends, keep the app at its regular price, $59 a month",
+            "ctaLabel": "See the plans",
+            "ctaHref": "#packages",
             "highlight": "yes",
             "badge": ""
           },
           {
-            "name": "Custom setup + data entry",
-            "description": "Ready to use on day one.",
-            "price": "From $2,500",
-            "period": "setup",
-            "note": "half to start, then $97/month. Yours after 12 payments",
-            "features": "Everything in Custom\nCustomers loaded from your spreadsheets\nPricing catalogs loaded from your spreadsheets\nUp to 1,000 clean, properly formatted records\nCleanup or rebuilding data by hand is quoted separately\nNO contracts. After 12 payments, pause your monthly service anytime and pick it up again as needed",
-            "ctaLabel": "Reserve my spot, $0 today",
-            "ctaHref": "/reserve/custom-crm-data/",
+            "name": "On its own",
+            "description": "The same hosted app, without a marketing plan.",
+            "price": "$59",
+            "period": "/month",
+            "note": "7 days free first",
+            "features": "Pipeline, quotes, invoices, booking and customer portal\nHosting, updates and support by email\nSign up on the Ledgerline website",
+            "ctaLabel": "See the hosted app",
+            "ctaHref": "https://ledgerlinecrm.com/hosted/",
+            "highlight": "no",
+            "badge": ""
+          },
+          {
+            "name": "Your own copy",
+            "description": "Own the software, or have it built around your business.",
+            "price": "See prices",
+            "period": "",
+            "note": "Not part of the marketing plans",
+            "features": "Install it yourself with our help\nOr have us set it up and customize it\nPrices are on the Ledgerline website",
+            "ctaLabel": "Compare the options",
+            "ctaHref": "https://ledgerlinecrm.com/",
             "highlight": "no",
             "badge": ""
           }
@@ -325,22 +325,8 @@
             "linkHref": ""
           },
           {
-            "title": "CRM support and changes",
-            "description": "Support is $97 a month: hosting, fixes and one hour of build changes. Beyond that, changes are quoted per request at $97 an hour.",
-            "icon": "wrench",
-            "linkLabel": "",
-            "linkHref": ""
-          },
-          {
-            "title": "More CRM records",
-            "description": "$197 for each extra 1,000 clean spreadsheet records. Paper files, cleanup and rebuilding data by hand are quoted first.",
-            "icon": "layers",
-            "linkLabel": "",
-            "linkHref": ""
-          },
-          {
-            "title": "Texting and AI",
-            "description": "Not included in CRM support. Ask us if you want them added.",
+            "title": "More fixes",
+            "description": "If a job is too big for your monthly hours, we tell you first and either spread it out or quote it separately.",
             "icon": "wrench",
             "linkLabel": "",
             "linkHref": ""
@@ -359,35 +345,39 @@
         "items": [
           {
             "question": "What is the difference between the three plans?",
-            "answer": "Who does the work, and how much of it. All three cover the same six accounts and include a full audit every month. On Basic you make the fixes yourself. On Growth we make them and add up to 2 new pages a month. Full Machine adds more fixes, up to 4 new pages, weekly ad checks and a monthly call."
+            "answer": "How much we look after. Google Profile covers your Google listing only. Growth covers all six accounts: a full audit every month, up to 4 hours of fixes, up to 2 new pages, new ads and the Ledgerline CRM app. Full Machine adds up to 8 hours of fixes, up to 4 new pages, weekly ad checks, a second location and a monthly call."
           },
           {
             "question": "How much fixing is included on Growth and Full Machine?",
-            "answer": "A set amount each month, with more on Full Machine. We start with the fixes that matter most. If a job is too big for the month, we tell you first and either spread it out or quote it separately."
+            "answer": "Up to 4 hours a month on Growth and up to 8 on Full Machine. New pages, ads and profile posts do not use up those hours. We start with the fixes that matter most. If a job is too big for the month, we tell you first and either spread it out or quote it separately."
           },
           {
             "question": "Do the plans include a website or hosting?",
             "answer": "No. You keep your own website and hosting. On Growth and Full Machine we make changes and add pages to it. If you need a website, we can build one first with a Foundation website, priced separately."
           },
           {
+            "question": "Is a CRM included?",
+            "answer": "Yes, on Growth and Full Machine. You get the hosted Ledgerline app, normally $59 a month, for as long as your plan is active. If your plan ends, you can carry on with the app at $59 a month and your records stay in it. Google Profile and Foundation websites do not include it."
+          },
+          {
             "question": "When do I pay?",
-            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. On Basic, Growth and Full Machine, the $497 setup and your first month are charged when we start. For a Foundation website and the basic CRM setup, the setup fee is due when the work is complete and you have signed off, and any monthly fee starts after that. For custom CRM setups ($1,500, or starting at $2,500 with data entry), half is due when we start and half when you sign off. With data entry, the price depends on how complex your data is, and we agree on it before anything is charged. Profile optimization is charged when we start."
+            "answer": "Reserving a spot costs $0. You save a card, we check that we are a good fit, and then we start. On Growth and Full Machine, the $497 setup and your first month are charged when we start. On Google Profile, your first month is charged when we start. For a Foundation website, the setup fee is due when the work is complete and you have signed off, and the monthly fee starts after that. Profile optimization is charged when we start."
           },
           {
             "question": "Is there a minimum?",
-            "answer": "Basic has no minimum. It is month to month from the start. Growth and Full Machine have a 3-month minimum, because ads and SEO need time to show results. After that they are month to month too. Foundation websites and CRM support are also month to month. Websites and custom CRMs are rent to own, so they become yours after 12 payments."
+            "answer": "Google Profile has no minimum. It is month to month from the start. Growth and Full Machine have a 3-month minimum, because ads and SEO need time to show results. After that they are month to month too. Foundation websites are also month to month, and become yours after 12 payments."
           },
           {
             "question": "How does rent to own work?",
-            "answer": "Make 12 monthly payments and your website or custom CRM is yours. After that the monthly fee is optional. It keeps paying for hosting, support and SEO. To own it sooner, pay off the months left: $147 each for a website, or $97 each for a custom CRM. For example, after 3 payments on a website that is 9 x $147, or $1,323. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
+            "answer": "Make 12 monthly payments and your website is yours. After that the monthly fee is optional. It keeps paying for hosting, support and SEO. To own it sooner, pay off the months left at $147 each. For example, after 3 payments that is 9 x $147, or $1,323. Hosting is included the whole time you are renting. Once the website is yours, you can pause the service and either move it to your own hosting or have us keep it online for $19 a month."
           },
           {
             "question": "What exactly do I own?",
-            "answer": "After 12 payments you own your finished website, the pages we added to it, its content, or your copy of the custom CRM. The basic CRM is yours from day one. Your domain and Google accounts are yours from the start and stay in your name. The tools we use to do the work stay with us: our page editor, the website template we start from, and our rank tracking and audit tools. If you move your website away, you will need another way to edit it."
+            "answer": "After 12 payments you own your finished website, the pages we added to it and its content. Your domain and Google accounts are yours from the start and stay in your name. The tools we use to do the work stay with us: our page editor, the website template we start from, and our rank tracking and audit tools. If you move your website away, you will need another way to edit it. The included Ledgerline app is a service you use, not software you own, but the records you put in it are yours."
           },
           {
-            "question": "What happens if I cancel a website or custom CRM before 12 payments?",
-            "answer": "You can stop at any time. The website or custom CRM stays with us unless you pay off the months left. Your domain, your words and photos, and your Google accounts are always yours. The basic CRM is yours from day one, so you can move it to your own hosting."
+            "question": "What happens if I cancel a website before 12 payments?",
+            "answer": "You can stop at any time. The website stays with us unless you pay off the months left. Your domain, your words and photos, and your Google accounts are always yours."
           },
           {
             "question": "Why is there a waiting list?",
@@ -428,7 +418,7 @@
         "submitLabel": "Send my message",
         "serviceOptions": [
           {
-            "label": "Basic"
+            "label": "Google Profile"
           },
           {
             "label": "Growth"
@@ -441,9 +431,6 @@
           },
           {
             "label": "Profile optimization"
-          },
-          {
-            "label": "CRM only"
           },
           {
             "label": "Not sure yet"
@@ -486,7 +473,7 @@
                 "href": "/pricing/"
               },
               {
-                "label": "CRM setup",
+                "label": "Ledgerline CRM",
                 "href": "/pricing/#crm"
               }
             ]

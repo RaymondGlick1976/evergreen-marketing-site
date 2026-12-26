@@ -159,7 +159,7 @@
           },
           {
             "question": "Can you set it up for me?",
-            "answer": "Yes. Basic CRM setup is $497 one time and includes the Starter Kit, your business details, logo, users, email, Google and Stripe. You pay nothing until you sign off."
+            "answer": "Yes, at $97 an hour. Email sales@evergreenleadsmachine.com, tell us what you have done so far, and we'll agree on the hours before we start."
           }
         ]
       }
@@ -169,9 +169,9 @@
       "props": {
         "id": "CTABanner-5",
         "heading": "Rather have us do it?",
-        "text": "We'll install it, connect your accounts and hand it over ready to use. $497 one time.",
-        "buttonLabel": "Reserve my spot, $0 today",
-        "buttonHref": "/reserve/basic-crm/",
+        "text": "We can finish the setup with you at $97 an hour. We agree on the hours before we start.",
+        "buttonLabel": "Email us",
+        "buttonHref": "mailto:sales@evergreenleadsmachine.com",
         "secondaryLabel": "",
         "secondaryHref": "",
         "phone": "",
@@ -194,11 +194,11 @@
             "title": "Services",
             "links": [
               {
-                "label": "Packages and pricing",
+                "label": "Plans and pricing",
                 "href": "/pricing/"
               },
               {
-                "label": "CRM setup",
+                "label": "Ledgerline CRM",
                 "href": "/pricing/#crm"
               }
             ]
