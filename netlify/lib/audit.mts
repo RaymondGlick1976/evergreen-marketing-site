@@ -53,3 +53,19 @@ export async function findListings(query: string, login: string, password: strin
     .slice(0, 5)
     .map((i) => ({ placeId: i.place_id, name: i.title, address: i.address ?? "", website: i.url ?? "", phone: i.phone ?? "" }));
 }
+
+/** The mailbox audits are sent from (Hostinger). */
+export const MAILBOX = { host: "smtp.hostinger.com", port: 465, secure: true, user: "sales@evergreenleadsmachine.com" };
+
+/** Free call that only succeeds with a working DataForSEO API login. */
+export async function dataForSeoCheck(login: string, password: string): Promise<string> {
+  const res = await fetch("https://api.dataforseo.com/v3/appendix/user_data", {
+    headers: { Authorization: `Basic ${Buffer.from(`${login}:${password}`).toString("base64")}` },
+    signal: AbortSignal.timeout(10000),
+  });
+  const body: any = await res.json().catch(() => ({}));
+  const code = body.tasks?.[0]?.status_code ?? body.status_code;
+  if (!res.ok || code !== 20000) return `failed: ${res.status} ${code ?? ""}`.trim();
+  const balance = body.tasks[0].result?.[0]?.money?.balance;
+  return typeof balance === "number" && balance <= 0 ? "signs in, but has no credit" : "works";
+}

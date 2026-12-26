@@ -59,4 +59,4 @@ Run `npm run test:checkout` after any change here.
 - `POST /api/audit-request` saves the request. Each business gets one free audit; the same email can be used for different businesses. Requests from anywhere but the live site are marked `is_test`.
 - Requests are in `free_audit_requests` in the Local Rank Tracker database (`supabase/migrations`). To allow a business a second audit, set `allow_another` to true on its earlier row.
 
-Netlify settings: `AUDIT_DB_KEY`, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`.
+Netlify settings: `AUDIT_DB_KEY`, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PAGESPEED_API_KEY`, `AUDIT_MAIL_PASSWORD`. `/api/audit-check` on a deploy preview says which of them work.
