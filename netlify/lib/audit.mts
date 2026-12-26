@@ -8,12 +8,21 @@ export type AuditRequest = {
   is_test: boolean; business_name: string; listing_name: string; place_id: string; address: string; town: string;
   website: string; phone: string; email: string; marketing_ok: boolean; ad: Record<string, string>; visitor: string;
 };
+/** A saved request, plus the settings the task needs. */
+export type AuditRow = Omit<AuditRequest, "visitor"> & {
+  id: string; status: string; score: number | null; pdf_path: string | null; attempts: number; auto_send: boolean; review_email: string | null; postal_address: string | null;
+};
+export type AuditAction = "claim" | "data" | "finish" | "fail" | "get" | "sending" | "sent" | "unsent" | "decline";
+export interface TaskDb {
+  /** Null when there is no such request in the right state. */
+  task(action: AuditAction, p?: object): Promise<AuditRow | null>;
+}
 export interface AuditDb {
   submit(r: AuditRequest): Promise<"saved" | "duplicate">;
   lookupAllowed(): Promise<boolean>;
 }
 
-export function auditDb(key: string): AuditDb {
+export function auditDb(key: string, isTest = true): AuditDb & TaskDb {
   const rpc = async (name: string, body: object) => {
     const res = await fetch(`${DB}/${name}`, {
       method: "POST",
@@ -25,6 +34,7 @@ export function auditDb(key: string): AuditDb {
     return res.json();
   };
   return {
+    task: async (action, p = {}) => rpc("free_audit_task", { p_test: isTest, p_action: action, p }),
     submit: async (r) => {
       const result = await rpc("free_audit_submit", { p: r });
       if (result !== "saved" && result !== "duplicate") throw new Error("free_audit_submit: unexpected answer");
