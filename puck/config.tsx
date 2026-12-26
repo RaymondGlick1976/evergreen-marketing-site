@@ -14,6 +14,9 @@ import { ArticleText, type ArticleTextProps } from "./blocks/ArticleText";
 import { BlogList, type BlogListProps } from "./blocks/BlogList";
 import { Pricing, type PricingProps } from "./blocks/Pricing";
 import { SetupWizard, type SetupWizardProps } from "./blocks/SetupWizard";
+import { AuditHero, type AuditHeroProps } from "./blocks/AuditHero";
+import { CheckLists, type CheckListsProps } from "./blocks/CheckLists";
+import { SampleReport, type SampleReportProps } from "./blocks/SampleReport";
 import { PostHeader } from "./post-header";
 import { imageField } from "./fields";
 
@@ -33,6 +36,9 @@ export type Components = {
   BlogList: BlogListProps;
   Pricing: PricingProps;
   SetupWizard: SetupWizardProps;
+  AuditHero: AuditHeroProps;
+  CheckLists: CheckListsProps;
+  SampleReport: SampleReportProps;
 };
 
 export type RootProps = {
@@ -46,12 +52,12 @@ export type RootProps = {
 
 export const config: Config<{ components: Components; root: RootProps }> = {
   categories: {
-    top: { title: "Top of page", components: ["Hero"] },
-    content: { title: "Content", components: ["Services", "BeforeAfter", "Gallery", "Testimonials", "ProcessSteps", "FAQ", "MapSection", "ArticleText", "BlogList", "Pricing", "SetupWizard"] },
+    top: { title: "Top of page", components: ["Hero", "AuditHero"] },
+    content: { title: "Content", components: ["Services", "BeforeAfter", "Gallery", "Testimonials", "ProcessSteps", "FAQ", "MapSection", "ArticleText", "BlogList", "Pricing", "SetupWizard", "CheckLists", "SampleReport"] },
     conversion: { title: "Conversion", components: ["CTABanner", "QuoteForm"] },
     bottom: { title: "Bottom of page", components: ["Footer"] },
   },
-  components: { Hero, Services, BeforeAfter, Gallery, Testimonials, ProcessSteps, FAQ, CTABanner, QuoteForm, Footer, MapSection, ArticleText, BlogList, Pricing, SetupWizard },
+  components: { Hero, Services, BeforeAfter, Gallery, Testimonials, ProcessSteps, FAQ, CTABanner, QuoteForm, Footer, MapSection, ArticleText, BlogList, Pricing, SetupWizard, AuditHero, CheckLists, SampleReport },
   root: {
     fields: {
       title: { type: "text", label: "Page title (browser tab + Google)" },

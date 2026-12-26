@@ -390,6 +390,54 @@ Starter Kit setup: sign-up steps for each account beside its boxes, then a butto
 | `promptIntro` | string (long text) | Prompt section intro | "" |
 | `afterSteps` | string (long text) | What to do with the prompt (one step per line) | "" |
 
+### AuditHero (Free audit top (with form))
+
+
+
+| Prop | Type | Editor label | Default |
+|---|---|---|---|
+| `headline` | string (long text) | Headline (match it to the ad) | "Get More Customers From Google" |
+| `subheadline` | string (long text) | Subheadline | "See what is holding your business back, free." |
+| `bullets` | array | Points beside the form |  |
+| `bullets[].text` | string | Text | "Free audit" |
+| `formHeading` | string | Form heading | "Get your free audit" |
+| `submitLabel` | string | Button label | "Get my free audit" |
+| `consentLabel` | string (long text) | Marketing box wording (blank = no box) | "Also send me tips and offers. Unsubscribe anytime." |
+| `privacyNote` | string | Small print under button | "One free audit per business." |
+| `successUrl` | string | Thank-you page URL | "/free-audit-thank-you/" |
+
+### CheckLists (Checklists side by side)
+
+
+
+| Prop | Type | Editor label | Default |
+|---|---|---|---|
+| `heading` | string | Heading | "What we check" |
+| `intro` | string (long text) | Intro text | "" |
+| `background` | select: "white" / "cream" / "dark" | Section background | "white" |
+| `groups` | array | Lists |  |
+| `groups[].title` | string | Title | "Your website" |
+| `groups[].icon` | select: "hammer" / "paintbrush" / "door-open" / "ruler" / "sparkles" / "layers" / "wrench" / "home" / "shield-check" / "star" | Icon | "home" |
+| `groups[].items` | string (long text) | Items, one per line | "First item\nSecond item" |
+| `note` | string (long text) | Note under the lists (blank = hide) | "" |
+
+### SampleReport (Sample report (pages and a PDF link))
+
+
+
+| Prop | Type | Editor label | Default |
+|---|---|---|---|
+| `heading` | string | Heading | "See a sample" |
+| `intro` | string (long text) | Intro text | "" |
+| `background` | select: "white" / "cream" / "dark" | Section background | "cream" |
+| `pages` | array | Page pictures (tall, letter shape) |  |
+| `pages[].image` | string (image URL) | Picture |  |
+| `pages[].alt` | string | Picture description |  |
+| `pages[].caption` | string | Caption |  |
+| `buttonLabel` | string | Button label | "Open the full sample (PDF)" |
+| `buttonHref` | string | PDF address | "" |
+| `note` | string | Small note (blank = hide) | "" |
+
 ### Page settings (`root.props`)
 
 | Prop | Type | Editor label | Default |

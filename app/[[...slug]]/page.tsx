@@ -36,6 +36,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const data = readPage(toSlug((await params).slug));
   if (!data) notFound();
+  // The free audit ad page matches the ad's look and has no menu, so visitors stay on the offer
+  if (data.content[0]?.type === "AuditHero") {
+    return (
+      <div className="audit-ad">
+        <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" />
+        <header className="border-b bg-white">
+          <p className="mx-auto max-w-6xl px-5 py-4 text-lg font-bold text-[var(--navy)] md:px-8">{readSiteSettings().business.name}</p>
+        </header>
+        <PageRender data={data} posts={listPosts()} />
+      </div>
+    );
+  }
   return (
     <>
       <SiteHeader name={readSiteSettings().business.name} nav={readNav()} />

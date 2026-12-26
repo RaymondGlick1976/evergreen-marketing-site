@@ -50,3 +50,13 @@ Netlify environment variables (scope: Functions):
 - `KIT_GITHUB_TOKEN`: read-only token for `contractor-crm-starter`. Needed once that repo is private.
 
 Run `npm run test:checkout` after any change here.
+
+## Free audit page
+
+`/free-audit/` is the landing page for the Facebook ad. A page whose first block is `AuditHero` gets the ad's colors and no menu.
+
+- `GET /api/audit-listing?q=` finds Google listings to pick from (DataForSEO). If it is unavailable, the form asks for the town and website instead.
+- `POST /api/audit-request` saves the request. Each business gets one free audit; the same email can be used for different businesses. Requests from anywhere but the live site are marked `is_test`.
+- Requests are in `free_audit_requests` in the Local Rank Tracker database (`supabase/migrations`). To allow a business a second audit, set `allow_another` to true on its earlier row.
+
+Netlify settings: `AUDIT_DB_KEY`, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`.

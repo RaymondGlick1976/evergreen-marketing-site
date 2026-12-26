@@ -1,0 +1,71 @@
+{
+  "root": {
+    "props": {
+      "title": "Privacy | Evergreen Leads Machine",
+      "description": "What Evergreen Leads Machine collects, how it is used, and how to have it deleted.",
+      "ogImage": "",
+      "canonicalUrl": "",
+      "noindex": "yes",
+      "localBusinessSchema": "no"
+    }
+  },
+  "content": [
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "eyebrow": "",
+        "headline": "Privacy",
+        "subheadline": "What we collect, how we use it, and how to have it deleted.",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": "",
+        "backgroundImage": "",
+        "overlay": "dark",
+        "align": "left",
+        "badges": []
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-2",
+        "content": "<h2>What we collect</h2><p>When you ask for a free audit, we collect your business name, your Google Business Profile name, your email address and, if we need them to find your business, your town and website. We also note which ad or link brought you here, and store a scrambled version of your internet address to stop spam.</p><p>If you fill in another form on this site, we collect what you type in it.</p><h2>How we use it</h2><ul><li>To run your audit and email it to you.</li><li>To answer you and offer help with what the audit found.</li><li>To send you tips and offers, only if you ticked that box.</li><li>To make sure each business gets one free audit.</li></ul><p>To run an audit we look up public information about your business, such as your website, your Google listing and nearby competitors.</p><h2>Who else handles it</h2><p>We don't sell your information. Companies that host our website, database and email, and that supply search and listing information, handle it for us so we can do the work.</p><h2>Stopping emails</h2><p>Every tips and offers email has an unsubscribe link. You can also reply and ask us to stop.</p><h2>Seeing or deleting your information</h2><p>Email <a href=\"mailto:sales@evergreenleadsmachine.com\">sales@evergreenleadsmachine.com</a> to ask for a copy of what we hold about you, or to have it corrected or deleted. If we delete it, we may keep your business name so we know its free audit has been used.</p><h2>Contact</h2><p>Evergreen Leads Machine, <a href=\"mailto:sales@evergreenleadsmachine.com\">sales@evergreenleadsmachine.com</a>.</p>",
+        "background": "white",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": ""
+      }
+    },
+    {
+      "type": "Footer",
+      "props": {
+        "id": "Footer-3",
+        "businessName": "",
+        "tagline": "",
+        "phone": "",
+        "email": "",
+        "address": "",
+        "serviceArea": "",
+        "hours": "",
+        "columns": [
+          {
+            "title": "Links",
+            "links": [
+              {
+                "label": "Home",
+                "href": "/"
+              }
+            ]
+          }
+        ],
+        "socials": [],
+        "locationsHeading": "",
+        "locations": "",
+        "copyright": ""
+      }
+    }
+  ],
+  "zones": {}
+}

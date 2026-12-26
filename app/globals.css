@@ -62,3 +62,14 @@
 .article-prose a { color: var(--primary); text-decoration: underline; }
 .article-prose blockquote { border-left: 4px solid var(--primary); padding-left: 1em; font-style: italic; }
 .article-prose img { max-width: 100%; border-radius: var(--radius); }
+
+/* Free audit ad page: the Facebook ad's green, navy and font */
+.audit-ad {
+  --primary: #15803d; --primary-foreground: #ffffff; --ring: #15803d;
+  --accent: #16325c; --accent-foreground: #ffffff; --navy: #16325c;
+  --background: #ffffff; --foreground: #14202e; --card-foreground: #14202e;
+  --secondary: #eef6f1; --secondary-foreground: #14202e; --muted: #e6efe9; --muted-foreground: #4a5a68;
+  --border: #d5e2da; --input: #a9bcb1; --dark: #16325c; --dark-deep: #0f2443;
+  --site-font-heading: Archivo, Arial, sans-serif;
+  background: var(--background); color: var(--foreground); font-family: Archivo, Arial, sans-serif;
+}
