@@ -30,6 +30,13 @@ function setup(over: Partial<AuditRow> = {}, mailFails = false) {
 
 test("a wrong key gets nothing", async () => assert.equal((await setup().call({ action: "claim" }, "wrong")).status, 401));
 
+test("a key pasted with quotes, spaces or a second Bearer still works", async () => {
+  const { deps } = setup();
+  const ask = (authorization: string) => task(new Request("https://site.example/api/audit-task", { method: "POST", headers: { authorization }, body: '{"action":"claim"}' }), deps);
+  for (const h of [deps.taskKey, `bearer ${deps.taskKey}`, `Bearer Bearer ${deps.taskKey}`, `Bearer "${deps.taskKey}" `]) assert.equal((await ask(h)).status, 200, h);
+  for (const h of ["", "Bearer", "Bearer x"]) assert.equal((await ask(h)).status, 401, h);
+});
+
 test("the task never sees the requester's email", async () => {
   const body = await (await setup().call({ action: "claim" })).text();
   assert.ok(!body.includes("owner@") && !body.includes("raymond@"));

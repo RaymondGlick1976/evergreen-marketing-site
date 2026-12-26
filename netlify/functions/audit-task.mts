@@ -8,14 +8,17 @@ import { approvalToken, realTools, reviewMail, sendAudit, type Tools } from "../
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const hash = (s: string) => createHash("sha256").update(s).digest();
+// The key is pasted by hand in two places, so forgive a repeated "Bearer", quotes and spaces around it.
+const clean = (s: string) => s.trim().replace(/^(bearer\s+)+/i, "").replace(/^["'\s]+|["'\s]+$/g, "");
 const UUID = /^[0-9a-f-]{36}$/;
 
 export type Deps = { db: TaskDb; tools: Tools; taskKey: string; dbKey: string; origin: string; look: (kind: string, input: Record<string, unknown>, b: Business) => Promise<unknown> };
 
 export async function handle(req: Request, d: Deps | null): Promise<Response> {
   if (!d) return json({ error: "Some settings are missing" }, 503);
-  const given = (req.headers.get("authorization") ?? "").replace(/^Bearer /, "");
-  if (!timingSafeEqual(hash(given), hash(d.taskKey))) return json({ error: "Not allowed" }, 401);
+  const given = clean(req.headers.get("authorization") ?? "");
+  if (!given) return json({ error: "Not allowed: no key arrived" }, 401);
+  if (!timingSafeEqual(hash(given), hash(d.taskKey))) return json({ error: "Not allowed: the key doesn't match" }, 401);
   let b: any;
   try { b = await req.json(); } catch { return json({ error: "Send JSON" }, 400); }
   const id = typeof b?.id === "string" && UUID.test(b.id) ? b.id : "";
@@ -67,7 +70,7 @@ export async function handle(req: Request, d: Deps | null): Promise<Response> {
 
 export default async (req: Request, context: Context) => {
   const e = (n: string) => Netlify.env.get(n) ?? "";
-  const dbKey = e("AUDIT_DB_KEY"), taskKey = e("AUDIT_TASK_KEY"), mail = e("AUDIT_MAIL_PASSWORD");
+  const dbKey = e("AUDIT_DB_KEY"), taskKey = clean(e("AUDIT_TASK_KEY")), mail = e("AUDIT_MAIL_PASSWORD");
   const keys = { login: e("DATAFORSEO_LOGIN"), password: e("DATAFORSEO_PASSWORD"), speed: e("PAGESPEED_API_KEY") };
   if (!dbKey || taskKey.length < 20 || !mail || !keys.login || !keys.password || !keys.speed) return handle(req, null);
   return handle(req, {
