@@ -38,6 +38,17 @@
       }
     },
     {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-8",
+        "content": "<h2>I wrecked my own website</h2><p>I'm Raymond Glick. I'm a contractor, and my leads used to come from places like HomeAdvisor and Thumbtack. They worked, but I wanted leads that came straight to me. So I started working on my own website, knowing nothing about SEO.</p><p>I made about every mistake in the book. My traffic dropped to basically zero, and I couldn't get it back up. That held my business back for years.</p><p>It also made me desperate enough to really learn this. Most of it turned out to be simple: helpful pages, the basics done right, and sticking with it. About a year ago I made a plan and worked it week after week, on my own website and then on other people's. The leads started to climb.</p><p><strong>Your free audit checks those same basics on your website and Google profile.</strong> You'll see what is holding you back and what to fix first. I can't promise you a ranking, and I'd be careful with anyone who does.</p><p><a target=\"_self\" href=\"#audit-form\">Get my free audit</a></p>",
+        "background": "cream",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": ""
+      }
+    },
+    {
       "type": "CheckLists",
       "props": {
         "id": "CheckLists-2",
