@@ -61,6 +61,10 @@ Run `npm run test:checkout` after any change here.
 
 Netlify settings: `AUDIT_DB_KEY`, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PAGESPEED_API_KEY`, `AUDIT_MAIL_PASSWORD`, `AUDIT_TASK_KEY`. `/api/audit-check` on a deploy preview says which of them work. A changed setting only takes effect after a new deploy.
 
+### Meta ad tracking
+
+`META_PIXEL_ID` in `lib/meta-pixel.ts` turns on the Meta Pixel for every exported page; blank turns it off. It runs only on the live domain. It sends page views, plus one `Lead` when a new audit request is saved. Repeat requests (409) and reloads of the thank-you page are not counted. Meta's automatic button and page data collection is off. `/privacy/` describes this, so update it if what is sent changes.
+
 ### Running the audits
 
 - `POST /api/audit-task` is what the hourly task uses, with `AUDIT_TASK_KEY` as a bearer token. It can take the next request, look up that one business, and hand back the PDF. It never sees the requester's email address. A 401 says either that no key arrived or that the two keys differ.

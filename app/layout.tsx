@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteProvider } from "@/components/SiteContext";
 import { DevEditLink } from "@/components/DevEditLink";
+import { META_PIXEL_ID, metaPixelScript } from "@/lib/meta-pixel";
 import { readSiteSettings } from "@/lib/site-settings";
 import { siteUrl } from "@/lib/site-types";
 import { fontsHref, themeCss } from "@/lib/themes";
@@ -14,6 +15,7 @@ export function generateMetadata(): Metadata {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const site = readSiteSettings();
   const fonts = fontsHref(site.theme);
+  const pixel = metaPixelScript(META_PIXEL_ID, siteUrl(site));
   return (
     <html lang="en">
       <head>
@@ -25,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         )}
         <style dangerouslySetInnerHTML={{ __html: themeCss(site.theme) }} />
+        {pixel && <script dangerouslySetInnerHTML={{ __html: pixel }} />}
       </head>
       <body className="antialiased">
         <SiteProvider value={site}>
