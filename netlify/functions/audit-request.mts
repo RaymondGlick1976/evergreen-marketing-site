@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import type { Config, Context } from "@netlify/functions";
 import { auditDb, type AuditDb, type AuditRequest } from "../lib/audit.mts";
 import { sendLead, type Lead } from "../lib/crm.mts";
+import { blobStore } from "../lib/openings.mts";
 
 const AD_KEYS = ["fbclid", "gclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 const json = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -19,17 +20,17 @@ export function cleanWebsite(raw: string): string {
 }
 
 /** The request as a CRM lead. The form asks for a business name, not a person's. */
-export function auditLead(r: AuditRequest): Lead {
+export function auditLead(r: AuditRequest, repeat = false): Lead {
   const from = `${r.ad.utm_source ?? ""}`.toLowerCase();
   const source = r.ad.fbclid || /^(facebook|fb|ig|instagram|meta)/.test(from) ? "Facebook" : r.ad.gclid || from.startsWith("google") ? "Google" : "evergreenleadsmachine.com";
   return {
     name: r.business_name, company: r.business_name, email: r.email, phone: r.phone, city: r.town, source, marketingOk: r.marketing_ok,
-    details: ["Asked for a free audit", `Google listing: ${r.listing_name}`, r.address && `Address: ${r.address}`, r.town && `Town: ${r.town}`, r.website && `Website: ${r.website}`, r.ad.utm_campaign && `Ad campaign: ${r.ad.utm_campaign}`, `Marketing emails: ${r.marketing_ok ? "yes" : "no"}`].filter(Boolean).join("\n"),
+    details: [repeat ? "Asked for a free audit, but this business has already had one. Nothing was sent to them." : "Asked for a free audit", `Google listing: ${r.listing_name}`, r.address && `Address: ${r.address}`, r.town && `Town: ${r.town}`, r.website && `Website: ${r.website}`, r.ad.utm_campaign && `Ad campaign: ${r.ad.utm_campaign}`, `Marketing emails: ${r.marketing_ok ? "yes" : "no"}`].filter(Boolean).join("\n"),
   };
 }
 
-/** onSaved runs once for each new request, never for a repeat. */
-export async function handle(req: Request, db: AuditDb | null, o: { isTest: boolean; ip: string; onSaved?: (r: AuditRequest) => void }): Promise<Response> {
+/** onRequest runs for every accepted form. repeat means the business has already had its audit. */
+export async function handle(req: Request, db: AuditDb | null, o: { isTest: boolean; ip: string; onRequest?: (r: AuditRequest, repeat: boolean) => void }): Promise<Response> {
   let b: Record<string, unknown>;
   try {
     b = await req.json();
@@ -61,7 +62,7 @@ export async function handle(req: Request, db: AuditDb | null, o: { isTest: bool
       visitor: createHash("sha256").update(`free-audit:${o.ip}`).digest("hex").slice(0, 32),
     };
     const result = await db.submit(request);
-    if (result === "saved") o.onSaved?.(request);
+    o.onRequest?.(request, result === "duplicate");
     return json({ result }, result === "duplicate" ? 409 : 200);
   } catch (e) {
     console.error("[audit-request]", (e as Error).message);
@@ -74,7 +75,15 @@ export default async (req: Request, context: Context) => {
   const isTest = context.deploy.context !== "production";
   return handle(req, key ? auditDb(key) : null, {
     isTest, ip: context.ip,
-    onSaved: (r) => { if (!isTest) context.waitUntil(sendLead(Netlify.env.get("CRM_AUDIT_FORM_ID"), auditLead(r))); },
+    onRequest: (r, repeat) => {
+      if (isTest) return;
+      context.waitUntil((async () => {
+        // Someone trying the same business again and again is one deal
+        const who = createHash("sha256").update(`${r.email}|${r.business_name.toLowerCase()}`).digest("hex").slice(0, 32);
+        if (repeat && !(await blobStore(true).firstTime(`audit-repeat/${who}`))) return;
+        await sendLead(Netlify.env.get("CRM_AUDIT_FORM_ID"), auditLead(r, repeat));
+      })().catch((e) => console.error("[crm] audit", (e as Error).message)));
+    },
   });
 };
 

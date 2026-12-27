@@ -3,6 +3,7 @@ import type { Config, Context } from "@netlify/functions";
 import { SUPPORT_EMAIL } from "../lib/catalog.mts";
 import { blobStore, spotsLeft, type OpeningsStore } from "../lib/openings.mts";
 import { esc, page } from "../lib/page.mts";
+import { reservationStarted, type Reserver } from "../lib/reservation-lead.mts";
 import { SERVICES, type Service } from "../lib/services.mts";
 import { stripeClient, usableKey } from "../lib/stripe.mts";
 
@@ -25,6 +26,7 @@ ${field("Email", "email", f, 'type="email" autocomplete="email" maxlength="254"'
 ${field("Business name and town, exactly as on Google Maps", "profile", f, 'maxlength="300"')}
 <label class="check"><input type="checkbox" name="verified" value="yes" required><span>${esc(s.needs ?? "My business has a Google Business Profile that is set up and verified.")}</span></label>
 <label class="check"><input type="checkbox" name="agree" value="yes" required><span>I agree that my saved card is charged as described above.</span></label>
+<p style="display:none" aria-hidden="true"><label>Leave this empty<input name="company_fax" tabindex="-1" autocomplete="off"></label></p>
 <button class="btn" type="submit">Reserve my spot, $0 today</button></form>
 <p class="small">We check that we are a good fit before starting. If we are not, your card is never charged. ${esc(s.terms ?? "No contracts.")} <a href="/pricing/">Back to pricing</a></p>`, status);
 }
@@ -32,7 +34,7 @@ ${field("Business name and town, exactly as on Google Maps", "profile", f, 'maxl
 const full = (s: Service) => page("Join the waiting list", `<h1>We're full right now</h1><p>We take a limited number of customers so the work gets done properly, and every spot is taken at the moment.</p><p>Join the waiting list and we'll contact you when a place opens. Mention <strong>${esc(s.name)}</strong> in your message.</p><a class="btn" href="/pricing/#quote">Join the waiting list</a>`);
 const unavailable = () => page("Not available", `<h1>Reservations aren't available right now</h1><p>Nothing was charged. Please try again shortly, or email ${mail}.</p>`, 503);
 
-export async function handle(req: Request, slug: string, key: string | null, store: OpeningsStore): Promise<Response> {
+export async function handle(req: Request, slug: string, key: string | null, store: OpeningsStore, onStarted?: (r: Reserver) => void): Promise<Response> {
   const s = Object.hasOwn(SERVICES, slug) ? SERVICES[slug] : undefined;
   if (!s) return page("Not found", `<h1>We couldn't find that service</h1><p><a href="/pricing/">See all prices</a></p>`, 404);
   if (s.retired) return new Response(null, { status: 302, headers: { Location: "/pricing/", "Cache-Control": "no-store" } });
@@ -51,6 +53,9 @@ export async function handle(req: Request, slug: string, key: string | null, sto
     if (f.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return bad("Please enter a valid email address.");
     if (data.get("verified") !== "yes") return bad(s.needs ? "You need every account on the list before we can start." : "You need a verified Google Business Profile before we can start.");
     if (data.get("agree") !== "yes") return bad("Please agree to how your card is charged.");
+
+    // Only bots fill in the hidden box.
+    if (!data.get("company_fax")) onStarted?.({ name: f.name, business: f.business, phone: f.phone, email: f.email, profile: f.profile, service: s.slug });
 
     const meta = { kind: "reservation", service: s.slug, name: f.name, business: f.business, phone: f.phone, profile: f.profile, terms: `${s.price}. ${s.charged}`.slice(0, 490) };
     const origin = new URL(req.url).origin;
@@ -74,8 +79,9 @@ export async function handle(req: Request, slug: string, key: string | null, sto
 }
 
 export default async (req: Request, context: Context) => {
-  const isProduction = context.deploy.context === "production";
-  return handle(req, context.params.service, usableKey(Netlify.env.get("STRIPE_SECRET_KEY"), isProduction), blobStore(isProduction));
+  const isProduction = context.deploy.context === "production", store = blobStore(isProduction);
+  return handle(req, context.params.service, usableKey(Netlify.env.get("STRIPE_SECRET_KEY"), isProduction), store,
+    (r) => context.waitUntil(reservationStarted(Netlify.env.get("CRM_RESERVE_FORM_ID"), r, store)));
 };
 
 export const config: Config = {

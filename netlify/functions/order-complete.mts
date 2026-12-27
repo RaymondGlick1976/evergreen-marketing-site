@@ -3,6 +3,7 @@ import type { Config, Context } from "@netlify/functions";
 import { CRM_URL, PAGE_BUILDER_URL, RANK_LOGIN_URL, SUPPORT_EMAIL } from "../lib/catalog.mts";
 import { blobStore, isReservation, type OpeningsStore, type Reservation } from "../lib/openings.mts";
 import { esc, page } from "../lib/page.mts";
+import { reservationMade, type Reserver } from "../lib/reservation-lead.mts";
 import { SERVICES } from "../lib/services.mts";
 import { getSession, isPaidKit, SESSION_ID, stripeClient, subscribedTools, usableKey, type Session } from "../lib/stripe.mts";
 
@@ -10,19 +11,20 @@ const mail = `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`;
 const unconfirmed = (status: number) => page("Order not confirmed", `<h1>We couldn't confirm a completed payment</h1><p>If you just paid, wait a moment and refresh this page. Otherwise email ${mail} with your receipt and we'll sort it out.</p>`, status);
 
 /** Sends the reservation through the site's contact form, so it arrives like any other enquiry. Never blocks the buyer. */
-async function notify(r: Reservation, origin: string, store: OpeningsStore) {
+async function notify(r: Reservation, origin: string, store: OpeningsStore, onReserved?: (r: Reserver) => void) {
   try {
     if (!(await store.firstTime(r.id))) return;
-    const m = r.metadata ?? {};
+    const m = r.metadata ?? {}, email = r.customer_details?.email ?? "";
+    if (r.livemode && email) onReserved?.({ name: m.name ?? "", business: m.business ?? "", phone: m.phone ?? "", email, profile: m.profile ?? "", service: m.service ?? "" });
     const res = await fetch(`${origin}/`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({
-      "form-name": "contact", name: m.name ?? "", phone: m.phone ?? "", email: r.customer_details?.email ?? "", town: m.profile ?? "",
+      "form-name": "contact", name: m.name ?? "", phone: m.phone ?? "", email, town: m.profile ?? "",
       message: `${r.livemode ? "" : "TEST. "}Spot reserved: ${SERVICES[m.service]?.name ?? m.service}. Business: ${m.business}. Card saved in Stripe, nothing charged yet. See ${origin}/openings-admin/`,
     }) });
     if (!res.ok) console.error("[order-complete] form", res.status);
   } catch (e) { console.error("[order-complete] notify", (e as Error).message); }
 }
 
-export async function handle(req: Request, key: string | null, isProduction: boolean, store: OpeningsStore): Promise<Response> {
+export async function handle(req: Request, key: string | null, isProduction: boolean, store: OpeningsStore, onReserved?: (r: Reserver) => void): Promise<Response> {
   const id = new URL(req.url).searchParams.get("session_id") ?? "";
   if (!SESSION_ID.test(id)) return unconfirmed(400);
   if (!key) return unconfirmed(503);
@@ -42,7 +44,7 @@ export async function handle(req: Request, key: string | null, isProduction: boo
   }
 
   if (isReservation(session) && (session.livemode || !isProduction)) {
-    await notify(session, new URL(req.url).origin, store);
+    await notify(session, new URL(req.url).origin, store, onReserved);
     const s = SERVICES[session.metadata!.service];
     return page("Spot reserved", `<h1>Your spot is reserved</h1><p>Thanks. Your card is saved and <strong>nothing was charged today</strong>.</p>
 ${s ? `<div class="note"><strong>${esc(s.name)}</strong><br>${esc(s.price)}<br><br>${esc(s.charged)}</div>` : ""}
@@ -61,8 +63,9 @@ ${s ? `<div class="note"><strong>${esc(s.name)}</strong><br>${esc(s.price)}<br><
 }
 
 export default async (req: Request, context: Context) => {
-  const isProduction = context.deploy.context === "production";
-  return handle(req, usableKey(Netlify.env.get("STRIPE_SECRET_KEY"), isProduction), isProduction, blobStore(isProduction));
+  const isProduction = context.deploy.context === "production", store = blobStore(isProduction);
+  return handle(req, usableKey(Netlify.env.get("STRIPE_SECRET_KEY"), isProduction), isProduction, store,
+    (r) => context.waitUntil(reservationMade(Netlify.env.get("CRM_RESERVED_FORM_ID"), r, store)));
 };
 
 export const config: Config = {
