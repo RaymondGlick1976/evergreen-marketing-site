@@ -95,6 +95,7 @@ test("reserving saves a card and never charges, for every service", async () => 
     const b = created(calls)!;
     assert.equal(b.get("mode"), "setup");
     assert.equal(b.get("customer_email"), "joe@example.com");
+    assert.equal(b.get("managed_payments[enabled]"), "false");
     assert.equal(b.get("metadata[service]"), slug);
     assert.ok(![...b.keys()].some((k) => k.startsWith("line_items")));
     for (const [k, v] of b) if (k.includes("metadata")) assert.ok(v.length <= 500);

@@ -61,6 +61,8 @@ export async function handle(req: Request, slug: string, key: string | null, sto
     const origin = new URL(req.url).origin;
     const params: Record<string, string> = {
       mode: "setup",
+      // On by default in the Stripe account, but Stripe refuses it when a page only saves a card.
+      "managed_payments[enabled]": "false",
       currency: "usd",
       "payment_method_types[0]": "card",
       customer_creation: "always",
