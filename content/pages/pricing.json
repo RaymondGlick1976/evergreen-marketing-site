@@ -275,7 +275,7 @@
             "description": "The same hosted app, without a marketing plan.",
             "price": "$59",
             "period": "/month",
-            "note": "7 days free first",
+            "note": "30 days free first",
             "features": "Pipeline, quotes, invoices, booking and customer portal\nHosting, updates and support by email\nSign up on the Ledgerline website",
             "ctaLabel": "See the hosted app",
             "ctaHref": "https://ledgerlinecrm.com/hosted/",
