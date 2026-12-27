@@ -43,11 +43,11 @@
             "title": "Services",
             "links": [
               {
-                "label": "Packages and pricing",
+                "label": "Plans and pricing",
                 "href": "/pricing/"
               },
               {
-                "label": "CRM setup",
+                "label": "Ledgerline CRM",
                 "href": "/pricing/#crm"
               }
             ]

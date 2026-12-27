@@ -87,7 +87,7 @@ const person = { name: "Joe", business: "Joe's", phone: "555", email: "Joe@Examp
 const hold = (slug: string, store: OpeningsStore, fields?: Record<string, string>) => reserve(new Request(`${SITE}/reserve/${slug}/`, fields ? { method: "POST", body: new URLSearchParams(fields) } : {}), slug, LIVE, store);
 
 test("reserving saves a card and never charges, for every service", async () => {
-  for (const slug of Object.keys(SERVICES)) {
+  for (const slug of Object.keys(SERVICES).filter((k) => !SERVICES[k].retired)) {
     const calls = world();
     assert.equal((await hold(slug, memory(2), person)).status, 303);
     const b = created(calls)!;
@@ -99,14 +99,25 @@ test("reserving saves a card and never charges, for every service", async () => 
   }
 });
 test("plans show their own price, minimum and account list", async () => {
-  for (const [slug, price, terms] of [["basic", "$397", "Month to month from the start"], ["growth", "$997", "3-month minimum"], ["full-machine", "$1,897", "3-month minimum"]]) {
+  for (const [slug, price, terms] of [["profile-management", "$297", "Month to month from the start"], ["growth", "$997", "3-month minimum"], ["full-machine", "$1,897", "3-month minimum"]]) {
     world();
     const html = await (await hold(slug, memory(1))).text();
-    for (const text of [price, terms, "Google Search Console"]) assert.ok(html.includes(text), `${slug}: ${text}`);
+    for (const text of [price, terms, ...(slug === "profile-management" ? ["Google Business Profile that is set up"] : ["Google Search Console", "Ledgerline CRM app"])]) assert.ok(html.includes(text), `${slug}: ${text}`);
     assert.ok(!html.includes("No contracts"));
     const s = SERVICES[slug];
     assert.ok(`${s.price}. ${s.charged}`.length <= 490, "terms are stored whole");
   }
+});
+test("retired services can't be reserved, but earlier reservations keep their terms", async () => {
+  for (const slug of ["basic", "ads", "basic-crm", "custom-crm", "custom-crm-data"]) {
+    const calls = world();
+    const r = await hold(slug, memory(2), person);
+    assert.equal(r.status, 302);
+    assert.equal(r.headers.get("location"), "/pricing/");
+    assert.equal(calls.length, 0);
+  }
+  world({ session: held(1, { metadata: { kind: "reservation", service: "custom-crm", name: "Joe", business: "Joe's" } }) });
+  assert.match(await (await done(at("/order-complete/"), LIVE, true, memory(1))).text(), /\$1,500 setup, then \$97 a month/);
 });
 test("no number set, zero, or all taken: waiting list, and nothing is created", async () => {
   for (const [store, reservations] of [[memory(), []], [memory(0), []], [memory(2, 100), [held(100), held(200)]]] as const) {
