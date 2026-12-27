@@ -51,6 +51,14 @@ Netlify environment variables (scope: Functions):
 
 Run `npm run test:checkout` after any change here.
 
+## Leads into the CRM
+
+Contact messages, reservations and free audit requests are copied into the Evergreen Leads Machine account at crm.evergreenleadsmachine.com, as a customer and a deal in New Lead. Netlify Forms, the audit database and their emails work as before, so nothing is lost if the CRM is down; look for `[crm]` in the function logs.
+
+- `netlify/functions/contact-to-crm.mts` runs on each accepted contact form message. `audit-request.mts` sends new audit requests.
+- Settings: `CRM_CONTACT_FORM_ID` and `CRM_AUDIT_FORM_ID`, the ids of the CRM booking forms (Production only, so previews never reach the CRM). Remove one to stop that copy.
+- People are kept out of the CRM's campaigns and sequences unless they ticked the marketing box.
+
 ## Free audit page
 
 `/free-audit/` is the landing page for the Facebook ad. A page whose first block is `AuditHero` gets the ad's colors and no menu.
