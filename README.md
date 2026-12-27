@@ -53,10 +53,16 @@ Run `npm run test:checkout` after any change here.
 
 ## Leads into the CRM
 
-Contact messages, reservations and free audit requests are copied into the Evergreen Leads Machine account at crm.evergreenleadsmachine.com, as a customer and a deal in New Lead. Netlify Forms, the audit database and their emails work as before, so nothing is lost if the CRM is down; look for `[crm]` in the function logs.
+Every form here is copied into the Evergreen Leads Machine account at crm.evergreenleadsmachine.com, as a customer and a deal. Netlify Forms, the audit database, Stripe and their emails work as before, so nothing is lost if the CRM is down; look for `[crm]` in the function logs.
 
-- `netlify/functions/contact-to-crm.mts` runs on each accepted contact form message. `audit-request.mts` sends new audit requests.
-- Settings: `CRM_CONTACT_FORM_ID` and `CRM_AUDIT_FORM_ID`, the ids of the CRM booking forms (Production only, so previews never reach the CRM). Remove one to stop that copy.
+| Form | Deal stage | Code | Setting (CRM booking form id) |
+| --- | --- | --- | --- |
+| Contact, and any other Netlify form | New Lead | `contact-to-crm.mts` | `CRM_CONTACT_FORM_ID` |
+| Free audit, including a repeat request for a business that had one | New Lead | `audit-request.mts` | `CRM_AUDIT_FORM_ID` |
+| `/reserve/<service>/`, when the form is filled in | New Lead | `reservation-lead.mts` | `CRM_RESERVE_FORM_ID` |
+| `/reserve/<service>/`, when the card is saved | the same deal moves to Signed Up | `reservation-lead.mts` | `CRM_RESERVED_FORM_ID` |
+
+- The settings are for Production only, so previews never reach the CRM. Remove one to stop that copy. The stage is set on the booking form in the CRM.
 - People are kept out of the CRM's campaigns and sequences unless they ticked the marketing box.
 
 ## Free audit page

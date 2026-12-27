@@ -4,14 +4,16 @@ import { handle as done } from "../functions/order-complete.mts";
 import { handle as download } from "../functions/starter-kit-download.mts";
 import { handle as reserve } from "../functions/reserve.mts";
 import { handle as admin } from "../functions/openings-admin.mts";
-import type { Openings, OpeningsStore } from "../lib/openings.mts";
+import type { Openings, OpeningsStore, SavedDeal } from "../lib/openings.mts";
+import { reservationMade, reservationStarted, type Reserver } from "../lib/reservation-lead.mts";
 import { SERVICES } from "../lib/services.mts";
 import { usableKey } from "../lib/stripe.mts";
 
 const LIVE = "sk_live_x", SITE = "https://evergreenleadsmachine.com";
-const memory = (spots?: number, since = 0): OpeningsStore & { seen: Set<string>; value: Openings | null } => ({
+const memory = (spots?: number, since = 0): OpeningsStore & { seen: Set<string>; deals: Map<string, SavedDeal>; value: Openings | null } => ({
   seen: new Set(), value: spots === undefined ? null : { spots, since },
   async read() { return this.value; }, async write(o) { this.value = o; },
+  deals: new Map(), async readDeal(k) { return this.deals.get(k) ?? null; }, async writeDeal(k, d) { this.deals.set(k, d); },
   async firstTime(id) { const isNew = !this.seen.has(id); this.seen.add(id); return isNew; },
 });
 const realFetch = globalThis.fetch;
@@ -150,6 +152,35 @@ test("thank-you page confirms no charge and notifies once", async () => {
 test("a reservation never unlocks the kit download", async () => {
   world({ session: held(1) });
   assert.equal((await download(at("/starter-kit-download/"), LIVE, true, undefined)).status, 403);
+});
+
+test("the form is a lead before the card is saved, unless it is incomplete or from a bot", async () => {
+  const send = async (fields: Record<string, string>) => {
+    world();
+    const leads: Reserver[] = [];
+    await reserve(new Request(`${SITE}/reserve/growth/`, { method: "POST", body: new URLSearchParams(fields) }), "growth", LIVE, memory(1), (r) => void leads.push(r));
+    return leads;
+  };
+  assert.deepEqual((await send(person)).map((r) => [r.email, r.service]), [["joe@example.com", "growth"]]);
+  assert.equal((await send({ ...person, phone: "" })).length, 0);
+  assert.equal((await send({ ...person, company_fax: "x" })).length, 0);
+});
+test("a saved card reaches the CRM once", async () => {
+  const store = memory(1), made: Reserver[] = [];
+  world({ session: held(1) });
+  for (let i = 0; i < 2; i++) await done(at("/order-complete/"), LIVE, true, store, (r) => void made.push(r));
+  assert.equal(made.length, 1);
+});
+test("one reservation is one deal: filled in twice, then moved when the card is saved", async () => {
+  const sent: any[] = [];
+  globalThis.fetch = (async (_u: string, i: RequestInit) => { sent.push(JSON.parse(String(i.body))); return Response.json({ deal_token: "tok" }); }) as typeof fetch;
+  const store = memory(1), r: Reserver = { name: "Joe Smith", business: "Joe's", phone: "555", email: "joe@example.com", profile: "Joe's, Palmer", service: "growth" };
+  await reservationStarted("start", r, store, 1e12);
+  await reservationStarted("start", r, store, 1e12 + 3600_000);
+  await reservationMade("made", { ...r, email: "Joe@example.com" }, store);
+  await reservationMade("made", { ...r, service: "foundation" }, store);
+  assert.deepEqual(sent.map((b) => [b.form_id, b.deal_token]), [["start", undefined], ["made", "tok"], ["made", undefined]]);
+  assert.match(sent[0].service_details, /Growth[^]*Card not saved yet/);
 });
 
 const PASS = "correct horse battery", NOW = 1_800_000_000_000;

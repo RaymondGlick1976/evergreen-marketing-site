@@ -6,11 +6,16 @@ import type { Stripe } from "./stripe.mts";
 export type Openings = { spots: number; since: number };
 export type Reservation = { id: string; created: number; customer?: string | null; livemode?: boolean; mode?: string; status?: string; metadata?: Record<string, string> | null; customer_details?: { email?: string | null } | null };
 
+export type SavedDeal = { token: string; at: number };
+
 export interface OpeningsStore {
   read(): Promise<Openings | null>;
   write(o: Openings): Promise<void>;
   /** True only the first time a reservation is seen, so its email goes out once. */
   firstTime(sessionId: string): Promise<boolean>;
+  /** The CRM deal made when someone filled in the reserve form, so saving their card moves that deal. */
+  readDeal(key: string): Promise<SavedDeal | null>;
+  writeDeal(key: string, d: SavedDeal): Promise<void>;
 }
 
 /** Previews get their own store, so testing never touches the real number. */
@@ -20,6 +25,8 @@ export function blobStore(isProduction: boolean): OpeningsStore {
     read: async () => (await store.get("setting", { type: "json" })) as Openings | null,
     write: async (o) => { await store.setJSON("setting", o); },
     firstTime: async (id) => (await store.set(`seen/${id}`, new Date().toISOString(), { onlyIfNew: true })).modified,
+    readDeal: async (key) => (await store.get(`deal/${key}`, { type: "json" })) as SavedDeal | null,
+    writeDeal: async (key, d) => { await store.setJSON(`deal/${key}`, d); },
   };
 }
 
