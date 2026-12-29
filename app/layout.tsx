@@ -4,6 +4,7 @@ import { SiteProvider } from "@/components/SiteContext";
 import { DevEditLink } from "@/components/DevEditLink";
 import { META_PIXEL_ID, metaPixelScript } from "@/lib/meta-pixel";
 import { readSiteSettings } from "@/lib/site-settings";
+import { VISIT_COUNTER } from "@/lib/visit-counter";
 import { siteUrl } from "@/lib/site-types";
 import { fontsHref, themeCss } from "@/lib/themes";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         )}
         <style dangerouslySetInnerHTML={{ __html: themeCss(site.theme) }} />
+        {process.env.NODE_ENV === "production" && <script src={VISIT_COUNTER.src} data-business={VISIT_COUNTER.business} defer />}
         {pixel && <script dangerouslySetInnerHTML={{ __html: pixel }} />}
       </head>
       <body className="antialiased">
