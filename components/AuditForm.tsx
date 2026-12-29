@@ -4,6 +4,7 @@ import { Loader2, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { GA_AUDIT_LEAD_KEY } from "@/lib/google-analytics";
 import { AUDIT_LEAD_KEY } from "@/lib/meta-pixel";
 
 type Listing = { placeId: string; name: string; address: string; website: string; phone: string };
@@ -82,7 +83,7 @@ export function AuditForm({ submitLabel, successUrl, consentLabel, privacyNote, 
       if (res.ok) {
         // Counted on the next page: an event sent while leaving this one can get lost
         try {
-          if (!get("company_fax")) sessionStorage.setItem(AUDIT_LEAD_KEY, "1");
+          if (!get("company_fax")) for (const key of [AUDIT_LEAD_KEY, GA_AUDIT_LEAD_KEY]) sessionStorage.setItem(key, "1");
         } catch {} // storage blocked: the request is still saved, it just isn't counted
         window.location.href = successUrl;
         return;
