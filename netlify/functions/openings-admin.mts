@@ -1,41 +1,18 @@
 // /openings-admin/ : Raymond sets how many new customers can reserve, and sees who has.
-import { createHmac, timingSafeEqual } from "node:crypto";
 import type { Config, Context } from "@netlify/functions";
+import { adminGate, backTo } from "../lib/admin-login.mts";
 import { blobStore, reservationsSince, type OpeningsStore } from "../lib/openings.mts";
 import { esc, page } from "../lib/page.mts";
 import { SERVICES } from "../lib/services.mts";
 import { stripeClient, usableKey } from "../lib/stripe.mts";
 
 const PATH = "/openings-admin/";
-const COOKIE = "openings_admin";
-const HOURS = 12;
-export const MIN_PASSCODE = 12;
-
-const same = (a: string, b: string) => {
-  const h = (s: string) => createHmac("sha256", "compare").update(s).digest();
-  return timingSafeEqual(h(a), h(b));
-};
-const sign = (passcode: string, expires: string) => createHmac("sha256", passcode).update(`openings-admin:${expires}`).digest("hex");
-const signedIn = (req: Request, passcode: string, now: number) => {
-  const [expires, sig] = (new RegExp(`(?:^|;\\s*)${COOKIE}=([0-9]+)\\.([0-9a-f]{64})(?:;|$)`).exec(req.headers.get("cookie") ?? "") ?? []).slice(1);
-  return !!expires && Number(expires) > now && same(sig, sign(passcode, expires));
-};
-const back = (cookie?: string) => new Response(null, { status: 303, headers: { Location: PATH, "Cache-Control": "no-store", ...(cookie ? { "Set-Cookie": cookie } : {}) } });
-
-const login = (error = "", status = 200) => page("Openings", `<h1>Openings</h1><form method="post" action="${PATH}">${error ? `<div class="err" role="alert">${error}</div>` : ""}
-<p><label>Passcode<input type="password" name="passcode" required autocomplete="current-password"></label></p><button class="btn" name="do" value="login">Sign in</button></form>`, status);
+const back = () => backTo(PATH);
 
 export async function handle(req: Request, passcode: string | undefined, key: string | null, store: OpeningsStore, isProduction: boolean, now = Date.now()): Promise<Response> {
-  if (!passcode || passcode.length < MIN_PASSCODE) return page("Openings", `<h1>Not set up yet</h1><p>Add a variable named ADMIN_PASSCODE in Netlify, at least ${MIN_PASSCODE} characters long, then redeploy the site.</p>`, 503);
   const data = req.method === "POST" ? await req.formData() : null;
-
-  if (data?.get("do") === "login") {
-    if (!same(String(data.get("passcode") ?? ""), passcode)) return login("That passcode isn't right.", 401);
-    const expires = String(now + HOURS * 3600_000);
-    return back(`${COOKIE}=${expires}.${sign(passcode, expires)}; Path=${PATH}; Max-Age=${HOURS * 3600}; HttpOnly; Secure; SameSite=Strict`);
-  }
-  if (!signedIn(req, passcode, now)) return login("", data ? 401 : 200);
-  if (data?.get("do") === "logout") return back(`${COOKIE}=; Path=${PATH}; Max-Age=0; HttpOnly; Secure; SameSite=Strict`);
+  const stop = adminGate({ title: "Openings", path: PATH, name: "openings-admin" }, req, passcode, data, now);
+  if (stop) return stop;
   if (data?.get("do") === "set") {
     const raw = String(data.get("spots") ?? "");
     if (!/^\d{1,3}$/.test(raw)) return page("Openings", `<h1>Please enter a number from 0 to 999</h1><p><a href="${PATH}">Go back</a></p>`, 400);
