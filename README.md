@@ -77,6 +77,8 @@ Netlify settings: `AUDIT_DB_KEY`, `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `PA
 
 ### Meta ad tracking
 
+`GA_MEASUREMENT_ID` in `lib/google-analytics.ts` turns on Google Analytics for every exported page; blank turns it off. It runs only on the live domain, with ad features off, and skips browsers that send Global Privacy Control. Keep `/privacy/` in step with it.
+
 `META_PIXEL_ID` in `lib/meta-pixel.ts` turns on the Meta Pixel for every exported page; blank turns it off. It runs only on the live domain. It sends page views, plus one `Lead` when a new audit request is saved. Repeat requests (409) and reloads of the thank-you page are not counted. Meta's automatic button and page data collection is off. `/privacy/` describes this, so update it if what is sent changes.
 
 ### Running the audits
