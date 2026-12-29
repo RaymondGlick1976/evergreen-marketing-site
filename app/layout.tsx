@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteProvider } from "@/components/SiteContext";
 import { DevEditLink } from "@/components/DevEditLink";
+import { GA_MEASUREMENT_ID, googleAnalyticsScript } from "@/lib/google-analytics";
 import { META_PIXEL_ID, metaPixelScript } from "@/lib/meta-pixel";
 import { readSiteSettings } from "@/lib/site-settings";
 import { VISIT_COUNTER } from "@/lib/visit-counter";
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const site = readSiteSettings();
   const fonts = fontsHref(site.theme);
   const pixel = metaPixelScript(META_PIXEL_ID, siteUrl(site));
+  const analytics = googleAnalyticsScript(GA_MEASUREMENT_ID, siteUrl(site));
   return (
     <html lang="en">
       <head>
@@ -29,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         <style dangerouslySetInnerHTML={{ __html: themeCss(site.theme) }} />
         {process.env.NODE_ENV === "production" && <script src={VISIT_COUNTER.src} data-business={VISIT_COUNTER.business} defer />}
+        {analytics && <script dangerouslySetInnerHTML={{ __html: analytics }} />}
         {pixel && <script dangerouslySetInnerHTML={{ __html: pixel }} />}
       </head>
       <body className="antialiased">
