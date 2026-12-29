@@ -65,7 +65,7 @@
             "price": "$997",
             "period": "/month",
             "note": "plus $497 one-time setup. 3-month minimum, then month to month",
-            "features": "Everything in Google Profile\nFull audit and report every month, covering all 6 accounts\nUp to 4 hours of fixes a month, most important first\nUp to 2 new website pages a month, from a plan you approve\n1 new Google ad and 1 new Facebook ad a month, made with your photos\nGoogle Ads and Facebook ads each checked once a month\nLedgerline CRM app included, normally $59 a month",
+            "features": "Everything in Google Profile\nFull audit and report every month, covering all 6 accounts\nUp to 4 hours of fixes a month, most important first\nUp to 2 new website pages a month, from a plan you approve\n1 new Google ad and 1 new Facebook ad a month, made with your photos\nGoogle Ads and Facebook ads each checked once a month\nLedgerline CRM app included, normally $59 a month, with no limit on users",
             "ctaLabel": "Reserve my spot, $0 today",
             "ctaHref": "/reserve/growth/",
             "highlight": "yes",
@@ -254,7 +254,7 @@
         "id": "Pricing-5",
         "anchor": "crm",
         "heading": "Your CRM: Ledgerline",
-        "intro": "Ledgerline is our CRM for contractors and home services. It keeps your leads, quotes, jobs and invoices in one place, and it has its own website.",
+        "intro": "Ledgerline is our CRM for contractors and home services. It keeps your leads, quotes, jobs and invoices in one place, with no limit on users. It has its own website.",
         "columns": 3,
         "background": "white",
         "plans": [
@@ -264,7 +264,7 @@
             "price": "Included",
             "period": "",
             "note": "For as long as your plan is active",
-            "features": "Pipeline, quotes, invoices, booking and customer portal\nHosting, updates and support by email\nIf your plan ends, keep the app at its regular price, $59 a month",
+            "features": "Pipeline, quotes, invoices, booking and customer portal\nNo limit on users, and no charge per user\nGmail inside the CRM, switched on when you ask\nHosting, updates and support by email\nIf your plan ends, keep the app at its regular price, $59 a month",
             "ctaLabel": "See the plans",
             "ctaHref": "#packages",
             "highlight": "yes",
@@ -276,7 +276,7 @@
             "price": "$59",
             "period": "/month",
             "note": "30 days free first. Or $588 a year, which is $49 a month",
-            "features": "Pipeline, quotes, invoices, booking and customer portal\nHosting, updates and support by email\nSign up on the Ledgerline website",
+            "features": "Pipeline, quotes, invoices, booking and customer portal\nNo limit on users, and no charge per user\nGmail inside the CRM, switched on when you ask\nHosting, updates and support by email\nSign up on the Ledgerline website",
             "ctaLabel": "See the hosted app",
             "ctaHref": "https://ledgerlinecrm.com/hosted/",
             "highlight": "no",
@@ -358,6 +358,10 @@
           {
             "question": "Is a CRM included?",
             "answer": "Yes, on Growth and Full Machine. You get the hosted Ledgerline app, normally $59 a month, for as long as your plan is active. If your plan ends, you can carry on with the app at $59 a month and your records stay in it. Google Profile and Foundation websites do not include it."
+          },
+          {
+            "question": "Does the CRM cost more if I add users?",
+            "answer": "No. Most CRMs add to the price for each user. Ledgerline has no limit on users, so your whole team can use it at the same price."
           },
           {
             "question": "When do I pay?",
