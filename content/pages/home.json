@@ -13,9 +13,9 @@
         "id": "Hero-1",
         "eyebrow": "Lead generation for local service businesses",
         "headline": "Get found on Google. Turn searches into booked jobs.",
-        "subheadline": "We build your lead machine on four pillars: your Google Business Profile, your website and SEO, fast lead follow-up, and paid ads only where your free rankings do not reach yet.",
-        "primaryCtaLabel": "",
-        "primaryCtaHref": "https://rank.evergreenleadsmachine.com/#quick-scan",
+        "subheadline": "Not getting enough calls from your website? We help local service businesses show up on Google, turn more visitors into calls, and follow up with every lead.",
+        "primaryCtaLabel": "Get my free audit",
+        "primaryCtaHref": "/free-audit/",
         "secondaryCtaLabel": "",
         "secondaryCtaHref": "#services",
         "backgroundImage": "",
@@ -53,13 +53,21 @@
       }
     },
     {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-21",
+        "background": "white",
+        "content": "<h2>Does this sound familiar?</h2><ul><li>You pay for leads, and the day you stop paying, they stop coming.</li><li>You have a website, but it hardly ever makes the phone ring.</li><li>You paid for SEO and still can't say what was done.</li><li>You know you should work on your website, but you are busy doing the actual work.</li></ul><p>You are not the only one. Most of this can be fixed, and the first step is finding out where you stand.</p>"
+      }
+    },
+    {
       "type": "Services",
       "props": {
         "id": "Services-12",
         "heading": "Four pillars. One lead machine.",
         "intro": "Each pillar does one job. Together they get you found, turn visitors into enquiries and make sure no lead is forgotten.",
         "columns": 4,
-        "background": "white",
+        "background": "cream",
         "source": "custom",
         "items": [
           {
@@ -89,6 +97,38 @@
             "icon": "sparkles",
             "linkLabel": "How we do it",
             "linkHref": "/ads-machine/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ProcessSteps",
+      "props": {
+        "id": "ProcessSteps-22",
+        "heading": "Ads come last, for a good reason",
+        "intro": "If your website doesn't turn visitors into leads, paying for more visitors mostly wastes your money.",
+        "layout": "horizontal",
+        "background": "white",
+        "steps": [
+          {
+            "title": "Get found",
+            "description": "Win the free traffic first, from Google search and Google Maps.",
+            "duration": ""
+          },
+          {
+            "title": "Get the call",
+            "description": "Look at how many visitors actually call or fill out a form, and improve that number.",
+            "duration": ""
+          },
+          {
+            "title": "Follow up",
+            "description": "Many people who leave their name are not ready to buy yet. Helpful emails keep you in mind until they are.",
+            "duration": ""
+          },
+          {
+            "title": "Then advertise",
+            "description": "Once your website turns visitors into leads, ads have something to work with.",
+            "duration": ""
           }
         ]
       }
@@ -146,13 +186,21 @@
       }
     },
     {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-23",
+        "background": "white",
+        "content": "<h2>A website that corrects itself</h2><p>At the start, choosing what to write about takes some educated guessing. After that, your website tells you.</p><p>Google Search Console shows what people searched for when they saw your site, which pages they saw and where you ranked. It shows the searches you almost win and the ones you have no page for. We use that to decide what to fix next, then check whether the fix worked. If a change hurts, we undo it.</p><p>That is what we mean by self-correcting. The problems and the answers both come from your own numbers.</p><p><a href=\"/search-console/\">How we use Search Console</a></p>"
+      }
+    },
+    {
       "type": "ProcessSteps",
       "props": {
         "id": "ProcessSteps-14",
         "heading": "How it works",
         "intro": "A fixed rhythm, so small fixes go out every week and bigger decisions come to you once a month.",
         "layout": "horizontal",
-        "background": "white",
+        "background": "cream",
         "steps": [
           {
             "title": "First look",
@@ -175,6 +223,14 @@
             "duration": "Every month"
           }
         ]
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-24",
+        "background": "white",
+        "content": "<h2>Your business isn't like the one next door</h2><p>A kitchen remodeler finishes a job and needs a new customer for the next one. A repair shop may see the same customers year after year. One needs a steady flow of new people. The other also needs to stay in touch with the people it already has.</p><p>The basics are the same for both. Where we start depends on your trade, your towns and your competition.</p>"
       }
     },
     {
@@ -223,7 +279,15 @@
       "props": {
         "id": "ArticleText-19",
         "background": "white",
-        "content": "<h2>Built by a contractor, for contractors</h2><p>Evergreen Leads Machine is run by Raymond Glick, who also owns Homestead Cabinet Design, a cabinet refacing and refinishing shop in Palmer, Massachusetts.</p><p>Homestead serves 203 towns across Western Massachusetts and Northern Connecticut. The methods and tools on this site were built for that shop first.</p><p>That is why everything here is explained in plain language and judged on one thing: calls and enquiries from real customers.</p>"
+        "content": "<h2>Built by a contractor who learned it the hard way</h2><p>Evergreen Leads Machine is run by Raymond Glick, a contractor with a small business of his own.</p><p>Raymond taught himself SEO after changes to his own website dropped its traffic to almost nothing. It took years to learn what works. About a year ago he put it into a plan and started working it, week after week.</p><p>That is why everything here is explained in plain language and judged on one thing: calls and requests from real customers.</p><p><a href=\"/about/\">Read Raymond's story</a></p>"
+      }
+    },
+    {
+      "type": "ArticleText",
+      "props": {
+        "id": "ArticleText-25",
+        "background": "cream",
+        "content": "<h2>See where you stand in five minutes</h2><ol><li><strong>Open a private window.</strong> In Chrome it is called Incognito. This keeps your past searches from changing what you see.</li><li><strong>Search for your service and your town.</strong> Try \"kitchen remodeler Springfield\", with your own trade and town.</li><li><strong>Look at the map.</strong> Skip the sponsored listings. Are you one of the three businesses shown?</li><li><strong>Look at the regular results.</strong> Are you on the first page? If not, how far back are you?</li><li><strong>Look at who is ahead of you.</strong> How many reviews do they have? How many pages are on their website? Do they give people a good reason to call?</li></ol><p>What you see also depends on where you are when you search. The free scan checks your ranking from points all around your area.</p>"
       }
     },
     {
@@ -256,6 +320,22 @@
           {
             "question": "Do you guarantee rankings or a number of leads?",
             "answer": "No. No one can promise that honestly. Results depend on your market, your competitors, your distance from the searcher and how fast calls are answered. What we commit to is tracking every lead and acting on what the numbers show."
+          },
+          {
+            "question": "Is SEO really that complicated?",
+            "answer": "The basics are not. Clear pages, good headings and titles, helpful information and a complete Google profile do most of the work. The hard part is keeping at it and checking what each change did."
+          },
+          {
+            "question": "I paid for SEO before and got nothing. How is this different?",
+            "answer": "You can see the work. Every change to your website is logged with its date and the numbers behind it, and you get a plain-language report every month. We don't guarantee rankings, because no one can do that honestly."
+          },
+          {
+            "question": "Do I need AEO, or \"AI SEO\"?",
+            "answer": "Start with good basic SEO. It is worth making your pages easy for AI tools to read, and we do that. But nobody has fully worked out how to win in AI answers, so be careful with anyone selling it as a sure thing."
+          },
+          {
+            "question": "Can I do this myself?",
+            "answer": "Yes. Start with the free audit and work down the list. If you run out of time or get stuck, reply to the audit email and ask us for help."
           },
           {
             "question": "Do I have to run ads?",
